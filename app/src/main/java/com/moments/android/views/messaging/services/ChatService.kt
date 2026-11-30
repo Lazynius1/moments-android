@@ -1154,6 +1154,7 @@ object ChatService {
     suspend fun restoreConversation(conversationId: String, userId: String): Result<Unit> = runCatching {
         db.messagingThread(conversationId)
             .update("deletedFor", FieldValue.arrayRemove(userId)).await()
+        refreshPagedDirectConversation(conversationId)
     }
 
     /** Port de `setLastMessageReaction`: reacción mostrada en la vista previa de la bandeja. */
@@ -1372,6 +1373,7 @@ object ChatService {
 
     suspend fun markConversationAsUnread(conversationId: String, userId: String): Result<Unit> = runCatching {
         db.messagingThread(conversationId).update("readStatus.$userId", false).await()
+        refreshPagedDirectConversation(conversationId)
     }
 
     suspend fun archiveConversation(conversationId: String, userId: String): Result<Unit> = runCatching {
@@ -1381,6 +1383,7 @@ object ChatService {
                 "archivedByTimestamps.$userId" to FieldValue.serverTimestamp(),
             ),
         ).await()
+        refreshPagedDirectConversation(conversationId)
     }
 
     suspend fun unarchiveConversation(conversationId: String, userId: String): Result<Unit> = runCatching {
@@ -1390,6 +1393,7 @@ object ChatService {
                 "archivedByTimestamps.$userId" to FieldValue.delete(),
             ),
         ).await()
+        refreshPagedDirectConversation(conversationId)
     }
 
     // Fijar y silenciar conversaciones: mismo contrato Firestore que iOS (array de ids + mapa de
@@ -1403,6 +1407,7 @@ object ChatService {
                 "pinnedByTimestamps.$userId" to FieldValue.serverTimestamp(),
             ),
         ).await()
+        refreshPagedDirectConversation(conversationId)
     }
 
     suspend fun unpinConversation(conversationId: String, userId: String): Result<Unit> = runCatching {
@@ -1412,6 +1417,7 @@ object ChatService {
                 "pinnedByTimestamps.$userId" to FieldValue.delete(),
             ),
         ).await()
+        refreshPagedDirectConversation(conversationId)
     }
 
     suspend fun muteConversation(conversationId: String, userId: String, until: Date? = null): Result<Unit> = runCatching {
@@ -1421,6 +1427,7 @@ object ChatService {
         )
         data["mutedUntil.$userId"] = until?.let { Timestamp(it) } ?: FieldValue.delete()
         db.messagingThread(conversationId).update(data).await()
+        refreshPagedDirectConversation(conversationId)
     }
 
     suspend fun unmuteConversation(conversationId: String, userId: String): Result<Unit> = runCatching {
@@ -1431,6 +1438,7 @@ object ChatService {
                 "mutedUntil.$userId" to FieldValue.delete(),
             ),
         ).await()
+        refreshPagedDirectConversation(conversationId)
     }
 
     /** ≡ `updateLocalMessageStatus` → NotificationCenter `MessageStatusUpdated`. */
@@ -1979,6 +1987,7 @@ object ChatService {
             )
         }
         batch.commit().await()
+        conversations.forEach { refreshPagedDirectConversation(it.id) }
     }
 
     // VanishMode → ChatServiceVanishMode.kt (≡ ChatService+VanishMode.swift)
@@ -2019,6 +2028,7 @@ object ChatService {
         groupInbox = emptyList()
         lastPublishedInbox = null
         groupInboxRevision = 0
+        resetDirectInboxPaging()
         // Sin MetadataChanges.INCLUDE: solo cambios de documentos. La única dependencia real era
         // el paso caché-vacía → servidor-vacío (sin eventos de doc); se cubre con una lectura de
         // servidor puntual en [confirmEmptyInboxFromServer].
@@ -2068,11 +2078,9 @@ object ChatService {
                     }
                 }
             }
-        // Límite alto fijo: la bandeja aún no tiene hook de "cargar más". Con 200 se cubren
-        // prácticamente todas las cuentas sin descargar el histórico completo en cada arranque.
-        val directQuery = db.collection("conversations")
-            .whereArrayContains("participants", userId)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
+        // Ventana viva de INBOX_DIRECT_LIMIT; las más antiguas llegan con
+        // [loadMoreDirectConversations] al final de la lista (misma consulta y orden).
+        val directQuery = directInboxQuery(userId)
             .limit(INBOX_DIRECT_LIMIT)
         val listener = directQuery
             .addSnapshotListener { snapshot, error ->
@@ -2082,12 +2090,24 @@ object ChatService {
                 if (error == null && snapshot != null && snapshot.metadata.isFromCache && snapshot.isEmpty) {
                     confirmEmptyInboxFromServer(directQuery, generation, userId) {
                         directInbox = emptyList()
+                        directLiveIds = emptySet()
+                        directLiveLastDocument = null
+                        directLiveWindowFull = false
                         hasDirectInbox = true
                         publishInbox()
                     }
                     return@addSnapshotListener
                 }
                 val revision = ++directRevision
+                val docs = snapshot?.documents.orEmpty()
+                val liveIds = docs.map { it.id }.toSet()
+                val isWindowFull = docs.size >= INBOX_DIRECT_LIMIT
+                // Con páginas antiguas cargadas, lo que sale por abajo de la ventana pasa a ellas.
+                val pushedOut = if (snapshot != null && directPagingStarted && isWindowFull) {
+                    documentsPushedOutOfInboxWindow(snapshot, liveIds)
+                } else {
+                    emptyList()
+                }
                 scope.launch {
                     if (error != null) {
                         withContext(Dispatchers.Main) {
@@ -2097,58 +2117,21 @@ object ChatService {
                         }
                         return@launch
                     }
-                    val docs = snapshot?.documents.orEmpty()
-                    val conversations = mutableListOf<Conversation>()
-                    val archivedIds = mutableSetOf<String>()
-                    val toRestore = mutableListOf<com.google.firebase.firestore.DocumentReference>()
-
-                    for (doc in docs) {
-                        val data = doc.data.orEmpty()
-                        @Suppress("UNCHECKED_CAST")
-                        val deletedFor = (data["deletedFor"] as? List<*>)?.filterIsInstance<String>().orEmpty()
-                        val isDeletedForMe = userId in deletedFor
-
-                        @Suppress("UNCHECKED_CAST")
-                        val lastDeletedAtMap = data["lastDeletedAt"] as? Map<String, *>
-                        val myDeletedAt = (lastDeletedAtMap?.get(userId) as? Timestamp)?.toDate()
-
-                        if (isDeletedForMe) {
-                            val lastMsgTimestamp = (data["timestamp"] as? Timestamp)?.toDate()
-                            if (lastMsgTimestamp != null && myDeletedAt != null && lastMsgTimestamp.after(myDeletedAt)) {
-                                toRestore += doc.reference
-                            } else {
-                                continue
-                            }
-                        }
-
-                        val conversation = parseConversation(doc.id, data, userId) ?: continue
-                        @Suppress("UNCHECKED_CAST")
-                        val archivedByUserIds = (data["archivedByUserIds"] as? List<*>)
-                            ?.filterIsInstance<String>().orEmpty()
-                        if (userId in archivedByUserIds) {
-                            archivedIds += doc.id
-                        }
-                        conversations += conversation
-                    }
-
-                    for (conversation in conversations) {
-                        val convId = conversation.id ?: continue
-                        rememberHistoryCutoffs(convId, conversation.deletedAtCutoff(userId), null)
-                    }
-
-                    for (ref in toRestore) {
-                        runCatching {
-                            ref.update("deletedFor", FieldValue.arrayRemove(userId)).await()
+                    if (pushedOut.isNotEmpty()) {
+                        val rescued = hydrateConversationPreviews(ingestDirectInboxDocuments(pushedOut, userId).first)
+                        withContext(Dispatchers.Main) {
+                            if (generation == inboxGeneration) insertOlderDirect(rescued, excluding = liveIds)
                         }
                     }
-
-                    conversations.sortByDescending { it.timestamp }
-
-
+                    val (conversations, _) = ingestDirectInboxDocuments(docs, userId)
                     val hydrated = hydrateConversationPreviews(conversations)
                     withContext(Dispatchers.Main) {
                         if (generation != inboxGeneration || revision != directRevision || FirebaseAuth.getInstance().currentUser?.uid != userId) return@withContext
                         directInbox = hydrated
+                        directLiveIds = liveIds
+                        directLiveLastDocument = docs.lastOrNull()
+                        directLiveWindowFull = isWindowFull
+                        liveIds.forEach { directOlder.remove(it) }
                         hasDirectInbox = true
                         publishInbox()
                     }
@@ -2159,8 +2142,194 @@ object ChatService {
         conversationsListener = listener
     }
 
-    /** Tope de conversaciones 1:1 escuchadas (ver comentario en [fetchConversations]). */
+    /** Consulta del inbox directo: la comparten la ventana viva y las páginas antiguas. */
+    private fun directInboxQuery(userId: String): Query =
+        db.collection("conversations")
+            .whereArrayContains("participants", userId)
+            .orderBy("timestamp", Query.Direction.DESCENDING)
+
+    /**
+     * Convierte documentos de `conversations` en filas del inbox con los mismos filtros para la
+     * ventana viva y las páginas antiguas: borradas para mí (salvo auto-restauración por mensaje
+     * nuevo tras `lastDeletedAt`) y datos incompletos. Devuelve también las archivadas.
+     */
+    private suspend fun ingestDirectInboxDocuments(
+        docs: List<com.google.firebase.firestore.DocumentSnapshot>,
+        userId: String,
+    ): Pair<List<Conversation>, Set<String>> {
+        val conversations = mutableListOf<Conversation>()
+        val archivedIds = mutableSetOf<String>()
+        val toRestore = mutableListOf<com.google.firebase.firestore.DocumentReference>()
+
+        for (doc in docs) {
+            val data = doc.data ?: continue
+            @Suppress("UNCHECKED_CAST")
+            val deletedFor = (data["deletedFor"] as? List<*>)?.filterIsInstance<String>().orEmpty()
+            val isDeletedForMe = userId in deletedFor
+
+            @Suppress("UNCHECKED_CAST")
+            val lastDeletedAtMap = data["lastDeletedAt"] as? Map<String, *>
+            val myDeletedAt = (lastDeletedAtMap?.get(userId) as? Timestamp)?.toDate()
+
+            if (isDeletedForMe) {
+                val lastMsgTimestamp = (data["timestamp"] as? Timestamp)?.toDate()
+                if (lastMsgTimestamp != null && myDeletedAt != null && lastMsgTimestamp.after(myDeletedAt)) {
+                    toRestore += doc.reference
+                } else {
+                    continue
+                }
+            }
+
+            val conversation = parseConversation(doc.id, data, userId) ?: continue
+            @Suppress("UNCHECKED_CAST")
+            val archivedByUserIds = (data["archivedByUserIds"] as? List<*>)
+                ?.filterIsInstance<String>().orEmpty()
+            if (userId in archivedByUserIds) {
+                archivedIds += doc.id
+            }
+            conversations += conversation
+        }
+
+        for (conversation in conversations) {
+            val convId = conversation.id ?: continue
+            rememberHistoryCutoffs(convId, conversation.deletedAtCutoff(userId), null)
+        }
+
+        for (ref in toRestore) {
+            runCatching {
+                ref.update("deletedFor", FieldValue.arrayRemove(userId)).await()
+            }
+        }
+
+        conversations.sortByDescending { it.timestamp }
+        return conversations to archivedIds
+    }
+
+    /** Ventana viva del inbox directo (ver [fetchConversations]). */
     private const val INBOX_DIRECT_LIMIT = 200L
+
+    /** Conversaciones por página antigua del inbox directo. */
+    private const val INBOX_OLDER_PAGE_SIZE = 30L
+
+    // MARK: - Páginas antiguas del inbox directo
+    // Solo se tocan en el hilo principal (callbacks del listener y withContext(Main)).
+
+    /** Ids crudos de la ventana viva, incluidas las filtradas: su copia antigua nunca reaparece. */
+    private var directLiveIds: Set<String> = emptySet()
+    private var directLiveLastDocument: com.google.firebase.firestore.DocumentSnapshot? = null
+    private var directLiveWindowFull = false
+    /** Conversaciones de páginas antiguas (lecturas puntuales), por id. */
+    private val directOlder = LinkedHashMap<String, Conversation>()
+    private var directOlderCursor: com.google.firebase.firestore.DocumentSnapshot? = null
+    /** Desde la primera página, lo que sale por abajo de la ventana pasa a [directOlder]. */
+    private var directPagingStarted = false
+    private var directReachedEnd = false
+    private var directLoadingOlder = false
+
+    private fun resetDirectInboxPaging() {
+        directLiveIds = emptySet()
+        directLiveLastDocument = null
+        directLiveWindowFull = false
+        directOlder.clear()
+        directOlderCursor = null
+        directPagingStarted = false
+        directReachedEnd = false
+        directLoadingOlder = false
+    }
+
+    fun directInboxHasMore(userId: String): Boolean =
+        inboxUserId == userId && hasDirectInbox && directLiveWindowFull && !directReachedEnd
+
+    /** Ventana viva + páginas antiguas sin duplicados; la versión viva siempre gana. */
+    private fun mergedDirectInbox(): List<Conversation> {
+        val olderOnly = directOlder.filterKeys { it !in directLiveIds }.values
+        if (olderOnly.isEmpty()) return directInbox
+        return (directInbox + olderOnly).sortedByDescending { it.timestamp }
+    }
+
+    private fun insertOlderDirect(conversations: List<Conversation>, excluding: Set<String>) {
+        for (conversation in conversations) {
+            val id = conversation.id?.takeIf { it.isNotEmpty() } ?: continue
+            if (id in excluding) continue
+            directOlder[id] = conversation
+        }
+    }
+
+    /**
+     * Documentos que salieron por abajo de una ventana viva llena porque otra conversación subió.
+     * Un borrado real deja huecos por arriba del suelo y no se rescata.
+     */
+    private fun documentsPushedOutOfInboxWindow(
+        snapshot: com.google.firebase.firestore.QuerySnapshot,
+        liveIds: Set<String>,
+    ): List<com.google.firebase.firestore.DocumentSnapshot> {
+        val windowFloor = (snapshot.documents.lastOrNull()?.get("timestamp") as? Timestamp) ?: return emptyList()
+        return snapshot.documentChanges
+            .filter { it.type == com.google.firebase.firestore.DocumentChange.Type.REMOVED }
+            .map { it.document }
+            .filter { doc ->
+                val timestamp = doc.get("timestamp") as? Timestamp
+                doc.id !in liveIds && timestamp != null && timestamp <= windowFloor
+            }
+    }
+
+    /**
+     * Trae la siguiente página antigua del inbox directo (`startAfter` del último documento
+     * cargado) y la republica fusionada con la ventana viva. `true` si se añadió una página.
+     */
+    suspend fun loadMoreDirectConversations(userId: String): Boolean = withContext(Dispatchers.Main) {
+        if (directLoadingOlder || !directInboxHasMore(userId)) return@withContext false
+        val cursor = directOlderCursor ?: directLiveLastDocument ?: return@withContext false
+        val generation = inboxGeneration
+        directLoadingOlder = true
+        directPagingStarted = true
+        try {
+            val documents = runCatching {
+                directInboxQuery(userId)
+                    .startAfter(cursor)
+                    .limit(INBOX_OLDER_PAGE_SIZE)
+                    .get()
+                    .await()
+                    .documents
+            }.getOrNull() ?: return@withContext false
+            if (generation != inboxGeneration || FirebaseAuth.getInstance().currentUser?.uid != userId) return@withContext false
+            val hydrated = withContext(Dispatchers.IO) {
+                hydrateConversationPreviews(ingestDirectInboxDocuments(documents, userId).first)
+            }
+            if (generation != inboxGeneration || FirebaseAuth.getInstance().currentUser?.uid != userId) return@withContext false
+            documents.lastOrNull()?.let { directOlderCursor = it }
+            if (documents.size < INBOX_OLDER_PAGE_SIZE) directReachedEnd = true
+            insertOlderDirect(hydrated, excluding = directLiveIds)
+            publishInbox()
+            true
+        } finally {
+            if (generation == inboxGeneration) directLoadingOlder = false
+        }
+    }
+
+    /**
+     * Las páginas antiguas son lecturas puntuales: tras fijar, silenciar, archivar, marcar o
+     * borrar una de ellas se relee su documento para que el siguiente snapshot vivo no la revierta.
+     */
+    private fun refreshPagedDirectConversation(conversationId: String) {
+        scope.launch(Dispatchers.Main) {
+            if (conversationId !in directOlder) return@launch
+            val userId = inboxUserId ?: return@launch
+            val generation = inboxGeneration
+            val snapshot = runCatching {
+                db.collection("conversations").document(conversationId).get().await()
+            }.getOrNull() ?: return@launch
+            val refreshed = withContext(Dispatchers.IO) {
+                if (!snapshot.exists()) return@withContext null
+                ingestDirectInboxDocuments(listOf(snapshot), userId).first.firstOrNull()
+                    ?.takeIf { userId in it.participants }
+                    ?.let { hydrateConversationPreviews(listOf(it)).firstOrNull() }
+            }
+            if (generation != inboxGeneration || conversationId !in directOlder) return@launch
+            if (refreshed == null) directOlder.remove(conversationId) else directOlder[conversationId] = refreshed
+            publishInbox()
+        }
+    }
 
     /**
      * Snapshot de caché vacío: confirmar contra servidor. Sin INCLUDE no llega evento si el
@@ -2208,13 +2377,14 @@ object ChatService {
         hasGroupInbox = false
         directInbox = emptyList()
         groupInbox = emptyList()
+        resetDirectInboxPaging()
     }
 
     private fun publishInbox() {
         val userId = inboxUserId ?: return
         if (FirebaseAuth.getInstance().currentUser?.uid != userId) return
         if (!hasDirectInbox || !hasGroupInbox) return
-        val merged = (directInbox + groupInbox).sortedByDescending { it.timestamp }
+        val merged = (mergedDirectInbox() + groupInbox).sortedByDescending { it.timestamp }
         archivedConversationIds = merged.filter { it.isArchived(userId) }.mapNotNull { it.id }.toSet()
         lastPublishedInbox = merged
         scope.launch { LocalPersistenceService.saveConversationsAsync(merged, sync = true) }

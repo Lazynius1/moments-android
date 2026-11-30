@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -117,13 +118,17 @@ fun ArchivedConversationsView(
                 )
             }
 
-            if (archived.isEmpty()) {
+            if (archived.isEmpty() && !viewModel.canLoadMoreConversations) {
                 ArchivedEmptyState()
             } else {
+                // Las archivadas antiguas llegan con las páginas del inbox.
+                val listState = rememberLazyListState()
+                InboxLoadMoreEffect(listState, viewModel)
                 LazyColumn(
                     Modifier
                         .fillMaxSize()
                         .momentsScrollEdgeChrome(),
+                    state = listState,
                     userScrollEnabled = conversationMenuSelection == null,
                 ) {
                     items(
@@ -174,6 +179,11 @@ fun ArchivedConversationsView(
                             onPlayViewOnce = onPlayViewOnce?.let { play -> { play(conversation) } },
                             isPreparingViewOnce = preparingViewOnceConversationId == id,
                         )
+                    }
+                    if (viewModel.canLoadMoreConversations) {
+                        item(key = "archived-load-more") {
+                            InboxLoadMoreRow(isLoading = viewModel.isLoadingMoreConversations)
+                        }
                     }
                 }
             }

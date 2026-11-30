@@ -25,7 +25,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -61,6 +63,7 @@ import com.moments.android.views.messaging.services.InboxViewOncePreparation
 import com.moments.android.views.messaging.services.InboxViewOncePresentation
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -1130,7 +1133,8 @@ private fun MessagingConversationList(
         viewModel.conversations.isEmpty() &&
             viewModel.archivedConversations.isEmpty() &&
             outgoingPending.isEmpty() &&
-            !isSearching
+            !isSearching &&
+            !viewModel.canLoadMoreConversations
 
     when {
         viewModel.isLoading && viewModel.conversations.isEmpty() && viewModel.archivedConversations.isEmpty() && outgoingPending.isEmpty() && !isSearching -> {
@@ -1165,10 +1169,13 @@ private fun MessagingConversationList(
                 val reqRows = outgoingPending.map { MergedListRow.OutgoingRequestItem(it) }
                 (convRows + reqRows).sortedByDescending { it.timestamp.time }
             }
+            val listState = rememberLazyListState()
+            InboxLoadMoreEffect(listState, viewModel)
             LazyColumn(
                 Modifier
                     .fillMaxSize()
                     .momentsScrollEdgeChrome(),
+                state = listState,
                 userScrollEnabled = conversationMenuSelection == null,
             ) {
                 items(
@@ -1212,8 +1219,47 @@ private fun MessagingConversationList(
                         }
                     }
                 }
+                if (viewModel.canLoadMoreConversations) {
+                    item(key = "inbox-load-more") {
+                        InboxLoadMoreRow(isLoading = viewModel.isLoadingMoreConversations)
+                    }
+                }
             }
         }
+    }
+}
+
+/** Filas finales que, al verse, piden la siguiente página antigua del inbox. */
+private const val INBOX_PREFETCH_ROWS = 5
+
+/**
+ * Pide la siguiente página antigua cuando las últimas filas son visibles. Se relanza tras cada
+ * página por si el pie sigue a la vista (p. ej. una página entera de archivadas).
+ */
+@Composable
+internal fun InboxLoadMoreEffect(listState: LazyListState, viewModel: MessagingViewModel) {
+    val nearEnd by remember(listState) {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            val lastVisible = info.visibleItemsInfo.lastOrNull()?.index ?: -1
+            lastVisible >= 0 && lastVisible >= info.totalItemsCount - INBOX_PREFETCH_ROWS
+        }
+    }
+    LaunchedEffect(nearEnd, viewModel.canLoadMoreConversations, viewModel.loadedConversationPages) {
+        if (nearEnd) viewModel.loadMoreConversationsIfNeeded()
+    }
+}
+
+/** Fila final del inbox: indicador mientras llega la siguiente página antigua. */
+@Composable
+internal fun InboxLoadMoreRow(isLoading: Boolean) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(44.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (isLoading) MomentsCircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
     }
 }
 

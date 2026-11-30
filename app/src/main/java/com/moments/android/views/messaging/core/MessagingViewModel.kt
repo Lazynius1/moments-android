@@ -83,6 +83,10 @@ class MessagingViewModel(
     var isSearchingContent by mutableStateOf(false); private set
     var participantStates by mutableStateOf<Map<String, InboxParticipantState>>(emptyMap()); private set
     var draftTexts by mutableStateOf<Map<String, String>>(emptyMap()); private set
+    /** Paginación del inbox directo (ventana viva + páginas antiguas en ChatService). */
+    var canLoadMoreConversations by mutableStateOf(false); private set
+    var isLoadingMoreConversations by mutableStateOf(false); private set
+    var loadedConversationPages by mutableStateOf(0); private set
 
     private var hasLoadedConversations = false
     var isLoading by mutableStateOf(true); private set
@@ -160,6 +164,7 @@ class MessagingViewModel(
                 conversations = applyingInboxSnapshot(active)
                 archivedConversations = applyingInboxSnapshot(archived)
                 hasUnreadMessages = (active + archived).any { it.isUnreadFor(userId) }
+                canLoadMoreConversations = ChatService.directInboxHasMore(userId)
                 errorMessage = null
                 isLoading = false
 
@@ -183,6 +188,22 @@ class MessagingViewModel(
                     isLoading = false
                 }
             }
+        }
+    }
+
+    /** Siguiente página antigua del inbox directo; llega fusionada por [fetchConversations]. */
+    fun loadMoreConversationsIfNeeded() {
+        val userId = currentUserId ?: return
+        if (!hasLoadedConversations || isLoadingMoreConversations || !ChatService.directInboxHasMore(userId)) return
+        isLoadingMoreConversations = true
+        viewModelScope.launch {
+            val loaded = try {
+                ChatService.loadMoreDirectConversations(userId)
+            } finally {
+                isLoadingMoreConversations = false
+            }
+            canLoadMoreConversations = ChatService.directInboxHasMore(userId)
+            if (loaded) loadedConversationPages += 1
         }
     }
 
@@ -883,6 +904,7 @@ class MessagingViewModel(
 
     fun stopListening() {
         hasLoadedConversations = false
+        canLoadMoreConversations = false
         ChatService.stopConversationsListener()
     }
 
