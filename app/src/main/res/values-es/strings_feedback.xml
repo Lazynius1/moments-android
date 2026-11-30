@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_settings_row_title">Enviar comentarios</string>
+    <string name="feedback_settings_row_subtitle">Informa de un problema o comparte una idea</string>
+    <string name="feedback_title">Enviar comentarios</string>
+    <string name="feedback_subtitle">Cuéntanos qué pasa. Tu mensaje llega directamente al equipo de Moments.</string>
+    <string name="feedback_type_bug_title">Algo no funciona</string>
+    <string name="feedback_type_bug_subtitle">Errores, cierres o cosas que no cargan</string>
+    <string name="feedback_type_idea_title">Idea o sugerencia</string>
+    <string name="feedback_type_idea_subtitle">Dinos qué haría Moments mejor</string>
+    <string name="feedback_type_safety_title">Problema de seguridad</string>
+    <string name="feedback_type_safety_subtitle">Alguien en riesgo, un menor en peligro o conductas dañinas</string>
+    <string name="feedback_type_other_title">Otra cosa</string>
+    <string name="feedback_type_other_subtitle">Cualquier otro comentario sobre la app</string>
+    <string name="feedback_message_title">Tu mensaje</string>
+    <string name="feedback_message_placeholder">Describe qué ha pasado o qué te gustaría ver…</string>
+    <string name="feedback_send">Enviar</string>
+    <string name="feedback_success_title">Gracias por tus comentarios</string>
+    <string name="feedback_success_message">Leemos todos los mensajes. Los de seguridad se revisan primero.</string>
+    <string name="feedback_error">No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.</string>
+</resources>

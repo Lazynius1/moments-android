@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_settings_row_title">Feedback sturen</string>
+    <string name="feedback_settings_row_subtitle">Meld een probleem of deel een idee</string>
+    <string name="feedback_title">Feedback sturen</string>
+    <string name="feedback_subtitle">Vertel ons wat er aan de hand is. Je bericht gaat direct naar het Moments-team.</string>
+    <string name="feedback_type_bug_title">Iets werkt niet</string>
+    <string name="feedback_type_bug_subtitle">Fouten, crashes of dingen die niet laden</string>
+    <string name="feedback_type_idea_title">Idee of suggestie</string>
+    <string name="feedback_type_idea_subtitle">Vertel ons wat Moments beter zou maken</string>
+    <string name="feedback_type_safety_title">Veiligheidsprobleem</string>
+    <string name="feedback_type_safety_subtitle">Iemand in gevaar, een minderjarige in nood of schadelijk gedrag</string>
+    <string name="feedback_type_other_title">Iets anders</string>
+    <string name="feedback_type_other_subtitle">Elke andere opmerking over de app</string>
+    <string name="feedback_message_title">Je bericht</string>
+    <string name="feedback_message_placeholder">Beschrijf wat er gebeurde of wat je graag zou zien…</string>
+    <string name="feedback_send">Versturen</string>
+    <string name="feedback_success_title">Bedankt voor je feedback</string>
+    <string name="feedback_success_message">We lezen elk bericht. Veiligheidsmeldingen bekijken we eerst.</string>
+    <string name="feedback_error">Versturen mislukt. Controleer je verbinding en probeer het opnieuw.</string>
+</resources>

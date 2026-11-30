@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_settings_row_title">의견 보내기</string>
+    <string name="feedback_settings_row_subtitle">문제를 신고하거나 아이디어를 공유하세요</string>
+    <string name="feedback_title">의견 보내기</string>
+    <string name="feedback_subtitle">무슨 일인지 알려 주세요. 메시지는 Moments 팀에 바로 전달돼요.</string>
+    <string name="feedback_type_bug_title">뭔가 작동하지 않아요</string>
+    <string name="feedback_type_bug_subtitle">오류, 앱 종료 또는 로드되지 않는 항목</string>
+    <string name="feedback_type_idea_title">아이디어 또는 제안</string>
+    <string name="feedback_type_idea_subtitle">Moments를 더 좋게 만들 방법을 알려 주세요</string>
+    <string name="feedback_type_safety_title">안전 문제</string>
+    <string name="feedback_type_safety_subtitle">위험에 처한 사람, 위험한 상황의 미성년자 또는 유해한 행동</string>
+    <string name="feedback_type_other_title">기타</string>
+    <string name="feedback_type_other_subtitle">앱에 대한 기타 의견</string>
+    <string name="feedback_message_title">메시지</string>
+    <string name="feedback_message_placeholder">무슨 일이 있었는지 또는 원하는 기능을 적어 주세요…</string>
+    <string name="feedback_send">보내기</string>
+    <string name="feedback_success_title">의견 감사합니다</string>
+    <string name="feedback_success_message">모든 메시지를 읽고 있어요. 안전 관련 신고는 가장 먼저 검토해요.</string>
+    <string name="feedback_error">보내지 못했어요. 연결을 확인하고 다시 시도해 주세요.</string>
+</resources>

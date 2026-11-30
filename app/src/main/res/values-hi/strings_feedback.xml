@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_settings_row_title">फ़ीडबैक भेजें</string>
+    <string name="feedback_settings_row_subtitle">कोई समस्या बताएँ या आइडिया शेयर करें</string>
+    <string name="feedback_title">फ़ीडबैक भेजें</string>
+    <string name="feedback_subtitle">हमें बताएँ क्या हो रहा है। आपका मैसेज सीधे Moments टीम तक पहुँचता है।</string>
+    <string name="feedback_type_bug_title">कुछ काम नहीं कर रहा</string>
+    <string name="feedback_type_bug_subtitle">एरर, क्रैश या चीज़ें जो लोड नहीं होतीं</string>
+    <string name="feedback_type_idea_title">आइडिया या सुझाव</string>
+    <string name="feedback_type_idea_subtitle">बताएँ किस चीज़ से Moments बेहतर होगा</string>
+    <string name="feedback_type_safety_title">सुरक्षा से जुड़ी चिंता</string>
+    <string name="feedback_type_safety_subtitle">कोई खतरे में है, कोई नाबालिग जोखिम में है या नुकसानदेह व्यवहार</string>
+    <string name="feedback_type_other_title">कुछ और</string>
+    <string name="feedback_type_other_subtitle">ऐप के बारे में कोई और टिप्पणी</string>
+    <string name="feedback_message_title">आपका मैसेज</string>
+    <string name="feedback_message_placeholder">बताएँ क्या हुआ या आप क्या देखना चाहेंगे…</string>
+    <string name="feedback_send">भेजें</string>
+    <string name="feedback_success_title">फ़ीडबैक के लिए धन्यवाद</string>
+    <string name="feedback_success_message">हम हर मैसेज पढ़ते हैं। सुरक्षा रिपोर्ट पहले देखी जाती हैं।</string>
+    <string name="feedback_error">भेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+</resources>

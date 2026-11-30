@@ -50,6 +50,7 @@ import com.google.android.ump.UserMessagingPlatform
 import com.moments.android.R
 import com.moments.android.ad.AdMobConfiguration
 import com.moments.android.ad.findActivity
+import com.moments.android.reportes.FeedbackSheet
 import com.moments.android.services.auth.AuthService
 import com.moments.android.utilities.MomentsPressDefaults
 import com.moments.android.utilities.legacyPoppinsSize
@@ -142,6 +143,11 @@ fun HelpSection(onRoute: (SettingsRoute) -> Unit) {
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
     var requiresPrivacyOptions by remember { mutableStateOf(false) }
+    var showFeedback by remember { mutableStateOf(false) }
+
+    if (showFeedback) {
+        FeedbackSheet(onDismiss = { showFeedback = false })
+    }
 
     LaunchedEffect(Unit) {
         val status = UserMessagingPlatform.getConsentInformation(context)
@@ -166,10 +172,9 @@ fun HelpSection(onRoute: (SettingsRoute) -> Unit) {
         )
         SettingsRow(
             icon = Icons.Filled.ReportProblem,
-            title = stringResource(R.string.settings_sections_report_problem),
-            subtitle = stringResource(R.string.settings_sections_report_problem_subtitle),
-            isExternal = true,
-            onClick = { uriHandler.openUri("https://momentsapp.app/report") },
+            title = stringResource(R.string.feedback_settings_row_title),
+            subtitle = stringResource(R.string.feedback_settings_row_subtitle),
+            onClick = { showFeedback = true },
         )
         SettingsRow(
             icon = Icons.Filled.Policy,

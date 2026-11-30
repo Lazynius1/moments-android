@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_settings_row_title">フィードバックを送信</string>
+    <string name="feedback_settings_row_subtitle">問題の報告やアイデアの共有</string>
+    <string name="feedback_title">フィードバックを送信</string>
+    <string name="feedback_subtitle">どんなことでも教えてください。メッセージはMomentsチームに直接届きます。</string>
+    <string name="feedback_type_bug_title">うまく動かない</string>
+    <string name="feedback_type_bug_subtitle">エラー、クラッシュ、読み込まないもの</string>
+    <string name="feedback_type_idea_title">アイデア・提案</string>
+    <string name="feedback_type_idea_subtitle">Momentsをもっと良くするアイデア</string>
+    <string name="feedback_type_safety_title">安全上の懸念</string>
+    <string name="feedback_type_safety_subtitle">危険にさらされている人、未成年者への危険、有害な行為</string>
+    <string name="feedback_type_other_title">その他</string>
+    <string name="feedback_type_other_subtitle">アプリに関するその他のご意見</string>
+    <string name="feedback_message_title">メッセージ</string>
+    <string name="feedback_message_placeholder">何が起きたか、どんな機能がほしいかを書いてください…</string>
+    <string name="feedback_send">送信</string>
+    <string name="feedback_success_title">フィードバックありがとうございます</string>
+    <string name="feedback_success_message">すべてのメッセージを読んでいます。安全に関する報告は最優先で確認します。</string>
+    <string name="feedback_error">送信できませんでした。接続を確認してもう一度お試しください。</string>
+</resources>

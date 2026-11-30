@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_settings_row_title">Geri bildirim gönder</string>
+    <string name="feedback_settings_row_subtitle">Bir sorun bildir veya fikrini paylaş</string>
+    <string name="feedback_title">Geri bildirim gönder</string>
+    <string name="feedback_subtitle">Neler olduğunu anlat. Mesajın doğrudan Moments ekibine ulaşır.</string>
+    <string name="feedback_type_bug_title">Bir şey çalışmıyor</string>
+    <string name="feedback_type_bug_subtitle">Hatalar, çökmeler veya yüklenmeyen şeyler</string>
+    <string name="feedback_type_idea_title">Fikir veya öneri</string>
+    <string name="feedback_type_idea_subtitle">Moments\'ı neyin daha iyi yapacağını söyle</string>
+    <string name="feedback_type_safety_title">Güvenlik endişesi</string>
+    <string name="feedback_type_safety_subtitle">Risk altında biri, tehlikedeki bir çocuk veya zararlı davranış</string>
+    <string name="feedback_type_other_title">Başka bir şey</string>
+    <string name="feedback_type_other_subtitle">Uygulama hakkında diğer yorumlar</string>
+    <string name="feedback_message_title">Mesajın</string>
+    <string name="feedback_message_placeholder">Ne olduğunu veya ne görmek istediğini anlat…</string>
+    <string name="feedback_send">Gönder</string>
+    <string name="feedback_success_title">Geri bildirimin için teşekkürler</string>
+    <string name="feedback_success_message">Her mesajı okuyoruz. Güvenlik bildirimlerine öncelik veriyoruz.</string>
+    <string name="feedback_error">Gönderilemedi. Bağlantını kontrol edip tekrar dene.</string>
+</resources>

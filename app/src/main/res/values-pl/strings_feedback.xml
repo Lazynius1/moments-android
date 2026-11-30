@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_settings_row_title">Wyślij opinię</string>
+    <string name="feedback_settings_row_subtitle">Zgłoś problem lub podziel się pomysłem</string>
+    <string name="feedback_title">Wyślij opinię</string>
+    <string name="feedback_subtitle">Powiedz nam, co się dzieje. Twoja wiadomość trafi prosto do zespołu Moments.</string>
+    <string name="feedback_type_bug_title">Coś nie działa</string>
+    <string name="feedback_type_bug_subtitle">Błędy, awarie lub rzeczy, które się nie ładują</string>
+    <string name="feedback_type_idea_title">Pomysł lub sugestia</string>
+    <string name="feedback_type_idea_subtitle">Powiedz nam, co ulepszyłoby Moments</string>
+    <string name="feedback_type_safety_title">Problem z bezpieczeństwem</string>
+    <string name="feedback_type_safety_subtitle">Ktoś w niebezpieczeństwie, zagrożone dziecko lub szkodliwe zachowanie</string>
+    <string name="feedback_type_other_title">Coś innego</string>
+    <string name="feedback_type_other_subtitle">Każdy inny komentarz o aplikacji</string>
+    <string name="feedback_message_title">Twoja wiadomość</string>
+    <string name="feedback_message_placeholder">Opisz, co się stało lub co chciałbyś zobaczyć…</string>
+    <string name="feedback_send">Wyślij</string>
+    <string name="feedback_success_title">Dzięki za opinię</string>
+    <string name="feedback_success_message">Czytamy każdą wiadomość. Zgłoszenia dotyczące bezpieczeństwa sprawdzamy najpierw.</string>
+    <string name="feedback_error">Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.</string>
+</resources>

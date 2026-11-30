@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_settings_row_title">Send Feedback</string>
+    <string name="feedback_settings_row_subtitle">Report a problem or share an idea</string>
+    <string name="feedback_title">Send Feedback</string>
+    <string name="feedback_subtitle">Tell us what\'s going on. Your message goes straight to the Moments team.</string>
+    <string name="feedback_type_bug_title">Something isn\'t working</string>
+    <string name="feedback_type_bug_subtitle">Errors, crashes or things that don\'t load</string>
+    <string name="feedback_type_idea_title">Idea or suggestion</string>
+    <string name="feedback_type_idea_subtitle">Tell us what would make Moments better</string>
+    <string name="feedback_type_safety_title">Safety concern</string>
+    <string name="feedback_type_safety_subtitle">Someone at risk, a minor in danger or harmful behavior</string>
+    <string name="feedback_type_other_title">Something else</string>
+    <string name="feedback_type_other_subtitle">Any other comment about the app</string>
+    <string name="feedback_message_title">Your message</string>
+    <string name="feedback_message_placeholder">Describe what happened or what you\'d like to see…</string>
+    <string name="feedback_send">Send</string>
+    <string name="feedback_success_title">Thanks for your feedback</string>
+    <string name="feedback_success_message">We read every message. Safety reports are reviewed first.</string>
+    <string name="feedback_error">Couldn\'t send it. Check your connection and try again.</string>
+</resources>

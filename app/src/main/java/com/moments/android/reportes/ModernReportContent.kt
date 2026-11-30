@@ -386,6 +386,8 @@ fun ReportSuccessView(
     onDismiss: () -> Unit,
     primaryText: Color = if (isSystemInDarkTheme()) Color.White else Color.Black.copy(alpha = 0.9f),
     secondaryText: Color = if (isSystemInDarkTheme()) Color.White.copy(alpha = 0.64f) else Color.Black.copy(alpha = 0.58f),
+    title: String? = null,
+    message: String? = null,
     modifier: Modifier = Modifier,
 ) {
     LaunchedEffect(Unit) {
@@ -416,14 +418,14 @@ fun ReportSuccessView(
         }
         Spacer(Modifier.height(20.dp))
         Text(
-            stringResource(R.string.report_success_title),
+            title ?: stringResource(R.string.report_success_title),
             color = primaryText,
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold,
         )
         Spacer(modifier.height(8.dp))
         Text(
-            stringResource(R.string.report_success_message),
+            message ?: stringResource(R.string.report_success_message),
             color = secondaryText,
             fontSize = 15.sp,
             textAlign = TextAlign.Center,
