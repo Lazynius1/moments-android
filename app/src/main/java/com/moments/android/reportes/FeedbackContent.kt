@@ -98,11 +98,12 @@ fun FeedbackContent(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
             return@Column
         }
 
-        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+        val reportScroll = rememberScrollState()
+        Box(modifier = Modifier.weight(1f).fillMaxWidth().reportKeyboardAware(reportScroll)) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(reportScroll)
                     .padding(top = 12.dp, bottom = if (canSend) 120.dp else 24.dp),
                 verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {

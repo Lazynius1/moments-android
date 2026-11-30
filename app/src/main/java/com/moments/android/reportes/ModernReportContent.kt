@@ -1,5 +1,9 @@
 package com.moments.android.reportes
 
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.ScrollState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -115,11 +119,12 @@ fun ModernReportContent(
                 modifier = Modifier.weight(1f),
             )
         } else {
-            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            val reportScroll = rememberScrollState()
+            Box(modifier = Modifier.weight(1f).fillMaxWidth().reportKeyboardAware(reportScroll)) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
+                        .verticalScroll(reportScroll)
                         .padding(top = 12.dp, bottom = if (selectedCategory != null) 120.dp else 24.dp),
                     verticalArrangement = Arrangement.spacedBy(24.dp),
                 ) {
@@ -194,6 +199,19 @@ fun ModernReportContent(
             }
         }
     }
+}
+
+/**
+ * Los sheets usan ADJUST_NOTHING: el contenido se aparta del teclado por su cuenta y baja
+ * hasta el campo de texto (siempre el último) para que se vea lo que se escribe.
+ */
+@Composable
+fun Modifier.reportKeyboardAware(scrollState: ScrollState): Modifier {
+    val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
+    LaunchedEffect(imeBottom) {
+        if (imeBottom > 0) scrollState.animateScrollTo(scrollState.maxValue)
+    }
+    return imePadding()
 }
 
 @Composable
