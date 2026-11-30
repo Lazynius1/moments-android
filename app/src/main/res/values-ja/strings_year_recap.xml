@@ -92,4 +92,7 @@
     <plurals name="year_recap_trait_chains">
         <item quantity="other">チェーン%d件</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Momentsで過ごしたあなたの2026 ✨</string>
+    <string name="notification_year_recap_body">あなたの瞬間、あなたの仲間、そして今年のあなたらしさ。見てみる？</string>
 </resources>

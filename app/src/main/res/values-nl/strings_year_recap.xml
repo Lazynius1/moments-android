@@ -102,4 +102,7 @@
         <item quantity="one">%d ketting</item>
         <item quantity="other">%d kettingen</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Jouw 2026 op Moments ✨</string>
+    <string name="notification_year_recap_body">Je momenten, je mensen en je persoonlijkheid van het jaar. Zullen we kijken?</string>
 </resources>

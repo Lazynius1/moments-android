@@ -122,4 +122,7 @@
         <item quantity="many">%d łańcuchów</item>
         <item quantity="other">%d łańcucha</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Twój 2026 w Moments ✨</string>
+    <string name="notification_year_recap_body">Twoje momenty, twoi ludzie i twoja osobowość roku. Zerkniemy?</string>
 </resources>

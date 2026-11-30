@@ -145,6 +145,8 @@ object NotificationPresentationCoordinator {
     private fun mapPushPayload(userInfo: Map<String, Any?>): MomentsNotification? {
         val rawType = userInfo["type"] as? String ?: return null
         val notificationType = mapPushType(rawType) ?: return null
+        // El resumen anual usa targetId = año: no debe leerse como momento ni conversación.
+        val isYearRecap = notificationType == NotificationType.YEAR_RECAP
         // `userId` en pushes sociales suele ser el destinatario; en reacciones a veces es el actor.
         // Va al final para que new_follower use `followerId` (si no, senderId == currentUser y se suprime).
         val senderId = firstString(
@@ -163,7 +165,7 @@ object NotificationPresentationCoordinator {
             isPending = true,
             message = firstString(userInfo, listOf("reactionEmojis")),
             downloadURL = firstString(userInfo, listOf("downloadURL")),
-            momentId = firstString(userInfo, listOf("momentId", "targetId")),
+            momentId = if (isYearRecap) null else firstString(userInfo, listOf("momentId", "targetId")),
             storyId = firstString(userInfo, listOf("storyId")),
             storyAuthorId = firstString(userInfo, listOf("storyAuthorId", "storyOwnerId")),
             mentionContext = firstString(userInfo, listOf("mentionContext")),
@@ -175,7 +177,7 @@ object NotificationPresentationCoordinator {
                 listOf("reactionCount", "unreadInConvo", "moderatedMediaCount", "aggregateCount"),
             ),
             commentId = firstString(userInfo, listOf("commentId")),
-            conversationId = firstString(userInfo, listOf("conversationId", "groupId", "targetId")),
+            conversationId = if (isYearRecap) null else firstString(userInfo, listOf("conversationId", "groupId", "targetId")),
             echoId = firstString(userInfo, listOf("echoId")),
             moderationScope = firstString(userInfo, listOf("moderationScope")),
             chainId = firstString(userInfo, listOf("chainId")),
@@ -200,6 +202,7 @@ object NotificationPresentationCoordinator {
         "message_reaction" -> NotificationType.MESSAGE_REACTION
         "chat_buzz" -> NotificationType.CHAT_BUZZ
         "gentle_reminder" -> NotificationType.GENTLE_REMINDER
+        "year_recap" -> NotificationType.YEAR_RECAP
         "moment_reaction" -> NotificationType.REACTION
         "moment_comment" -> NotificationType.COMMENT
         "story_reaction" -> NotificationType.STORY_REACTION

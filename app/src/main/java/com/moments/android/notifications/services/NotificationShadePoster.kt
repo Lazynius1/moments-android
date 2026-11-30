@@ -216,7 +216,7 @@ object NotificationShadePoster {
         return when (type) {
             "message", "new_message", "group_message", "message_reaction", "chat_buzz", "message_request_v2" ->
                 CHANNEL_MESSAGES
-            "gentle_reminder" -> CHANNEL_REMINDERS
+            "gentle_reminder", "year_recap" -> CHANNEL_REMINDERS
             else -> CHANNEL_SOCIAL
         }
     }

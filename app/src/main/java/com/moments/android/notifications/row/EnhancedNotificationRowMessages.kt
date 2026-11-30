@@ -220,7 +220,9 @@ object EnhancedNotificationRowMessages {
             }
             NotificationType.MEDIA_MODERATION ->
                 AnnotatedString(ctx.getString(R.string.notifications_message_media_moderation))
-            NotificationType.MESSAGE_REACTION, NotificationType.CHAT_BUZZ, NotificationType.GENTLE_REMINDER -> {
+            NotificationType.MESSAGE_REACTION, NotificationType.CHAT_BUZZ, NotificationType.GENTLE_REMINDER,
+            NotificationType.YEAR_RECAP,
+            -> {
                 val copy = NotificationCopyResolver.resolve(first)
                 AnnotatedString(copy.body ?: copy.title)
             }
@@ -309,7 +311,9 @@ object EnhancedNotificationRowMessages {
             }
             NotificationType.MEDIA_MODERATION ->
                 AnnotatedString(ctx.getString(R.string.notifications_message_media_moderation))
-            NotificationType.MESSAGE_REACTION, NotificationType.CHAT_BUZZ, NotificationType.GENTLE_REMINDER -> {
+            NotificationType.MESSAGE_REACTION, NotificationType.CHAT_BUZZ, NotificationType.GENTLE_REMINDER,
+            NotificationType.YEAR_RECAP,
+            -> {
                 val copy = NotificationCopyResolver.resolve(first)
                 AnnotatedString(copy.body ?: copy.title)
             }

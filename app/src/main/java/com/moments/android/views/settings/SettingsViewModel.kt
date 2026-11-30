@@ -137,6 +137,10 @@ class SettingsViewModel {
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
         val updated = notificationPreferences.toMutableMap().apply { put(type, isEnabled) }
         notificationPreferences = updated
+        if (type == "gentleReminders") {
+            // El push de lanzamiento del resumen anual respeta este mismo interruptor.
+            com.moments.android.views.yearrecap.YearRecapService.setLaunchTopicEnabled(isEnabled)
+        }
         scope.launch(Dispatchers.IO) {
             firestoreService.updateNotificationPreferences(userId, updated)
         }

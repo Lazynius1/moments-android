@@ -102,4 +102,7 @@
         <item quantity="one">%d zincir</item>
         <item quantity="other">%d zincir</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Moments\'ta 2026 yılın ✨</string>
+    <string name="notification_year_recap_body">Anların, insanların ve bu yılki kişiliğin. Bakalım mı?</string>
 </resources>

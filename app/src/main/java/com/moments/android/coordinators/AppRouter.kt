@@ -2,6 +2,7 @@ package com.moments.android.coordinators
 
 import com.moments.android.notifications.services.NotificationNavigationService
 import com.moments.android.notifications.services.NotificationOpenIntentStore
+import com.moments.android.views.yearrecap.YearRecapService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,6 +37,8 @@ object AppRouter {
         data object OwnProfileTab : Destination()
         data class UserProfileInFeed(val userId: String) : Destination()
         data object ShowExplore : Destination()
+        /** Push de lanzamiento del resumen anual: feed + reproductor. */
+        data object YearRecap : Destination()
     }
 
     private val _pending = MutableStateFlow<Destination?>(null)
@@ -154,6 +157,11 @@ object AppRouter {
                 context.setSelectedTab(0)
                 NavigationEventBus.emit(CoordinatorNavigationEvent.ShowExploreView)
             }
+            Destination.YearRecap -> {
+                // FeedView abre el reproductor cuando YearRecapService confirma disponibilidad.
+                context.setSelectedTab(0)
+                YearRecapService.requestOpen()
+            }
         }
 
         clearPending()
@@ -193,5 +201,6 @@ val AppRouter.Destination.legacyPendingNavigation: NotificationNavigationService
         AppRouter.Destination.OwnProfileTab,
         is AppRouter.Destination.UserProfileInFeed,
         AppRouter.Destination.ShowExplore,
+        AppRouter.Destination.YearRecap,
         -> null
     }

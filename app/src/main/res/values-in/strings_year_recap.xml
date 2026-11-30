@@ -92,4 +92,7 @@
     <plurals name="year_recap_trait_chains">
         <item quantity="other">%d rantai</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">2026-mu di Moments ✨</string>
+    <string name="notification_year_recap_body">Momenmu, orang-orangmu, dan kepribadianmu tahun ini. Lihat yuk?</string>
 </resources>

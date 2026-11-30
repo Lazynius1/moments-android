@@ -112,4 +112,7 @@
         <item quantity="many">%d cadenes</item>
         <item quantity="other">%d cadenes</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">El teu 2026 a Moments ✨</string>
+    <string name="notification_year_recap_body">Els teus moments, la teva gent i la teva personalitat de l\'any. Ho mirem?</string>
 </resources>

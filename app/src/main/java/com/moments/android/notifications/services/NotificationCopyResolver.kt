@@ -33,6 +33,10 @@ object NotificationCopyResolver {
                 ctx.getString(R.string.notification_chat_buzz_single),
             )
             NotificationType.GENTLE_REMINDER -> gentleReminderCopy(ctx, notification)
+            NotificationType.YEAR_RECAP -> NotificationBannerCopy(
+                ctx.getString(R.string.notification_year_recap_title),
+                ctx.getString(R.string.notification_year_recap_body),
+            )
             NotificationType.REACTION -> momentReactionCopy(ctx, notification)
             NotificationType.STORY_REACTION -> storyReactionCopy(ctx, notification)
             NotificationType.COMMENT -> commentCopy(ctx, notification)

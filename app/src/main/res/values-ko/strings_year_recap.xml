@@ -92,4 +92,7 @@
     <plurals name="year_recap_trait_chains">
         <item quantity="other">체인 %d개</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Moments에서의 나의 2026 ✨</string>
+    <string name="notification_year_recap_body">나의 순간들, 나의 사람들, 그리고 올해의 나의 성격. 같이 볼까요?</string>
 </resources>

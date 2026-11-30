@@ -92,4 +92,7 @@
     <plurals name="year_recap_trait_chains">
         <item quantity="other">%d 條串連</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">你在 Moments 的 2026 ✨</string>
+    <string name="notification_year_recap_body">你的時刻、你的朋友，還有你的年度個性。一起看看？</string>
 </resources>

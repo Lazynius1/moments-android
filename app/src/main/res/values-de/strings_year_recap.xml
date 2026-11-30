@@ -102,4 +102,7 @@
         <item quantity="one">%d Kette</item>
         <item quantity="other">%d Ketten</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Dein 2026 auf Moments ✨</string>
+    <string name="notification_year_recap_body">Deine Momente, deine Leute und deine Persönlichkeit des Jahres. Schauen wir rein?</string>
 </resources>

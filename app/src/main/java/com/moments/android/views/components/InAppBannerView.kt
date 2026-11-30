@@ -894,7 +894,7 @@ private fun bannerTextLines(
     if (isSystemTimeLimitBanner(notification)) {
         return BannerTextLines(copy.title, copy.body)
     }
-    if (notification.type == NotificationType.GENTLE_REMINDER) {
+    if (notification.type == NotificationType.GENTLE_REMINDER || notification.type == NotificationType.YEAR_RECAP) {
         return BannerTextLines(copy.title, copy.body)
     }
     // Título (frase) + subtitle (CTA en notification_mutual_connection_body).
@@ -1177,6 +1177,7 @@ private fun routeBannerTap(notification: MomentsNotification, context: android.c
             ChatNavigationIntentStore.enqueueBuzz(conversationId, notification.buzzEventId)
             NotificationNavigationService.navigateToConversation(conversationId)
         }
+        NotificationType.YEAR_RECAP -> NotificationNavigationService.navigateToYearRecap()
         NotificationType.DATA_EXPORT_READY -> notification.downloadURL?.let { url ->
             runCatching {
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -1203,7 +1204,7 @@ private fun colorFor(type: NotificationType): Color = when (type) {
     NotificationType.STORY_CHAIN_CONTINUED -> Color(0xFF5856D6) // .indigo
     NotificationType.ECHO_SUGGESTION, NotificationType.MEDIA_MODERATION -> Color(0xFFFF9500) // .orange
     NotificationType.CHAT_BUZZ -> Color(0xFF32ADE6) // .cyan
-    NotificationType.GENTLE_REMINDER -> Color(0xFF00C7BE) // .mint
+    NotificationType.GENTLE_REMINDER, NotificationType.YEAR_RECAP -> Color(0xFF00C7BE) // .mint
     else -> Color.Gray
 }
 

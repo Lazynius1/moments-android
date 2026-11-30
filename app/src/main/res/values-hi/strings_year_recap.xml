@@ -102,4 +102,7 @@
         <item quantity="one">%d चेन</item>
         <item quantity="other">%d चेन</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Moments पर आपका 2026 ✨</string>
+    <string name="notification_year_recap_body">आपके पल, आपके लोग और इस साल की आपकी पर्सनैलिटी। देखें?</string>
 </resources>

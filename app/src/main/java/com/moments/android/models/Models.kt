@@ -1396,7 +1396,9 @@ enum class NotificationType(val raw: String) {
     ECHO_SUGGESTION("echoSuggestion"),
     DATA_EXPORT_READY("data_export_ready"),
     STORY_CHAIN_CONTINUED("storyChainContinued"),
-    MEDIA_MODERATION("mediaModeration");
+    MEDIA_MODERATION("mediaModeration"),
+    /** Push de lanzamiento del resumen anual (solo push; el servidor no crea doc de actividad). */
+    YEAR_RECAP("yearRecap");
 
     companion object { fun from(raw: String?) = entries.firstOrNull { it.raw == raw } }
     // displayName / systemIconName (localizados + SF Symbols) → capa de UI.
@@ -1448,7 +1450,8 @@ data class MomentsNotification(
          */
         fun from(id: String?, data: Map<String, Any?>): MomentsNotification? {
             val typeRaw = data["type"] as? String ?: return null
-            val type = NotificationType.from(typeRaw) ?: NotificationType.NEW_FOLLOWER
+            val type = NotificationType.from(typeRaw)
+                ?: if (typeRaw == "year_recap") NotificationType.YEAR_RECAP else NotificationType.NEW_FOLLOWER
             val isPending = data["isPending"] as? Boolean
                 ?: (data["isRead"] as? Boolean)?.let { !it }
                 ?: true

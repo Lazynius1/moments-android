@@ -226,6 +226,7 @@ fun NotificationsScreen(
                 }
             }
             NotificationType.GENTLE_REMINDER -> AppRouter.navigate(AppRouter.Destination.Creator)
+            NotificationType.YEAR_RECAP -> AppRouter.navigate(AppRouter.Destination.YearRecap)
             NotificationType.ECHO_SUGGESTION ->
                 first.echoId?.let { AppRouter.navigate(AppRouter.Destination.Echo(it)) }
             NotificationType.STORY_CHAIN_CONTINUED ->

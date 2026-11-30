@@ -58,6 +58,11 @@ object NotificationNavigationService {
         AppRouter.navigate(AppRouter.Destination.Creator)
     }
 
+    /** Feed + reproductor del resumen anual (solo si sigue disponible para esta cuenta). */
+    fun navigateToYearRecap() {
+        AppRouter.navigate(AppRouter.Destination.YearRecap)
+    }
+
     fun handleNotificationData(userInfo: Map<String, Any?>) {
         val type = userInfo["type"] as? String ?: return
         if (type == "group_invitation") {
@@ -114,6 +119,7 @@ object NotificationNavigationService {
             }
             "mention" -> handleMention(userInfo)
             "gentle_reminder" -> navigateToCreator()
+            "year_recap" -> navigateToYearRecap()
             "storyChainContinued" -> {
                 val chainId = userInfo["chainId"] as? String
                 val chainTitle = userInfo["chainTitle"] as? String

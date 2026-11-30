@@ -180,6 +180,7 @@ class MomentsTabNavigator(val state: MomentsTabNavigationState) {
             }
             is MomentsNavKey.Echo,
             is MomentsNavKey.EchoSuggestion,
+            MomentsNavKey.YearRecap,
             -> {
                 target.navigateViaAppRouter()
                 return

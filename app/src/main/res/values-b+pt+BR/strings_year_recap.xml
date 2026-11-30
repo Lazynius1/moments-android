@@ -112,4 +112,7 @@
         <item quantity="many">%d correntes</item>
         <item quantity="other">%d correntes</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Seu 2026 no Moments ✨</string>
+    <string name="notification_year_recap_body">Seus momentos, sua galera e sua personalidade do ano. Bora ver?</string>
 </resources>

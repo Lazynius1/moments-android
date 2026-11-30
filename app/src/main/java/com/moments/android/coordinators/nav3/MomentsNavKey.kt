@@ -74,6 +74,10 @@ sealed interface MomentsNavKey : NavKey {
 
     @Serializable
     data object ShowExplore : MomentsNavKey
+
+    /** Resumen anual (push de lanzamiento): se presenta como diálogo sobre el feed. */
+    @Serializable
+    data object YearRecap : MomentsNavKey
 }
 
 /** AppRouter → Nav3 key. */
@@ -98,6 +102,7 @@ fun AppRouter.Destination.toMomentsNavKey(): MomentsNavKey = when (this) {
     AppRouter.Destination.OwnProfileTab -> MomentsNavKey.OwnProfileTab
     is AppRouter.Destination.UserProfileInFeed -> MomentsNavKey.UserProfileInFeed(userId)
     AppRouter.Destination.ShowExplore -> MomentsNavKey.ShowExplore
+    AppRouter.Destination.YearRecap -> MomentsNavKey.YearRecap
 }
 
 /** Nav3 key → AppRouter (dispatch existente). */
@@ -122,6 +127,7 @@ fun MomentsNavKey.toAppRouterDestination(): AppRouter.Destination = when (this) 
     MomentsNavKey.OwnProfileTab -> AppRouter.Destination.OwnProfileTab
     is MomentsNavKey.UserProfileInFeed -> AppRouter.Destination.UserProfileInFeed(userId)
     MomentsNavKey.ShowExplore -> AppRouter.Destination.ShowExplore
+    MomentsNavKey.YearRecap -> AppRouter.Destination.YearRecap
 }
 
 /** Navega vía AppRouter manteniendo el contrato actual. */

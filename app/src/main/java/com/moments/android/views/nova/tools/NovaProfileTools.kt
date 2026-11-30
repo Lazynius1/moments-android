@@ -193,6 +193,9 @@ class NovaProfileTools(
             val current = fetchUser(userId)
             val merged = (current.notificationPreferences ?: emptyMap()) + preferences
             firestoreService.updateNotificationPreferences(userId, merged)
+            preferences["gentleReminders"]?.let {
+                com.moments.android.views.yearrecap.YearRecapService.setLaunchTopicEnabled(it)
+            }
             mapOf("success" to true, "preferences" to merged)
         }.getOrElse(::failureObject)
 

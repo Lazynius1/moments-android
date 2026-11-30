@@ -112,4 +112,7 @@
         <item quantity="many">%d catene</item>
         <item quantity="other">%d catene</item>
     </plurals>
+    <!-- Push de lanzamiento del resumen anual -->
+    <string name="notification_year_recap_title">Il tuo 2026 su Moments ✨</string>
+    <string name="notification_year_recap_body">I tuoi momenti, la tua gente e la tua personalità dell\'anno. Diamo un\'occhiata?</string>
 </resources>

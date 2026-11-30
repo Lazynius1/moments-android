@@ -71,6 +71,7 @@ import com.moments.android.views.feed.controls.FeedTypePreferences
 import com.moments.android.views.feed.controls.rememberFeedType
 import com.moments.android.views.feed.core.sections.FeedFloatingSelector
 import com.moments.android.views.feed.core.sections.FeedHeaderSection
+import com.moments.android.views.yearrecap.YearRecapPlayerDialog
 import com.moments.android.views.yearrecap.YearRecapService
 import com.moments.android.views.feed.core.sections.FeedListSection
 import com.moments.android.views.feed.core.sections.FeedOverlaysSection
@@ -211,6 +212,7 @@ fun FeedView(
     var shareMoment by remember { mutableStateOf<FeedMoment?>(null) }
     var didScheduleNotificationPrompt by remember { mutableStateOf(false) }
     var showNotificationSummary by remember { mutableStateOf(false) }
+    var showYearRecapFromPush by remember { mutableStateOf(false) }
 
     // --- Helpers (paridad funciones privadas iOS) ---
 
@@ -443,6 +445,17 @@ fun FeedView(
 
     LaunchedEffect(unreadMessages) {
         hasUnreadMessages = unreadMessages > 0
+    }
+
+    // Push `year_recap`: AppRouter deja la apertura pendiente y aquí se presenta
+    // solo cuando la config confirma que el resumen está disponible.
+    val yearRecapPendingOpen = YearRecapService.pendingOpen
+    val yearRecapAvailable = YearRecapService.isAvailable
+    LaunchedEffect(yearRecapPendingOpen, yearRecapAvailable) {
+        if (yearRecapPendingOpen && yearRecapAvailable) {
+            YearRecapService.consumePendingOpen()
+            showYearRecapFromPush = true
+        }
     }
 
     val isPresentingStoryViewer = selectedStoryRoute != null || showStories
@@ -869,6 +882,10 @@ fun FeedView(
 
             // ≡ .permissionPrimerGate(notificationGate)
             PermissionPrimerGateHost(gate = notificationGate)
+
+            if (showYearRecapFromPush) {
+                YearRecapPlayerDialog(onDismiss = { showYearRecapFromPush = false })
+            }
 
             // showStoryChain: iOS “Eliminado en Feed; centralizado en StoryModels” — estado se setea, UI fuera
             @Suppress("UNUSED_VARIABLE")

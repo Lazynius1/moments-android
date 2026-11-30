@@ -1593,6 +1593,8 @@ object AuthService {
             stopSuspensionListener()
             runCatching { LiveLocationSharingService.endActiveSessionForSignOut() }
             FCMTokenService.clearFCMToken()
+            // clearFCMToken no borra el token del dispositivo: el topic seguiría vivo.
+            com.moments.android.views.yearrecap.YearRecapService.resetOnSignOut()
             NotificationService.resetOnSignOut()
             InAppNotificationService.stopListening()
             com.moments.android.views.messaging.services.ChatService.stopConversationsListener()

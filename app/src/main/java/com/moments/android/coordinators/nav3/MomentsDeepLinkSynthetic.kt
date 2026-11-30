@@ -51,6 +51,7 @@ fun MomentsNavKey.deepLinkParent(): NavKey? = when (this) {
 
     MomentsNavKey.ShowExplore -> MomentsTabNavKey.Explore
     MomentsNavKey.ScrollFeedToTop -> null
+    MomentsNavKey.YearRecap -> MomentsTabNavKey.Feed
 }
 
 /**
