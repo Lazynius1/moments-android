@@ -2,8 +2,11 @@ package com.moments.android.reportes
 
 import android.content.Context
 import android.os.Build
+import com.google.firebase.auth.FirebaseAuth
 import com.moments.android.R
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -21,6 +24,15 @@ class AppealService private constructor(
         version = Build.VERSION.RELEASE,
         model = Build.MODEL,
     )
+
+    /** ID token del usuario con sesión iniciada; null si no hay sesión o falla (se envía sin cabecera). */
+    private suspend fun idToken(): String? = try {
+        FirebaseAuth.getInstance().currentUser?.getIdToken(false)?.await()?.token
+    } catch (error: CancellationException) {
+        throw error
+    } catch (_: Exception) {
+        null
+    }
 
     private fun appVersion(): String = try {
         val info = appContext.packageManager.getPackageInfo(appContext.packageName, 0)
@@ -57,7 +69,7 @@ class AppealService private constructor(
             appVersion = appVersion(),
         ).toJson()
 
-        postJson(url, body) { (code, json) ->
+        postJson(url, body, idToken()) { (code, json) ->
             val response = AppealResponse.fromJson(json)
             when (code) {
                 201 -> response
@@ -112,7 +124,7 @@ class AppealService private constructor(
             appVersion = appVersion(),
         ).toJson()
 
-        postJson(url, body) { (code, json) ->
+        postJson(url, body, idToken()) { (code, json) ->
             val response = ModerationReviewCreateResponse.fromJson(json)
             when (code) {
                 201 -> response
@@ -133,7 +145,7 @@ class AppealService private constructor(
         if (userId.isEmpty()) throw AppealError.InvalidUserId
         val encoded = URLEncoder.encode(userId, Charsets.UTF_8.name())
         val url = URL("$baseUrl/api/appeals-status?userId=$encoded")
-        getJson(url) { (code, json) ->
+        getJson(url, idToken()) { (code, json) ->
             when (code) {
                 200 -> AppealsListResponse.fromJson(json).appeals.map { AppealStatus.from(it) }
                 404 -> emptyList()
@@ -152,7 +164,7 @@ class AppealService private constructor(
         }
         val encoded = URLEncoder.encode(ticketNumber, Charsets.UTF_8.name())
         val url = URL("$baseUrl/api/appeals-status?ticketNumber=$encoded")
-        getJson(url) { (code, json) ->
+        getJson(url, idToken()) { (code, json) ->
             when (code) {
                 200 -> AppealStatus.from(SingleAppealResponse.fromJson(json).appeal)
                 404 -> throw AppealError.ValidationError("Apelación no encontrada")
@@ -170,7 +182,7 @@ class AppealService private constructor(
             if (userId.isEmpty()) throw AppealError.InvalidUserId
             val encoded = URLEncoder.encode(userId, Charsets.UTF_8.name())
             val url = URL("$baseUrl/api/moderation-review-requests?userId=$encoded")
-            getJson(url) { (code, json) ->
+            getJson(url, idToken()) { (code, json) ->
                 when (code) {
                     200 -> ModerationReviewListResponse.fromJson(json).requests.map {
                         ModerationReviewStatus.from(it)
@@ -207,21 +219,29 @@ class AppealService private constructor(
         }
     }
 
-    private inline fun <T> postJson(url: URL, body: JSONObject, block: (Pair<Int, JSONObject>) -> T): T =
-        executeRequest(url, "POST", body, block)
+    private inline fun <T> postJson(
+        url: URL,
+        body: JSONObject,
+        authToken: String?,
+        block: (Pair<Int, JSONObject>) -> T,
+    ): T = executeRequest(url, "POST", body, authToken, block)
 
-    private inline fun <T> getJson(url: URL, block: (Pair<Int, JSONObject>) -> T): T =
-        executeRequest(url, "GET", null, block)
+    private inline fun <T> getJson(url: URL, authToken: String?, block: (Pair<Int, JSONObject>) -> T): T =
+        executeRequest(url, "GET", null, authToken, block)
 
     private inline fun <T> executeRequest(
         url: URL,
         method: String,
         body: JSONObject?,
+        authToken: String?,
         block: (Pair<Int, JSONObject>) -> T,
     ): T {
         val connection = (url.openConnection() as HttpURLConnection).apply {
             requestMethod = method
             setRequestProperty("Content-Type", "application/json")
+            if (!authToken.isNullOrEmpty()) {
+                setRequestProperty("Authorization", "Bearer $authToken")
+            }
             connectTimeout = 30_000
             readTimeout = 30_000
             if (body != null) {
