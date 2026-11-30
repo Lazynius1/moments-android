@@ -67,6 +67,8 @@ import com.moments.android.views.feed.stories.StoryRingTraySkeletonRow
 import com.moments.android.views.feed.controls.FeedType
 import com.moments.android.views.feed.controls.FloatingFeedMenu
 import com.moments.android.views.feed.rememberAdaptiveColors
+import com.moments.android.views.yearrecap.YearRecapService
+import com.moments.android.views.yearrecap.YearRecapTrayBubble
 
 /** Port 1:1 de `FeedHeaderSection.swift`. */
 
@@ -177,6 +179,10 @@ fun FeedHeaderBar(
                     .fillMaxWidth()
                     .storyRingChromeFade(chromeWidthPx.toFloat(), with(density) { storyFade.toPx() }, headerBg),
             ) {
+                // «Tu 2026 en Moments»: primera burbuja mientras el resumen anual esté disponible.
+                if (YearRecapService.isAvailable) {
+                    item(key = "year-recap") { YearRecapTrayBubble() }
+                }
                 item {
                     YourStoryRing(
                         onClick = {

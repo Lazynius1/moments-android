@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Tu 2026 en Moments»: resumen anual. -->
+<resources>
+    <string name="year_recap_bubble_label">El teu %1$d</string>
+    <string name="year_recap_banner_title">El teu %1$d a Moments</string>
+    <string name="year_recap_banner_subtitle">El teu any en històries, llocs i gent</string>
+    <string name="year_recap_banner_cta">Veure</string>
+    <string name="year_recap_chrome_title">El teu %1$d</string>
+    <string name="year_recap_mute">Silenciar la música</string>
+    <string name="year_recap_unmute">Activar la música</string>
+    <string name="year_recap_close">Tancar</string>
+    <string name="year_recap_loading">Preparant el teu any…</string>
+    <string name="year_recap_error">No hem pogut carregar el teu resum. Revisa la connexió i torna-ho a provar.</string>
+    <string name="year_recap_retry">Torna-ho a provar</string>
+    <string name="year_recap_unavailable">El teu resum encara no està a punt. Torna d\'aquí a una estona!</string>
+    <string name="year_recap_intro_marquee">EL TEU ANY</string>
+    <string name="year_recap_intro_title">El teu any\n*a Moments*</string>
+    <string name="year_recap_numbers_kicker">Aquest any has explicat</string>
+    <string name="year_recap_month_kicker">El teu mes</string>
+    <string name="year_recap_month_title">%1$s va ser *el teu mes* 🔥</string>
+    <string name="year_recap_month_when">El teu moment: %1$s cap a les %2$s.</string>
+    <string name="year_recap_first_moment">El teu primer moment</string>
+    <string name="year_recap_people_title">La teva\n*gent*</string>
+    <string name="year_recap_people_private">🔒 Això només ho veus tu</string>
+    <string name="year_recap_star_title">El teu moment\n*estrella*</string>
+    <string name="year_recap_star_received">reaccions rebudes</string>
+    <string name="year_recap_star_given">reaccions que has fet</string>
+    <string name="year_recap_star_favorite">la teva preferida</string>
+    <string name="year_recap_echoes_kicker">Els teus Echoes</string>
+    <string name="year_recap_echoes_title">Hi eres\namb els teus</string>
+    <string name="year_recap_echoes_hint">Un Echo ajunta els moments dels teus amics al mateix lloc i alhora.</string>
+    <string name="year_recap_song_kicker">La teva banda sonora</string>
+    <string name="year_recap_personality_kicker">La teva personalitat *Moments*</string>
+    <string name="year_recap_personality_share">Compartir la meva personalitat ↗</string>
+    <string name="year_recap_personality_share_kicker">La meva personalitat *Moments*</string>
+    <string name="year_recap_final_kicker">El teu resum</string>
+    <string name="year_recap_final_title">El meu any\n*a Moments*</string>
+    <string name="year_recap_final_moments">moments</string>
+    <string name="year_recap_final_stories">històries</string>
+    <string name="year_recap_final_days">dies actius</string>
+    <string name="year_recap_final_month">el meu mes</string>
+    <string name="year_recap_final_place">el meu lloc</string>
+    <string name="year_recap_final_personality">la meva personalitat</string>
+    <string name="year_recap_share_stories">Compartir a les històries</string>
+    <string name="year_recap_share_more">Més opcions per compartir</string>
+    <string name="year_recap_share_error">No s\'ha pogut crear la imatge. Torna-ho a provar.</string>
+    <string name="year_recap_light_title">El teu any a Moments\n*just acaba de començar*</string>
+    <string name="year_recap_light_body">Cada història que expliques suma. Continua així i el resum de l\'any que ve serà enorme.</string>
+    <string name="year_recap_persona_storyteller_name">Explicahistòries</string>
+    <string name="year_recap_persona_storyteller_desc">El teu fort són les històries: %1$d aquest any. Expliques el teu dia com ningú.</string>
+    <string name="year_recap_persona_explorer_name">Rodamón</string>
+    <string name="year_recap_persona_explorer_desc">Cada lloc nou, un moment nou.</string>
+    <string name="year_recap_persona_night_owl_name">Mussol</string>
+    <string name="year_recap_persona_night_owl_desc">El teu millor contingut arriba de nit.</string>
+    <string name="year_recap_persona_early_bird_name">Primera llum</string>
+    <string name="year_recap_persona_early_bird_desc">Comparteixes abans que ningú.</string>
+    <string name="year_recap_persona_inner_name">Cercle íntim</string>
+    <string name="year_recap_persona_inner_desc">El que és teu, per als teus.</string>
+    <string name="year_recap_persona_consistent_name">Constància</string>
+    <string name="year_recap_persona_consistent_desc">No falles ni un dia.</string>
+    <string name="year_recap_persona_heart_name">Cor generós</string>
+    <string name="year_recap_persona_heart_desc">Reparteixes reaccions com ningú.</string>
+    <string name="year_recap_persona_original_name">Original</string>
+    <string name="year_recap_persona_original_desc">Ni etiquetes ni motlles.</string>
+    <plurals name="year_recap_stories_word">
+        <item quantity="one">història</item>
+        <item quantity="many">històries</item>
+        <item quantity="other">històries</item>
+    </plurals>
+    <plurals name="year_recap_moments_word">
+        <item quantity="one">moment</item>
+        <item quantity="many">moments</item>
+        <item quantity="other">moments</item>
+    </plurals>
+    <plurals name="year_recap_days_word">
+        <item quantity="one">dia amb alguna cosa a explicar</item>
+        <item quantity="many">dies amb alguna cosa a explicar</item>
+        <item quantity="other">dies amb alguna cosa a explicar</item>
+    </plurals>
+    <plurals name="year_recap_new_followers">
+        <item quantity="one">seguidor nou</item>
+        <item quantity="many">seguidors nous</item>
+        <item quantity="other">seguidors nous</item>
+    </plurals>
+    <plurals name="year_recap_month_times">
+        <item quantity="one">%d vegada que vas explicar alguna cosa.</item>
+        <item quantity="many">%d vegades que vas explicar alguna cosa.</item>
+        <item quantity="other">%d vegades que vas explicar alguna cosa.</item>
+    </plurals>
+    <plurals name="year_recap_places_title">
+        <item quantity="one">lloc amb\n*història* 📍</item>
+        <item quantity="many">llocs amb\n*història* 📍</item>
+        <item quantity="other">llocs amb\n*història* 📍</item>
+    </plurals>
+    <plurals name="year_recap_reactions_word">
+        <item quantity="one">reacció</item>
+        <item quantity="many">reaccions</item>
+        <item quantity="other">reaccions</item>
+    </plurals>
+    <plurals name="year_recap_song_count">
+        <item quantity="one">En %d història</item>
+        <item quantity="many">En %d històries</item>
+        <item quantity="other">En %d històries</item>
+    </plurals>
+    <plurals name="year_recap_trait_stories">
+        <item quantity="one">%d història</item>
+        <item quantity="many">%d històries</item>
+        <item quantity="other">%d històries</item>
+    </plurals>
+    <plurals name="year_recap_trait_chains">
+        <item quantity="one">%d cadena</item>
+        <item quantity="many">%d cadenes</item>
+        <item quantity="other">%d cadenes</item>
+    </plurals>
+</resources>

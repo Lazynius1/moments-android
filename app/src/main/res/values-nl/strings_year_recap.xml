@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Tu 2026 en Moments»: resumen anual. -->
+<resources>
+    <string name="year_recap_bubble_label">Jouw %1$d</string>
+    <string name="year_recap_banner_title">Jouw %1$d op Moments</string>
+    <string name="year_recap_banner_subtitle">Je jaar in verhalen, plekken en mensen</string>
+    <string name="year_recap_banner_cta">Bekijk</string>
+    <string name="year_recap_chrome_title">Jouw %1$d</string>
+    <string name="year_recap_mute">Muziek uit</string>
+    <string name="year_recap_unmute">Muziek aan</string>
+    <string name="year_recap_close">Sluiten</string>
+    <string name="year_recap_loading">Je jaar wordt klaargezet…</string>
+    <string name="year_recap_error">We konden je terugblik niet laden. Check je verbinding en probeer het opnieuw.</string>
+    <string name="year_recap_retry">Opnieuw proberen</string>
+    <string name="year_recap_unavailable">Je terugblik is nog niet klaar. Kom zo nog even terug!</string>
+    <string name="year_recap_intro_marquee">JOUW JAAR</string>
+    <string name="year_recap_intro_title">Jouw jaar\n*op Moments*</string>
+    <string name="year_recap_numbers_kicker">Dit jaar vertelde je</string>
+    <string name="year_recap_month_kicker">Jouw maand</string>
+    <string name="year_recap_month_title">%1$s was *jouw maand* 🔥</string>
+    <string name="year_recap_month_when">Jouw moment: %1$s rond %2$s.</string>
+    <string name="year_recap_first_moment">Je eerste moment</string>
+    <string name="year_recap_people_title">Jouw\n*mensen*</string>
+    <string name="year_recap_people_private">🔒 Alleen jij ziet dit</string>
+    <string name="year_recap_star_title">Jouw\n*topmoment*</string>
+    <string name="year_recap_star_received">reacties ontvangen</string>
+    <string name="year_recap_star_given">reacties gegeven</string>
+    <string name="year_recap_star_favorite">jouw favoriet</string>
+    <string name="year_recap_echoes_kicker">Jouw Echoes</string>
+    <string name="year_recap_echoes_title">Je was erbij\nmet je mensen</string>
+    <string name="year_recap_echoes_hint">Een Echo bundelt de momenten van je vrienden op dezelfde plek en hetzelfde moment.</string>
+    <string name="year_recap_song_kicker">Jouw soundtrack</string>
+    <string name="year_recap_personality_kicker">Jouw *Moments*-persoonlijkheid</string>
+    <string name="year_recap_personality_share">Deel mijn persoonlijkheid ↗</string>
+    <string name="year_recap_personality_share_kicker">Mijn *Moments*-persoonlijkheid</string>
+    <string name="year_recap_final_kicker">Jouw terugblik</string>
+    <string name="year_recap_final_title">Mijn jaar\n*op Moments*</string>
+    <string name="year_recap_final_moments">momenten</string>
+    <string name="year_recap_final_stories">verhalen</string>
+    <string name="year_recap_final_days">actieve dagen</string>
+    <string name="year_recap_final_month">mijn maand</string>
+    <string name="year_recap_final_place">mijn plek</string>
+    <string name="year_recap_final_personality">mijn persoonlijkheid</string>
+    <string name="year_recap_share_stories">Delen in je verhaal</string>
+    <string name="year_recap_share_more">Meer manieren om te delen</string>
+    <string name="year_recap_share_error">De afbeelding kon niet worden gemaakt. Probeer het opnieuw.</string>
+    <string name="year_recap_light_title">Jouw jaar op Moments\n*is pas net begonnen*</string>
+    <string name="year_recap_light_body">Elk verhaal telt. Ga zo door en je terugblik van volgend jaar wordt enorm.</string>
+    <string name="year_recap_persona_storyteller_name">Verteller</string>
+    <string name="year_recap_persona_storyteller_desc">Verhalen zijn jouw ding: %1$d dit jaar. Niemand vertelt z\'n dag zoals jij.</string>
+    <string name="year_recap_persona_explorer_name">Wereldreiziger</string>
+    <string name="year_recap_persona_explorer_desc">Elke nieuwe plek, een nieuw moment.</string>
+    <string name="year_recap_persona_night_owl_name">Nachtuil</string>
+    <string name="year_recap_persona_night_owl_desc">Je beste content komt \'s nachts.</string>
+    <string name="year_recap_persona_early_bird_name">Eerste licht</string>
+    <string name="year_recap_persona_early_bird_desc">Jij deelt eerder dan wie dan ook.</string>
+    <string name="year_recap_persona_inner_name">Binnenste cirkel</string>
+    <string name="year_recap_persona_inner_desc">Jouw ding, voor jouw mensen.</string>
+    <string name="year_recap_persona_consistent_name">Constant</string>
+    <string name="year_recap_persona_consistent_desc">Je slaat geen dag over.</string>
+    <string name="year_recap_persona_heart_name">Groot hart</string>
+    <string name="year_recap_persona_heart_desc">Niemand deelt zoveel reacties uit als jij.</string>
+    <string name="year_recap_persona_original_name">Origineel</string>
+    <string name="year_recap_persona_original_desc">Geen labels, geen hokjes.</string>
+    <plurals name="year_recap_stories_word">
+        <item quantity="one">verhaal</item>
+        <item quantity="other">verhalen</item>
+    </plurals>
+    <plurals name="year_recap_moments_word">
+        <item quantity="one">moment</item>
+        <item quantity="other">momenten</item>
+    </plurals>
+    <plurals name="year_recap_days_word">
+        <item quantity="one">dag met iets te vertellen</item>
+        <item quantity="other">dagen met iets te vertellen</item>
+    </plurals>
+    <plurals name="year_recap_new_followers">
+        <item quantity="one">nieuwe volger</item>
+        <item quantity="other">nieuwe volgers</item>
+    </plurals>
+    <plurals name="year_recap_month_times">
+        <item quantity="one">%d keer dat je iets deelde.</item>
+        <item quantity="other">%d keer dat je iets deelde.</item>
+    </plurals>
+    <plurals name="year_recap_places_title">
+        <item quantity="one">plek met\n*een verhaal* 📍</item>
+        <item quantity="other">plekken met\n*een verhaal* 📍</item>
+    </plurals>
+    <plurals name="year_recap_reactions_word">
+        <item quantity="one">reactie</item>
+        <item quantity="other">reacties</item>
+    </plurals>
+    <plurals name="year_recap_song_count">
+        <item quantity="one">In %d verhaal</item>
+        <item quantity="other">In %d verhalen</item>
+    </plurals>
+    <plurals name="year_recap_trait_stories">
+        <item quantity="one">%d verhaal</item>
+        <item quantity="other">%d verhalen</item>
+    </plurals>
+    <plurals name="year_recap_trait_chains">
+        <item quantity="one">%d ketting</item>
+        <item quantity="other">%d kettingen</item>
+    </plurals>
+</resources>

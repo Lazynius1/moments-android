@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Tu 2026 en Moments»: resumen anual. -->
+<resources>
+    <string name="year_recap_bubble_label">Ton %1$d</string>
+    <string name="year_recap_banner_title">Ton %1$d sur Moments</string>
+    <string name="year_recap_banner_subtitle">Ton année en stories, lieux et personnes</string>
+    <string name="year_recap_banner_cta">Voir</string>
+    <string name="year_recap_chrome_title">Ton %1$d</string>
+    <string name="year_recap_mute">Couper la musique</string>
+    <string name="year_recap_unmute">Activer la musique</string>
+    <string name="year_recap_close">Fermer</string>
+    <string name="year_recap_loading">On prépare ton année…</string>
+    <string name="year_recap_error">Impossible de charger ton récap. Vérifie ta connexion et réessaie.</string>
+    <string name="year_recap_retry">Réessayer</string>
+    <string name="year_recap_unavailable">Ton récap n\'est pas encore prêt. Reviens un peu plus tard !</string>
+    <string name="year_recap_intro_marquee">TON ANNÉE</string>
+    <string name="year_recap_intro_title">Ton année\n*sur Moments*</string>
+    <string name="year_recap_numbers_kicker">Cette année, tu as raconté</string>
+    <string name="year_recap_month_kicker">Ton mois</string>
+    <string name="year_recap_month_title">%1$s, c\'était *ton mois* 🔥</string>
+    <string name="year_recap_month_when">Ton moment : le %1$s vers %2$s.</string>
+    <string name="year_recap_first_moment">Ton premier moment</string>
+    <string name="year_recap_people_title">Tes\n*proches*</string>
+    <string name="year_recap_people_private">🔒 Visible uniquement par toi</string>
+    <string name="year_recap_star_title">Ton moment\n*star*</string>
+    <string name="year_recap_star_received">réactions reçues</string>
+    <string name="year_recap_star_given">réactions données</string>
+    <string name="year_recap_star_favorite">ta préférée</string>
+    <string name="year_recap_echoes_kicker">Tes Echoes</string>
+    <string name="year_recap_echoes_title">Tu étais là\navec les tiens</string>
+    <string name="year_recap_echoes_hint">Un Echo rassemble les moments de tes amis au même endroit et au même moment.</string>
+    <string name="year_recap_song_kicker">Ta bande-son</string>
+    <string name="year_recap_personality_kicker">Ta personnalité *Moments*</string>
+    <string name="year_recap_personality_share">Partager ma personnalité ↗</string>
+    <string name="year_recap_personality_share_kicker">Ma personnalité *Moments*</string>
+    <string name="year_recap_final_kicker">Ton récap</string>
+    <string name="year_recap_final_title">Mon année\n*sur Moments*</string>
+    <string name="year_recap_final_moments">moments</string>
+    <string name="year_recap_final_stories">stories</string>
+    <string name="year_recap_final_days">jours actifs</string>
+    <string name="year_recap_final_month">mon mois</string>
+    <string name="year_recap_final_place">mon lieu</string>
+    <string name="year_recap_final_personality">ma personnalité</string>
+    <string name="year_recap_share_stories">Partager en story</string>
+    <string name="year_recap_share_more">Plus d\'options de partage</string>
+    <string name="year_recap_share_error">Impossible de créer l\'image. Réessaie.</string>
+    <string name="year_recap_light_title">Ton année sur Moments\n*ne fait que commencer*</string>
+    <string name="year_recap_light_body">Chaque story compte. Continue comme ça et ton récap de l\'an prochain sera énorme.</string>
+    <string name="year_recap_persona_storyteller_name">Storyteller</string>
+    <string name="year_recap_persona_storyteller_desc">Ton truc, c\'est les stories : %1$d cette année. Personne ne raconte sa journée comme toi.</string>
+    <string name="year_recap_persona_explorer_name">Globe-trotter</string>
+    <string name="year_recap_persona_explorer_desc">Chaque nouveau lieu, un nouveau moment.</string>
+    <string name="year_recap_persona_night_owl_name">Oiseau de nuit</string>
+    <string name="year_recap_persona_night_owl_desc">Ton meilleur contenu arrive la nuit.</string>
+    <string name="year_recap_persona_early_bird_name">Première lueur</string>
+    <string name="year_recap_persona_early_bird_desc">Tu partages avant tout le monde.</string>
+    <string name="year_recap_persona_inner_name">Cercle intime</string>
+    <string name="year_recap_persona_inner_desc">Ce qui est à toi, pour les tiens.</string>
+    <string name="year_recap_persona_consistent_name">Constance</string>
+    <string name="year_recap_persona_consistent_desc">Tu ne rates pas un seul jour.</string>
+    <string name="year_recap_persona_heart_name">Cœur généreux</string>
+    <string name="year_recap_persona_heart_desc">Personne ne distribue autant de réactions que toi.</string>
+    <string name="year_recap_persona_original_name">Unique</string>
+    <string name="year_recap_persona_original_desc">Ni étiquettes ni moules.</string>
+    <plurals name="year_recap_stories_word">
+        <item quantity="one">story</item>
+        <item quantity="many">stories</item>
+        <item quantity="other">stories</item>
+    </plurals>
+    <plurals name="year_recap_moments_word">
+        <item quantity="one">moment</item>
+        <item quantity="many">moments</item>
+        <item quantity="other">moments</item>
+    </plurals>
+    <plurals name="year_recap_days_word">
+        <item quantity="one">jour avec un truc à raconter</item>
+        <item quantity="many">jours avec un truc à raconter</item>
+        <item quantity="other">jours avec un truc à raconter</item>
+    </plurals>
+    <plurals name="year_recap_new_followers">
+        <item quantity="one">nouvel abonné</item>
+        <item quantity="many">nouveaux abonnés</item>
+        <item quantity="other">nouveaux abonnés</item>
+    </plurals>
+    <plurals name="year_recap_month_times">
+        <item quantity="one">%d fois où tu as partagé quelque chose.</item>
+        <item quantity="many">%d fois où tu as partagé quelque chose.</item>
+        <item quantity="other">%d fois où tu as partagé quelque chose.</item>
+    </plurals>
+    <plurals name="year_recap_places_title">
+        <item quantity="one">lieu avec\n*une histoire* 📍</item>
+        <item quantity="many">lieux avec\n*une histoire* 📍</item>
+        <item quantity="other">lieux avec\n*une histoire* 📍</item>
+    </plurals>
+    <plurals name="year_recap_reactions_word">
+        <item quantity="one">réaction</item>
+        <item quantity="many">réactions</item>
+        <item quantity="other">réactions</item>
+    </plurals>
+    <plurals name="year_recap_song_count">
+        <item quantity="one">Dans %d story</item>
+        <item quantity="many">Dans %d stories</item>
+        <item quantity="other">Dans %d stories</item>
+    </plurals>
+    <plurals name="year_recap_trait_stories">
+        <item quantity="one">%d story</item>
+        <item quantity="many">%d stories</item>
+        <item quantity="other">%d stories</item>
+    </plurals>
+    <plurals name="year_recap_trait_chains">
+        <item quantity="one">%d chaîne</item>
+        <item quantity="many">%d chaînes</item>
+        <item quantity="other">%d chaînes</item>
+    </plurals>
+</resources>

@@ -71,6 +71,7 @@ import com.moments.android.views.feed.controls.FeedTypePreferences
 import com.moments.android.views.feed.controls.rememberFeedType
 import com.moments.android.views.feed.core.sections.FeedFloatingSelector
 import com.moments.android.views.feed.core.sections.FeedHeaderSection
+import com.moments.android.views.yearrecap.YearRecapService
 import com.moments.android.views.feed.core.sections.FeedListSection
 import com.moments.android.views.feed.core.sections.FeedOverlaysSection
 import com.moments.android.views.feed.stories.FeedPostProfilePreviewOverlay
@@ -295,6 +296,7 @@ fun FeedView(
     }
 
     fun forceRefresh() {
+        YearRecapService.refreshAvailability(force = true)
         storyRingCoordinator.resetCache()
         loadInitialData(force = true)
     }
@@ -380,6 +382,7 @@ fun FeedView(
 
     LaunchedEffect(Unit) {
         loadInitialData()
+        YearRecapService.refreshAvailability()
         storyRingCoordinator.prefetchTopStoryUsers(excluding = viewModel.viewerId, scope = scope)
         setupServiceConnections()
         badgeService.setupListeners()

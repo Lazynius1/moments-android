@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Tu 2026 en Moments»: resumen anual. -->
+<resources>
+    <string name="year_recap_bubble_label">나의 %1$d</string>
+    <string name="year_recap_banner_title">Moments에서의 %1$d</string>
+    <string name="year_recap_banner_subtitle">스토리, 장소, 사람으로 보는 한 해</string>
+    <string name="year_recap_banner_cta">보기</string>
+    <string name="year_recap_chrome_title">나의 %1$d</string>
+    <string name="year_recap_mute">음악 끄기</string>
+    <string name="year_recap_unmute">음악 켜기</string>
+    <string name="year_recap_close">닫기</string>
+    <string name="year_recap_loading">올 한 해를 준비하는 중…</string>
+    <string name="year_recap_error">리캡을 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="year_recap_retry">다시 시도</string>
+    <string name="year_recap_unavailable">리캡이 아직 준비되지 않았어요. 조금 뒤에 다시 와 주세요!</string>
+    <string name="year_recap_intro_marquee">나의 한 해</string>
+    <string name="year_recap_intro_title">Moments에서의\n*나의 한 해*</string>
+    <string name="year_recap_numbers_kicker">올해 내가 올린</string>
+    <string name="year_recap_month_kicker">나의 달</string>
+    <string name="year_recap_month_title">%1$s은 *나의 달* 🔥</string>
+    <string name="year_recap_month_when">주로 %1$s %2$s쯤 공유했어요.</string>
+    <string name="year_recap_first_moment">나의 첫 모먼트</string>
+    <string name="year_recap_people_title">나의\n*사람들*</string>
+    <string name="year_recap_people_private">🔒 나만 볼 수 있어요</string>
+    <string name="year_recap_star_title">나의\n*스타 모먼트*</string>
+    <string name="year_recap_star_received">받은 리액션</string>
+    <string name="year_recap_star_given">보낸 리액션</string>
+    <string name="year_recap_star_favorite">최애 리액션</string>
+    <string name="year_recap_echoes_kicker">나의 Echoes</string>
+    <string name="year_recap_echoes_title">소중한 사람들과\n그곳에 있었어요</string>
+    <string name="year_recap_echoes_hint">Echo는 같은 장소, 같은 시간에 올린 친구들의 모먼트를 하나로 모아 줘요.</string>
+    <string name="year_recap_song_kicker">나의 사운드트랙</string>
+    <string name="year_recap_personality_kicker">나의 *Moments* 성격</string>
+    <string name="year_recap_personality_share">내 성격 공유하기 ↗</string>
+    <string name="year_recap_personality_share_kicker">나의 *Moments* 성격</string>
+    <string name="year_recap_final_kicker">나의 리캡</string>
+    <string name="year_recap_final_title">Moments에서의\n*나의 한 해*</string>
+    <string name="year_recap_final_moments">모먼트</string>
+    <string name="year_recap_final_stories">스토리</string>
+    <string name="year_recap_final_days">활동한 날</string>
+    <string name="year_recap_final_month">나의 달</string>
+    <string name="year_recap_final_place">나의 장소</string>
+    <string name="year_recap_final_personality">나의 성격</string>
+    <string name="year_recap_share_stories">스토리에 공유</string>
+    <string name="year_recap_share_more">다른 공유 방법</string>
+    <string name="year_recap_share_error">이미지를 만들지 못했어요. 다시 시도해 주세요.</string>
+    <string name="year_recap_light_title">Moments에서의 한 해는\n*이제 막 시작됐어요*</string>
+    <string name="year_recap_light_body">올리는 스토리 하나하나가 쌓여요. 계속 이어가면 내년 리캡은 엄청날 거예요.</string>
+    <string name="year_recap_persona_storyteller_name">스토리텔러</string>
+    <string name="year_recap_persona_storyteller_desc">스토리는 나의 특기: 올해 %1$d개. 하루를 이렇게 잘 들려주는 사람은 없어요.</string>
+    <string name="year_recap_persona_explorer_name">여행자</string>
+    <string name="year_recap_persona_explorer_desc">새로운 장소마다 새로운 모먼트.</string>
+    <string name="year_recap_persona_night_owl_name">올빼미</string>
+    <string name="year_recap_persona_night_owl_desc">최고의 콘텐츠는 밤에 나와요.</string>
+    <string name="year_recap_persona_early_bird_name">첫 햇살</string>
+    <string name="year_recap_persona_early_bird_desc">누구보다 먼저 공유해요.</string>
+    <string name="year_recap_persona_inner_name">가까운 사람들</string>
+    <string name="year_recap_persona_inner_desc">내 이야기는 내 사람들에게.</string>
+    <string name="year_recap_persona_consistent_name">꾸준함</string>
+    <string name="year_recap_persona_consistent_desc">하루도 빠지지 않아요.</string>
+    <string name="year_recap_persona_heart_name">따뜻한 마음</string>
+    <string name="year_recap_persona_heart_desc">리액션을 누구보다 많이 나눠요.</string>
+    <string name="year_recap_persona_original_name">오리지널</string>
+    <string name="year_recap_persona_original_desc">라벨도 틀도 없이.</string>
+    <plurals name="year_recap_stories_word">
+        <item quantity="other">스토리</item>
+    </plurals>
+    <plurals name="year_recap_moments_word">
+        <item quantity="other">모먼트</item>
+    </plurals>
+    <plurals name="year_recap_days_word">
+        <item quantity="other">이야기가 있던 날</item>
+    </plurals>
+    <plurals name="year_recap_new_followers">
+        <item quantity="other">새 팔로워</item>
+    </plurals>
+    <plurals name="year_recap_month_times">
+        <item quantity="other">이 달에 %d번 공유했어요.</item>
+    </plurals>
+    <plurals name="year_recap_places_title">
+        <item quantity="other">*이야기가 있는*\n장소 📍</item>
+    </plurals>
+    <plurals name="year_recap_reactions_word">
+        <item quantity="other">리액션</item>
+    </plurals>
+    <plurals name="year_recap_song_count">
+        <item quantity="other">스토리 %d개에 사용</item>
+    </plurals>
+    <plurals name="year_recap_trait_stories">
+        <item quantity="other">스토리 %d개</item>
+    </plurals>
+    <plurals name="year_recap_trait_chains">
+        <item quantity="other">체인 %d개</item>
+    </plurals>
+</resources>

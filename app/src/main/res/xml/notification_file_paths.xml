@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="notification_media" path="notification_media/" />
+    <!-- Imágenes del resumen anual para la hoja de compartir. -->
+    <cache-path name="year_recap" path="year_recap/" />
 </paths>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Tu 2026 en Moments»: resumen anual. -->
+<resources>
+    <string name="year_recap_bubble_label">あなたの%1$d</string>
+    <string name="year_recap_banner_title">Momentsで過ごしたあなたの%1$d</string>
+    <string name="year_recap_banner_subtitle">ストーリーズ、場所、人で振り返る1年</string>
+    <string name="year_recap_banner_cta">見る</string>
+    <string name="year_recap_chrome_title">あなたの%1$d</string>
+    <string name="year_recap_mute">音楽をオフ</string>
+    <string name="year_recap_unmute">音楽をオン</string>
+    <string name="year_recap_close">閉じる</string>
+    <string name="year_recap_loading">あなたの1年を準備中…</string>
+    <string name="year_recap_error">まとめを読み込めませんでした。接続を確認して、もう一度試してね。</string>
+    <string name="year_recap_retry">もう一度試す</string>
+    <string name="year_recap_unavailable">まとめはまだ準備中です。少ししてからまた来てね！</string>
+    <string name="year_recap_intro_marquee">あなたの1年</string>
+    <string name="year_recap_intro_title">Momentsで過ごした\n*あなたの1年*</string>
+    <string name="year_recap_numbers_kicker">今年シェアしたのは</string>
+    <string name="year_recap_month_kicker">あなたの月</string>
+    <string name="year_recap_month_title">%1$sは*あなたの月* 🔥</string>
+    <string name="year_recap_month_when">よくシェアするのは%1$sの%2$sごろ。</string>
+    <string name="year_recap_first_moment">最初のモーメント</string>
+    <string name="year_recap_people_title">あなたの\n*仲間*</string>
+    <string name="year_recap_people_private">🔒 これはあなただけに表示されます</string>
+    <string name="year_recap_star_title">あなたの\n*スターモーメント*</string>
+    <string name="year_recap_star_received">もらったリアクション</string>
+    <string name="year_recap_star_given">送ったリアクション</string>
+    <string name="year_recap_star_favorite">お気に入り</string>
+    <string name="year_recap_echoes_kicker">あなたのEchoes</string>
+    <string name="year_recap_echoes_title">仲間と一緒に\nそこにいた</string>
+    <string name="year_recap_echoes_hint">Echoは、同じ場所・同じ時間の友だちのモーメントをひとつにまとめます。</string>
+    <string name="year_recap_song_kicker">あなたのサウンドトラック</string>
+    <string name="year_recap_personality_kicker">あなたの*Moments*パーソナリティ</string>
+    <string name="year_recap_personality_share">パーソナリティをシェア ↗</string>
+    <string name="year_recap_personality_share_kicker">わたしの*Moments*パーソナリティ</string>
+    <string name="year_recap_final_kicker">あなたのまとめ</string>
+    <string name="year_recap_final_title">Momentsで過ごした\n*わたしの1年*</string>
+    <string name="year_recap_final_moments">モーメント</string>
+    <string name="year_recap_final_stories">ストーリーズ</string>
+    <string name="year_recap_final_days">アクティブな日</string>
+    <string name="year_recap_final_month">わたしの月</string>
+    <string name="year_recap_final_place">わたしの場所</string>
+    <string name="year_recap_final_personality">わたしのパーソナリティ</string>
+    <string name="year_recap_share_stories">ストーリーズでシェア</string>
+    <string name="year_recap_share_more">その他のシェア方法</string>
+    <string name="year_recap_share_error">画像を作成できませんでした。もう一度試してね。</string>
+    <string name="year_recap_light_title">Momentsでのあなたの1年は\n*まだ始まったばかり*</string>
+    <string name="year_recap_light_body">シェアしたストーリーズはどんどん積み重なっていきます。来年のまとめが楽しみ！</string>
+    <string name="year_recap_persona_storyteller_name">ストーリーテラー</string>
+    <string name="year_recap_persona_storyteller_desc">ストーリーズが得意分野。今年は%1$d件。1日を語らせたら右に出る人はいません。</string>
+    <string name="year_recap_persona_explorer_name">旅人</string>
+    <string name="year_recap_persona_explorer_desc">新しい場所ごとに、新しいモーメント。</string>
+    <string name="year_recap_persona_night_owl_name">夜ふかし</string>
+    <string name="year_recap_persona_night_owl_desc">あなたのベストな投稿は夜にやってくる。</string>
+    <string name="year_recap_persona_early_bird_name">朝いちばん</string>
+    <string name="year_recap_persona_early_bird_desc">誰よりも早くシェア。</string>
+    <string name="year_recap_persona_inner_name">親しい仲間</string>
+    <string name="year_recap_persona_inner_desc">あなたのことは、あなたの大切な人に。</string>
+    <string name="year_recap_persona_consistent_name">コツコツ派</string>
+    <string name="year_recap_persona_consistent_desc">1日も欠かさない。</string>
+    <string name="year_recap_persona_heart_name">やさしい心</string>
+    <string name="year_recap_persona_heart_desc">誰よりもたくさんリアクションを贈る人。</string>
+    <string name="year_recap_persona_original_name">オリジナル</string>
+    <string name="year_recap_persona_original_desc">ラベルも型もいらない。</string>
+    <plurals name="year_recap_stories_word">
+        <item quantity="other">ストーリーズ</item>
+    </plurals>
+    <plurals name="year_recap_moments_word">
+        <item quantity="other">モーメント</item>
+    </plurals>
+    <plurals name="year_recap_days_word">
+        <item quantity="other">シェアした日</item>
+    </plurals>
+    <plurals name="year_recap_new_followers">
+        <item quantity="other">新しいフォロワー</item>
+    </plurals>
+    <plurals name="year_recap_month_times">
+        <item quantity="other">この月は%d回シェアしました。</item>
+    </plurals>
+    <plurals name="year_recap_places_title">
+        <item quantity="other">*思い出の*\n場所 📍</item>
+    </plurals>
+    <plurals name="year_recap_reactions_word">
+        <item quantity="other">リアクション</item>
+    </plurals>
+    <plurals name="year_recap_song_count">
+        <item quantity="other">%d件のストーリーズで使用</item>
+    </plurals>
+    <plurals name="year_recap_trait_stories">
+        <item quantity="other">ストーリーズ%d件</item>
+    </plurals>
+    <plurals name="year_recap_trait_chains">
+        <item quantity="other">チェーン%d件</item>
+    </plurals>
+</resources>

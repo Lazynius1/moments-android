@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Tu 2026 en Moments»: resumen anual. -->
+<resources>
+    <string name="year_recap_bubble_label">%1$d-mu</string>
+    <string name="year_recap_banner_title">%1$d-mu di Moments</string>
+    <string name="year_recap_banner_subtitle">Tahunmu dalam cerita, tempat, dan orang</string>
+    <string name="year_recap_banner_cta">Lihat</string>
+    <string name="year_recap_chrome_title">%1$d-mu</string>
+    <string name="year_recap_mute">Matikan musik</string>
+    <string name="year_recap_unmute">Nyalakan musik</string>
+    <string name="year_recap_close">Tutup</string>
+    <string name="year_recap_loading">Menyiapkan tahunmu…</string>
+    <string name="year_recap_error">Rekapmu gagal dimuat. Cek koneksi dan coba lagi.</string>
+    <string name="year_recap_retry">Coba lagi</string>
+    <string name="year_recap_unavailable">Rekapmu belum siap. Balik lagi sebentar lagi, ya!</string>
+    <string name="year_recap_intro_marquee">TAHUNMU</string>
+    <string name="year_recap_intro_title">Tahunmu\n*di Moments*</string>
+    <string name="year_recap_numbers_kicker">Tahun ini kamu berbagi</string>
+    <string name="year_recap_month_kicker">Bulanmu</string>
+    <string name="year_recap_month_title">%1$s adalah *bulanmu* 🔥</string>
+    <string name="year_recap_month_when">Waktumu: %1$s sekitar pukul %2$s.</string>
+    <string name="year_recap_first_moment">Momen pertamamu</string>
+    <string name="year_recap_people_title">Orang-orang\n*terdekatmu*</string>
+    <string name="year_recap_people_private">🔒 Cuma kamu yang bisa lihat ini</string>
+    <string name="year_recap_star_title">Momen\n*terbaikmu*</string>
+    <string name="year_recap_star_received">reaksi diterima</string>
+    <string name="year_recap_star_given">reaksi yang kamu beri</string>
+    <string name="year_recap_star_favorite">favoritmu</string>
+    <string name="year_recap_echoes_kicker">Echoes-mu</string>
+    <string name="year_recap_echoes_title">Kamu ada di sana\nbareng orang-orangmu</string>
+    <string name="year_recap_echoes_hint">Echo mengumpulkan momen teman-temanmu di tempat dan waktu yang sama.</string>
+    <string name="year_recap_song_kicker">Soundtrack-mu</string>
+    <string name="year_recap_personality_kicker">Kepribadian *Moments*-mu</string>
+    <string name="year_recap_personality_share">Bagikan kepribadianku ↗</string>
+    <string name="year_recap_personality_share_kicker">Kepribadian *Moments*-ku</string>
+    <string name="year_recap_final_kicker">Rekapmu</string>
+    <string name="year_recap_final_title">Tahunku\n*di Moments*</string>
+    <string name="year_recap_final_moments">momen</string>
+    <string name="year_recap_final_stories">cerita</string>
+    <string name="year_recap_final_days">hari aktif</string>
+    <string name="year_recap_final_month">bulanku</string>
+    <string name="year_recap_final_place">tempatku</string>
+    <string name="year_recap_final_personality">kepribadianku</string>
+    <string name="year_recap_share_stories">Bagikan ke cerita</string>
+    <string name="year_recap_share_more">Opsi berbagi lainnya</string>
+    <string name="year_recap_share_error">Gambar gagal dibuat. Coba lagi.</string>
+    <string name="year_recap_light_title">Tahunmu di Moments\n*baru saja dimulai*</string>
+    <string name="year_recap_light_body">Setiap cerita yang kamu bagikan berarti. Terus lanjut, rekap tahun depan bakal seru banget.</string>
+    <string name="year_recap_persona_storyteller_name">Pencerita</string>
+    <string name="year_recap_persona_storyteller_desc">Cerita itu keahlianmu: %1$d tahun ini. Nggak ada yang cerita harinya sebaik kamu.</string>
+    <string name="year_recap_persona_explorer_name">Penjelajah</string>
+    <string name="year_recap_persona_explorer_desc">Setiap tempat baru, momen baru.</string>
+    <string name="year_recap_persona_night_owl_name">Burung Hantu</string>
+    <string name="year_recap_persona_night_owl_desc">Konten terbaikmu muncul malam hari.</string>
+    <string name="year_recap_persona_early_bird_name">Cahaya Pertama</string>
+    <string name="year_recap_persona_early_bird_desc">Kamu berbagi lebih dulu dari siapa pun.</string>
+    <string name="year_recap_persona_inner_name">Lingkar Dekat</string>
+    <string name="year_recap_persona_inner_desc">Punyamu, untuk orang-orangmu.</string>
+    <string name="year_recap_persona_consistent_name">Konsisten</string>
+    <string name="year_recap_persona_consistent_desc">Kamu nggak pernah absen sehari pun.</string>
+    <string name="year_recap_persona_heart_name">Hati Dermawan</string>
+    <string name="year_recap_persona_heart_desc">Nggak ada yang bagi reaksi sebanyak kamu.</string>
+    <string name="year_recap_persona_original_name">Orisinal</string>
+    <string name="year_recap_persona_original_desc">Tanpa label, tanpa cetakan.</string>
+    <plurals name="year_recap_stories_word">
+        <item quantity="other">cerita</item>
+    </plurals>
+    <plurals name="year_recap_moments_word">
+        <item quantity="other">momen</item>
+    </plurals>
+    <plurals name="year_recap_days_word">
+        <item quantity="other">hari dengan cerita</item>
+    </plurals>
+    <plurals name="year_recap_new_followers">
+        <item quantity="other">pengikut baru</item>
+    </plurals>
+    <plurals name="year_recap_month_times">
+        <item quantity="other">%d kali kamu berbagi sesuatu.</item>
+    </plurals>
+    <plurals name="year_recap_places_title">
+        <item quantity="other">tempat\n*penuh cerita* 📍</item>
+    </plurals>
+    <plurals name="year_recap_reactions_word">
+        <item quantity="other">reaksi</item>
+    </plurals>
+    <plurals name="year_recap_song_count">
+        <item quantity="other">Di %d cerita</item>
+    </plurals>
+    <plurals name="year_recap_trait_stories">
+        <item quantity="other">%d cerita</item>
+    </plurals>
+    <plurals name="year_recap_trait_chains">
+        <item quantity="other">%d rantai</item>
+    </plurals>
+</resources>

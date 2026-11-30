@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Tu 2026 en Moments»: resumen anual. -->
+<resources>
+    <string name="year_recap_bubble_label">आपका %1$d</string>
+    <string name="year_recap_banner_title">Moments पर आपका %1$d</string>
+    <string name="year_recap_banner_subtitle">स्टोरीज़, जगहों और लोगों में आपका साल</string>
+    <string name="year_recap_banner_cta">देखें</string>
+    <string name="year_recap_chrome_title">आपका %1$d</string>
+    <string name="year_recap_mute">म्यूज़िक बंद करें</string>
+    <string name="year_recap_unmute">म्यूज़िक चालू करें</string>
+    <string name="year_recap_close">बंद करें</string>
+    <string name="year_recap_loading">आपका साल तैयार हो रहा है…</string>
+    <string name="year_recap_error">आपका रीकैप लोड नहीं हो पाया। कनेक्शन चेक करके फिर से कोशिश करें।</string>
+    <string name="year_recap_retry">फिर से कोशिश करें</string>
+    <string name="year_recap_unavailable">आपका रीकैप अभी तैयार नहीं है। थोड़ी देर में वापस आइए!</string>
+    <string name="year_recap_intro_marquee">आपका साल</string>
+    <string name="year_recap_intro_title">Moments पर\n*आपका साल*</string>
+    <string name="year_recap_numbers_kicker">इस साल आपने शेयर कीं</string>
+    <string name="year_recap_month_kicker">आपका महीना</string>
+    <string name="year_recap_month_title">%1$s था *आपका महीना* 🔥</string>
+    <string name="year_recap_month_when">आपका वक़्त: %1$s, लगभग %2$s।</string>
+    <string name="year_recap_first_moment">आपका पहला मोमेंट</string>
+    <string name="year_recap_people_title">आपके\n*अपने*</string>
+    <string name="year_recap_people_private">🔒 यह सिर्फ़ आप देख सकते हैं</string>
+    <string name="year_recap_star_title">आपका\n*स्टार मोमेंट*</string>
+    <string name="year_recap_star_received">मिले रिएक्शन</string>
+    <string name="year_recap_star_given">आपके दिए रिएक्शन</string>
+    <string name="year_recap_star_favorite">आपका फ़ेवरेट</string>
+    <string name="year_recap_echoes_kicker">आपके Echoes</string>
+    <string name="year_recap_echoes_title">आप वहाँ थे\nअपनों के साथ</string>
+    <string name="year_recap_echoes_hint">Echo आपके दोस्तों के एक ही जगह और एक ही समय के मोमेंट्स को साथ लाता है।</string>
+    <string name="year_recap_song_kicker">आपका साउंडट्रैक</string>
+    <string name="year_recap_personality_kicker">आपकी *Moments* पर्सनैलिटी</string>
+    <string name="year_recap_personality_share">मेरी पर्सनैलिटी शेयर करें ↗</string>
+    <string name="year_recap_personality_share_kicker">मेरी *Moments* पर्सनैलिटी</string>
+    <string name="year_recap_final_kicker">आपका रीकैप</string>
+    <string name="year_recap_final_title">Moments पर\n*मेरा साल*</string>
+    <string name="year_recap_final_moments">मोमेंट्स</string>
+    <string name="year_recap_final_stories">स्टोरीज़</string>
+    <string name="year_recap_final_days">एक्टिव दिन</string>
+    <string name="year_recap_final_month">मेरा महीना</string>
+    <string name="year_recap_final_place">मेरी जगह</string>
+    <string name="year_recap_final_personality">मेरी पर्सनैलिटी</string>
+    <string name="year_recap_share_stories">स्टोरी पर शेयर करें</string>
+    <string name="year_recap_share_more">शेयर करने के और तरीके</string>
+    <string name="year_recap_share_error">इमेज नहीं बन पाई। फिर से कोशिश करें।</string>
+    <string name="year_recap_light_title">Moments पर आपका साल\n*अभी तो शुरू हुआ है*</string>
+    <string name="year_recap_light_body">आपकी हर स्टोरी मायने रखती है। ऐसे ही चलते रहिए, अगले साल का रीकैप ज़बरदस्त होगा।</string>
+    <string name="year_recap_persona_storyteller_name">क़िस्सागो</string>
+    <string name="year_recap_persona_storyteller_desc">स्टोरीज़ आपकी ख़ासियत हैं: इस साल %1$d। अपना दिन आपसे अच्छा कोई नहीं सुनाता।</string>
+    <string name="year_recap_persona_explorer_name">घुमक्कड़</string>
+    <string name="year_recap_persona_explorer_desc">हर नई जगह, एक नया मोमेंट।</string>
+    <string name="year_recap_persona_night_owl_name">रात का उल्लू</string>
+    <string name="year_recap_persona_night_owl_desc">आपका बेस्ट कंटेंट रात में आता है।</string>
+    <string name="year_recap_persona_early_bird_name">पहली किरण</string>
+    <string name="year_recap_persona_early_bird_desc">आप सबसे पहले शेयर करते हैं।</string>
+    <string name="year_recap_persona_inner_name">क़रीबी दायरा</string>
+    <string name="year_recap_persona_inner_desc">आपका सब कुछ, आपके अपनों के लिए।</string>
+    <string name="year_recap_persona_consistent_name">लगातार</string>
+    <string name="year_recap_persona_consistent_desc">आप एक दिन भी नहीं चूकते।</string>
+    <string name="year_recap_persona_heart_name">बड़ा दिल</string>
+    <string name="year_recap_persona_heart_desc">आपसे ज़्यादा रिएक्शन कोई नहीं देता।</string>
+    <string name="year_recap_persona_original_name">ओरिजिनल</string>
+    <string name="year_recap_persona_original_desc">न कोई लेबल, न कोई साँचा।</string>
+    <plurals name="year_recap_stories_word">
+        <item quantity="one">स्टोरी</item>
+        <item quantity="other">स्टोरीज़</item>
+    </plurals>
+    <plurals name="year_recap_moments_word">
+        <item quantity="one">मोमेंट</item>
+        <item quantity="other">मोमेंट्स</item>
+    </plurals>
+    <plurals name="year_recap_days_word">
+        <item quantity="one">दिन जब कुछ कहने को था</item>
+        <item quantity="other">दिन जब कुछ कहने को था</item>
+    </plurals>
+    <plurals name="year_recap_new_followers">
+        <item quantity="one">नया फ़ॉलोअर</item>
+        <item quantity="other">नए फ़ॉलोअर्स</item>
+    </plurals>
+    <plurals name="year_recap_month_times">
+        <item quantity="one">%d बार आपने कुछ शेयर किया।</item>
+        <item quantity="other">%d बार आपने कुछ शेयर किया।</item>
+    </plurals>
+    <plurals name="year_recap_places_title">
+        <item quantity="one">जगह\n*यादों वाली* 📍</item>
+        <item quantity="other">जगहें\n*यादों वाली* 📍</item>
+    </plurals>
+    <plurals name="year_recap_reactions_word">
+        <item quantity="one">रिएक्शन</item>
+        <item quantity="other">रिएक्शन</item>
+    </plurals>
+    <plurals name="year_recap_song_count">
+        <item quantity="one">%d स्टोरी में</item>
+        <item quantity="other">%d स्टोरीज़ में</item>
+    </plurals>
+    <plurals name="year_recap_trait_stories">
+        <item quantity="one">%d स्टोरी</item>
+        <item quantity="other">%d स्टोरीज़</item>
+    </plurals>
+    <plurals name="year_recap_trait_chains">
+        <item quantity="one">%d चेन</item>
+        <item quantity="other">%d चेन</item>
+    </plurals>
+</resources>

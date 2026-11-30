@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Tu 2026 en Moments»: resumen anual. -->
+<resources>
+    <string name="year_recap_bubble_label">你的%1$d</string>
+    <string name="year_recap_banner_title">你在 Moments 的 %1$d</string>
+    <string name="year_recap_banner_subtitle">用限時動態、地點和朋友回顧這一年</string>
+    <string name="year_recap_banner_cta">查看</string>
+    <string name="year_recap_chrome_title">你的%1$d</string>
+    <string name="year_recap_mute">關閉音樂</string>
+    <string name="year_recap_unmute">開啟音樂</string>
+    <string name="year_recap_close">關閉</string>
+    <string name="year_recap_loading">正在準備你的這一年…</string>
+    <string name="year_recap_error">無法載入你的年度回顧。請檢查連線後再試一次。</string>
+    <string name="year_recap_retry">再試一次</string>
+    <string name="year_recap_unavailable">你的年度回顧還沒準備好，晚點再來看看！</string>
+    <string name="year_recap_intro_marquee">你的一年</string>
+    <string name="year_recap_intro_title">你在 Moments\n*的這一年*</string>
+    <string name="year_recap_numbers_kicker">今年你分享了</string>
+    <string name="year_recap_month_kicker">你的月份</string>
+    <string name="year_recap_month_title">%1$s是*你的月份* 🔥</string>
+    <string name="year_recap_month_when">你最常在%1$s %2$s左右分享。</string>
+    <string name="year_recap_first_moment">你的第一個時刻</string>
+    <string name="year_recap_people_title">你的\n*好友圈*</string>
+    <string name="year_recap_people_private">🔒 只有你看得到</string>
+    <string name="year_recap_star_title">你的\n*明星時刻*</string>
+    <string name="year_recap_star_received">收到的反應</string>
+    <string name="year_recap_star_given">送出的反應</string>
+    <string name="year_recap_star_favorite">最愛</string>
+    <string name="year_recap_echoes_kicker">你的 Echoes</string>
+    <string name="year_recap_echoes_title">你和好友們\n一起在場</string>
+    <string name="year_recap_echoes_hint">Echo 會把朋友們在同一地點、同一時間的時刻集合在一起。</string>
+    <string name="year_recap_song_kicker">你的年度配樂</string>
+    <string name="year_recap_personality_kicker">你的 *Moments* 個性</string>
+    <string name="year_recap_personality_share">分享我的個性 ↗</string>
+    <string name="year_recap_personality_share_kicker">我的 *Moments* 個性</string>
+    <string name="year_recap_final_kicker">你的年度回顧</string>
+    <string name="year_recap_final_title">我在 Moments\n*的這一年*</string>
+    <string name="year_recap_final_moments">時刻</string>
+    <string name="year_recap_final_stories">限時動態</string>
+    <string name="year_recap_final_days">活躍天數</string>
+    <string name="year_recap_final_month">我的月份</string>
+    <string name="year_recap_final_place">我的地點</string>
+    <string name="year_recap_final_personality">我的個性</string>
+    <string name="year_recap_share_stories">分享到限時動態</string>
+    <string name="year_recap_share_more">更多分享方式</string>
+    <string name="year_recap_share_error">無法建立圖片，請再試一次。</string>
+    <string name="year_recap_light_title">你在 Moments 的這一年\n*才剛開始*</string>
+    <string name="year_recap_light_body">每則限時動態都算數。繼續保持，明年的回顧一定超精彩。</string>
+    <string name="year_recap_persona_storyteller_name">說故事高手</string>
+    <string name="year_recap_persona_storyteller_desc">限時動態是你的強項：今年共 %1$d 則。沒人比你更會說自己的一天。</string>
+    <string name="year_recap_persona_explorer_name">旅行家</string>
+    <string name="year_recap_persona_explorer_desc">每個新地點，都是新的時刻。</string>
+    <string name="year_recap_persona_night_owl_name">夜貓子</string>
+    <string name="year_recap_persona_night_owl_desc">你最棒的內容都在深夜出現。</string>
+    <string name="year_recap_persona_early_bird_name">第一道曙光</string>
+    <string name="year_recap_persona_early_bird_desc">你總是比誰都早分享。</string>
+    <string name="year_recap_persona_inner_name">親密圈</string>
+    <string name="year_recap_persona_inner_desc">你的生活，留給你的人。</string>
+    <string name="year_recap_persona_consistent_name">穩定輸出</string>
+    <string name="year_recap_persona_consistent_desc">一天都不缺席。</string>
+    <string name="year_recap_persona_heart_name">暖心派</string>
+    <string name="year_recap_persona_heart_desc">送出的反應沒人比你多。</string>
+    <string name="year_recap_persona_original_name">獨一無二</string>
+    <string name="year_recap_persona_original_desc">不貼標籤，不設框架。</string>
+    <plurals name="year_recap_stories_word">
+        <item quantity="other">則限時動態</item>
+    </plurals>
+    <plurals name="year_recap_moments_word">
+        <item quantity="other">個時刻</item>
+    </plurals>
+    <plurals name="year_recap_days_word">
+        <item quantity="other">天有故事可說</item>
+    </plurals>
+    <plurals name="year_recap_new_followers">
+        <item quantity="other">位新粉絲</item>
+    </plurals>
+    <plurals name="year_recap_month_times">
+        <item quantity="other">這個月分享了 %d 次。</item>
+    </plurals>
+    <plurals name="year_recap_places_title">
+        <item quantity="other">個\n*有故事的地方* 📍</item>
+    </plurals>
+    <plurals name="year_recap_reactions_word">
+        <item quantity="other">個反應</item>
+    </plurals>
+    <plurals name="year_recap_song_count">
+        <item quantity="other">用在 %d 則限時動態</item>
+    </plurals>
+    <plurals name="year_recap_trait_stories">
+        <item quantity="other">%d 則限時動態</item>
+    </plurals>
+    <plurals name="year_recap_trait_chains">
+        <item quantity="other">%d 條串連</item>
+    </plurals>
+</resources>

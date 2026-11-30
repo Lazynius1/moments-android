@@ -73,6 +73,7 @@ import com.moments.android.views.profile.highlights.ProfileHighlightsView
 import com.moments.android.views.profile.userprofile.UserProfileView
 import com.moments.android.views.shared.ScreenshotProtectedView
 import com.moments.android.views.story.StoryViewModel
+import com.moments.android.views.yearrecap.YearRecapProfileBanner
 import kotlinx.coroutines.delay
 
 /**
@@ -258,6 +259,11 @@ fun ModernProfileContentView(
                             isOwnProfile = profileId == FirebaseAuth.getInstance().currentUser?.uid,
                             isCompact = true,
                             modifier = Modifier.padding(bottom = 6.dp),
+                        )
+                        // «Tu 2026 en Moments»: solo en el propio perfil y mientras esté disponible.
+                        YearRecapProfileBanner(
+                            profileUserId = profileId,
+                            modifier = Modifier.padding(top = 4.dp, bottom = 10.dp),
                         )
                     }
 
