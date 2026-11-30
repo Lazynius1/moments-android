@@ -1,0 +1,80 @@
+<es-ES>
+• Enviar comentarios — Nuevo en Ajustes: cuéntanos un problema, una idea o un aviso de seguridad sin salir de la app.
+
+• Más rendimiento y estabilidad.
+</es-ES>
+<ca>
+• Enviar comentaris — Nou a Configuració: explica'ns un problema, una idea o un avís de seguretat sense sortir de l'app.
+
+• Més rendiment i estabilitat.
+</ca>
+<en-US>
+• Send Feedback — New in Settings: tell us about a problem, an idea or a safety concern without leaving the app.
+
+• Better performance and stability.
+</en-US>
+<de-DE>
+• Feedback senden — Neu in den Einstellungen: Melde Probleme, Ideen oder Sicherheitsbedenken, ohne die App zu verlassen.
+
+• Mehr Leistung und Stabilität.
+</de-DE>
+<fr-FR>
+• Envoyer un avis — Nouveau dans les Réglages : signale un problème, une idée ou un souci de sécurité sans quitter l'app.
+
+• Plus de performance et de stabilité.
+</fr-FR>
+<it-IT>
+• Invia feedback — Novità nelle Impostazioni: segnalaci un problema, un'idea o un problema di sicurezza senza uscire dall'app.
+
+• Più prestazioni e stabilità.
+</it-IT>
+<nl-NL>
+• Feedback sturen — Nieuw in Instellingen: meld een probleem, idee of veiligheidszorg zonder de app te verlaten.
+
+• Betere prestaties en stabiliteit.
+</nl-NL>
+<pl-PL>
+• Wyślij opinię — Nowość w Ustawieniach: zgłoś problem, pomysł lub kwestię bezpieczeństwa bez wychodzenia z aplikacji.
+
+• Lepsza wydajność i stabilność.
+</pl-PL>
+<pt-BR>
+• Enviar feedback — Novo nas Configurações: conte um problema, uma ideia ou uma preocupação de segurança sem sair do app.
+
+• Mais desempenho e estabilidade.
+</pt-BR>
+<pt-PT>
+• Enviar comentários — Novo nas Definições: conta-nos um problema, uma ideia ou uma preocupação de segurança sem sair da app.
+
+• Mais desempenho e estabilidade.
+</pt-PT>
+<tr-TR>
+• Geri bildirim gönder — Ayarlar'da yeni: Uygulamadan çıkmadan bir sorunu, fikri veya güvenlik endişeni bize ilet.
+
+• Daha iyi performans ve kararlılık.
+</tr-TR>
+<id>
+• Kirim Masukan — Baru di Pengaturan: ceritakan masalah, ide, atau masalah keamanan tanpa keluar dari aplikasi.
+
+• Performa dan stabilitas lebih baik.
+</id>
+<hi-IN>
+• फ़ीडबैक भेजें — सेटिंग्स में नया: ऐप छोड़े बिना हमें कोई समस्या, आइडिया या सुरक्षा से जुड़ी चिंता बताएँ।
+
+• बेहतर परफ़ॉर्मेंस और स्थिरता।
+</hi-IN>
+<ja-JP>
+• フィードバックを送信 — 設定に新登場：アプリを離れずに、問題やアイデア、安全上の懸念を送れます。
+
+• パフォーマンスと安定性を向上。
+</ja-JP>
+<ko-KR>
+• 의견 보내기 — 설정에 새로 추가: 앱을 나가지 않고 문제, 아이디어 또는 안전 문제를 알려 주세요.
+
+• 성능과 안정성 개선.
+</ko-KR>
+<zh-TW>
+• 傳送意見回饋 — 設定中的新功能：不必離開 App，就能告訴我們問題、想法或安全疑慮。
+
+• 效能與穩定性提升。
+</zh-TW>
