@@ -312,7 +312,7 @@ private fun MonthSlide(recap: YearRecap, clock: RecapClock, locale: Locale) {
                 .offset(x = (-6).dp)
                 .padding(top = insets.top + 72.dp),
         )
-        RecapPad(start = 130.dp) {
+        RecapPad(start = 140.dp) {
             RecapKicker(stringResource(R.string.year_recap_month_kicker), Color.White, Modifier.rise(clock))
             RText(
                 accentText(stringResource(R.string.year_recap_month_title, monthName), 40f),
@@ -375,7 +375,7 @@ private fun VerticalMonth(text: String, clock: RecapClock, modifier: Modifier) {
     BoxWithConstraints(modifier.fillMaxHeight()) {
         val available = constraints.maxHeight
         val fontSize = remember(text, available) {
-            var size = 150f
+            var size = 128f
             while (size > 60f) {
                 val width = measurer.measure(text, recapStyle(size, letterSpacingEm = -0.06f, lineHeight = 0.8f)).size.width
                 if (available == Constraints.Infinity || width <= available) break
@@ -522,7 +522,7 @@ private fun PlacesSlide(recap: YearRecap, clock: RecapClock, locale: Locale) {
                             recapStyle(30f, color = RecapColors.Lime, lineHeight = 1f),
                             Modifier.width(26.dp),
                         )
-                        RText(place.name, recapStyle(20f), Modifier.weight(1f), maxLines = 1)
+                        RText(place.name, recapStyle(19f, lineHeight = 1.05f), Modifier.weight(1f), maxLines = 2)
                         RText("${RecapFormat.number(place.count, locale)}×", recapStyle(14f, color = Color.White.copy(alpha = 0.6f)))
                     }
                 }
@@ -1064,7 +1064,8 @@ internal fun PersonalityCardFront(recap: YearRecap, locale: Locale, clock: Recap
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val nameSize = remember(name, density) {
-        val maxWidth = with(density) { 260.dp.toPx() }
+        // Ancho útil dentro de la carta (300 − 2 × 24 de padding) con margen.
+        val maxWidth = with(density) { 236.dp.toPx() }
         var size = 40f
         while (size > 18f) {
             val width = measurer.measure(name, recapStyle(size, letterSpacingEm = -0.04f, lineHeight = 0.9f)).size.width

@@ -73,6 +73,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -116,9 +118,16 @@ fun YearRecapPlayerDialog(onDismiss: () -> Unit) {
                 WindowCompat.getInsetsController(window, view).apply {
                     isAppearanceLightStatusBars = false
                     isAppearanceLightNavigationBars = false
+                    // Como el visor de historias: sin la barra de navegación; la de estado se queda.
+                    systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    hide(WindowInsetsCompat.Type.navigationBars())
                 }
             }
-            onDispose { }
+            onDispose {
+                if (window != null) {
+                    WindowCompat.getInsetsController(window, view).show(WindowInsetsCompat.Type.navigationBars())
+                }
+            }
         }
         YearRecapPlayer(onDismiss)
     }
