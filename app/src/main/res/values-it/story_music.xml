@@ -25,7 +25,7 @@
     <string name="story_music_save">Salva brano</string>
     <string name="story_music_unsave">Rimuovi dai salvati</string>
     <string name="story_music_posts">Post con questo brano</string>
-    <string name="story_music_posts_placeholder">I post con musica appariranno qui.</string>
+    <string name="story_music_posts_empty">Al momento non ci sono altre storie con questo audio</string>
     <string name="story_music_saved_confirmation">Brano salvato nei preferiti</string>
     <string name="story_music_unsaved_confirmation">Brano rimosso dai preferiti</string>
 </resources>

@@ -480,6 +480,19 @@ fun StoriesView(
         }
     }
 
+    /**
+     * Salto a una historia concreta del autor activo (cuadrícula de la ficha de audio).
+     * Solo si ya está en su carril; si no, el visor abre las historias de ese autor aparte.
+     */
+    fun jumpToStory(pageUserId: String, storyId: String): Boolean {
+        if (pageUserId != currentUserId) return false
+        val index = viewModel.storiesFor(pageUserId).indexOfFirst { it.id == storyId }
+        if (index < 0) return false
+        if (isInChainMode) currentChainIndex = index
+        storyIndex = index
+        return true
+    }
+
     // MARK: - loadStories()
     LaunchedEffect(Unit) {
         // ≡ onAppear GlobalVideoManager.shared.pauseAllVideos()
@@ -820,6 +833,7 @@ fun StoriesView(
                                 // ≡ NotificationCenter NavigateToChainStory
                                 navigateToChainStory(storyId, index, loadedChain = stories)
                             },
+                            onJumpToStory = { storyId -> jumpToStory(pageUserId, storyId) },
                             loadingOverlayState = loadingOverlayState,
                         )
                     }
@@ -860,6 +874,7 @@ fun StoriesView(
                             // ≡ NotificationCenter NavigateToChainStory
                             navigateToChainStory(storyId, index, loadedChain = stories)
                         },
+                        onJumpToStory = { storyId -> jumpToStory(currentUserId, storyId) },
                         loadingOverlayState = loadingOverlayState,
                     )
                 }
@@ -931,6 +946,7 @@ private fun StoryViewerPageContent(
     onBlockUser: (Story) -> Unit,
     onStoryDeleted: (Story) -> Unit,
     onOpenChainStory: (List<Story>, Int) -> Unit,
+    onJumpToStory: (String) -> Boolean,
     loadingOverlayState: StoryLoadingOverlayState,
 ) {
     val pageStories = viewModel.storiesFor(pageUserId)
@@ -963,6 +979,7 @@ private fun StoryViewerPageContent(
         onBlockUser = { onBlockUser(pageStory) },
         onStoryDeleted = { onStoryDeleted(pageStory) },
         onOpenChainStory = onOpenChainStory,
+        onJumpToStory = onJumpToStory,
         highlightTitle = highlightTitle,
         initialElapsed = if (pageStory.id == handoffStoryId) handoffElapsed else 0.0,
         modifier = Modifier.fillMaxSize(),

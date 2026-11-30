@@ -25,7 +25,7 @@
     <string name="story_music_save">Enregistrer la chanson</string>
     <string name="story_music_unsave">Retirer des chansons enregistrées</string>
     <string name="story_music_posts">Publications avec cette chanson</string>
-    <string name="story_music_posts_placeholder">Les publications avec de la musique apparaîtront ici.</string>
+    <string name="story_music_posts_empty">Aucune autre story avec ce son pour le moment</string>
     <string name="story_music_saved_confirmation">Chanson ajoutée aux favoris</string>
     <string name="story_music_unsaved_confirmation">Chanson retirée des favoris</string>
 </resources>

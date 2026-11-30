@@ -25,7 +25,7 @@
     <string name="story_music_save">Save song</string>
     <string name="story_music_unsave">Remove from saved</string>
     <string name="story_music_posts">Posts with this song</string>
-    <string name="story_music_posts_placeholder">Posts with music will appear here.</string>
+    <string name="story_music_posts_empty">No other stories with this audio right now</string>
     <string name="story_music_saved_confirmation">Song saved to favorites</string>
     <string name="story_music_unsaved_confirmation">Song removed from favorites</string>
 </resources>

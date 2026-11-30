@@ -25,7 +25,7 @@
     <string name="story_music_save">노래 저장</string>
     <string name="story_music_unsave">저장 목록에서 삭제</string>
     <string name="story_music_posts">이 노래를 사용한 게시물</string>
-    <string name="story_music_posts_placeholder">음악이 포함된 게시물이 여기에 표시됩니다.</string>
+    <string name="story_music_posts_empty">지금은 이 오디오를 사용한 다른 스토리가 없습니다</string>
     <string name="story_music_saved_confirmation">노래를 즐겨찾기에 저장했어요</string>
     <string name="story_music_unsaved_confirmation">노래를 즐겨찾기에서 삭제했어요</string>
 </resources>

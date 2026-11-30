@@ -194,6 +194,8 @@ fun StoryViewerScreen(
     onSendMessage: (String) -> Unit = {},
     onOpenChainStory: (List<Story>, Int) -> Unit = { _, _ -> },
     onContinueChain: (String, String, Int) -> Unit = { _, _, _ -> },
+    // Salta a otra historia del mismo autor dentro del visor actual; false si no está cargada.
+    onJumpToStory: ((storyId: String) -> Boolean)? = null,
     storyViewModel: StoryViewModel? = null,
     viewers: List<StoryViewer> = emptyList(),
     reactions: List<StoryReaction> = emptyList(),
@@ -241,6 +243,8 @@ fun StoryViewerScreen(
     var messageText by remember { mutableStateOf("") }
     var originalAudioSheet by remember { mutableStateOf<com.moments.android.views.creator.components.music.StoryOriginalAudioSource?>(null) }
     var musicTrackSheet by remember { mutableStateOf<com.moments.android.models.StoryMusicTrack?>(null) }
+    // Historias de otro autor abiertas desde la cuadrícula de la ficha de audio: (ownerId, storyId).
+    var audioStoryRoute by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showingAIInfoSheet by remember { mutableStateOf(false) }
     var showReactions by remember { mutableStateOf(false) }
     var showQuickActions by remember { mutableStateOf(false) }
@@ -339,7 +343,7 @@ fun StoryViewerScreen(
 
     val isStoryInteractionBlocked =
         isMenuInteractionActive ||
-            musicTrackSheet != null || originalAudioSheet != null || showQuickActions ||
+            musicTrackSheet != null || originalAudioSheet != null || audioStoryRoute != null || showQuickActions ||
             showingAIInfoSheet ||
             showActivity ||
             showChain ||
@@ -419,6 +423,7 @@ fun StoryViewerScreen(
                 showingBlockConfirmation ||
                 showingAIInfoSheet ||
                 profileRoute != null ||
+                audioStoryRoute != null ||
                 isTextFieldFocused
         val canResume =
             !isKeyboardVisible &&
@@ -463,6 +468,27 @@ fun StoryViewerScreen(
                 delay(300)
                 resumeStoryPlayback()
             }
+        }
+    }
+
+    /**
+     * Celda de la ficha de audio. Post → detalle del moment (mismo sheet que el sticker);
+     * historia del autor que se está viendo → salto directo; otra → visor de ese autor
+     * empezando en esa historia. El visor sigue pausado hasta cerrar lo que se abra.
+     */
+    fun openAudioItem(kind: String, ownerId: String, id: String) {
+        musicTrackSheet = null
+        originalAudioSheet = null
+        when {
+            kind == com.moments.android.views.creator.components.music.StoryAudioPost.KIND_MOMENT -> {
+                targetMomentId = id
+                targetMomentUserId = ownerId
+                showMomentDetail = true
+            }
+            id == story.id -> resumeStoryPlayback()
+            // prepareStory de la nueva historia ya reanuda la reproducción.
+            ownerId == story.authorId && onJumpToStory?.invoke(id) == true -> Unit
+            else -> audioStoryRoute = ownerId to id
         }
     }
 
@@ -941,6 +967,7 @@ fun StoryViewerScreen(
     LaunchedEffect(showingReportSheet) { pauseOrResumeForOverlay(showingReportSheet) }
     LaunchedEffect(showingBlockConfirmation) { pauseOrResumeForOverlay(showingBlockConfirmation) }
     LaunchedEffect(profileRoute) { pauseOrResumeForOverlay(profileRoute != null) }
+    LaunchedEffect(audioStoryRoute) { pauseOrResumeForOverlay(audioStoryRoute != null) }
     LaunchedEffect(activeStoryConfirmation != null) {
         pauseOrResumeForOverlay(activeStoryConfirmation != null)
     }
@@ -2092,12 +2119,25 @@ fun StoryViewerScreen(
                     profileRoute = FeedProfileSheetRoute(creatorId)
                     originalAudioSheet = null
                 },
+                onItemTap = ::openAudioItem,
             ) { originalAudioSheet = null; resumeStoryPlayback() }
         }
         musicTrackSheet?.let { track ->
-            com.moments.android.views.creator.components.music.StoryMusicTrackSheet(track) {
+            com.moments.android.views.creator.components.music.StoryMusicTrackSheet(track, onItemTap = ::openAudioItem) {
                 musicTrackSheet = null
                 resumeStoryPlayback()
+            }
+        }
+        audioStoryRoute?.let { (ownerId, storyId) ->
+            androidx.compose.ui.window.Dialog(
+                onDismissRequest = { audioStoryRoute = null },
+                properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+            ) {
+                com.moments.android.views.story.StoriesView(
+                    startWithUserId = ownerId,
+                    startStoryId = storyId,
+                    onDismiss = { audioStoryRoute = null },
+                )
             }
         }
         if (showingAIInfoSheet) {

@@ -48,6 +48,40 @@ object StoryOriginalAudioCatalog {
         StoryMusicCatalog.request("resolveStoryOriginalAudio", JSONObject().put("audioId", id))))
 }
 
+// Historia o post que usa la misma canción o audio original. `kind` es "story" o "moment".
+data class StoryAudioPost(
+    val kind: String, val id: String, val ownerId: String, val username: String,
+    val profileImageURL: String?, val thumbnailURL: String?, val isVideo: Boolean, val createdAt: Long?,
+) {
+    companion object { const val KIND_STORY = "story"; const val KIND_MOMENT = "moment" }
+}
+object StoryAudioPostsCatalog {
+    // Canción del catálogo → trackId; audio original → audioId (id de 64 hex del detalle).
+    // El servidor ya filtra lo que el usuario puede ver, más reciente primero.
+    suspend fun load(trackId: String? = null, audioId: String? = null): List<StoryAudioPost> {
+        val body = JSONObject().apply { audioId?.let { put("audioId", it) } ?: trackId?.let { put("trackId", it) } }
+        val data = StoryMusicCatalog.request("getStoryAudioStories", body)
+        // `items` es el formato nuevo (historias y posts); `stories` el antiguo, solo historias.
+        val values = data.optJSONArray("items") ?: data.optJSONArray("stories") ?: return emptyList()
+        return (0 until values.length()).mapNotNull { index ->
+            val item = values.optJSONObject(index) ?: return@mapNotNull null
+            fun text(key: String) = item.optString(key).takeIf { it.isNotBlank() && it != "null" }
+            val kind = text("kind") ?: StoryAudioPost.KIND_STORY
+            if (kind != StoryAudioPost.KIND_STORY && kind != StoryAudioPost.KIND_MOMENT) return@mapNotNull null
+            StoryAudioPost(
+                kind = kind,
+                id = text("id") ?: text("storyId") ?: return@mapNotNull null,
+                ownerId = text("ownerId") ?: return@mapNotNull null,
+                username = text("username").orEmpty(),
+                profileImageURL = text("profileImageURL"),
+                thumbnailURL = text("thumbnailURL"),
+                isVideo = text("mediaType") == "video",
+                createdAt = if (item.isNull("createdAt")) null else item.optLong("createdAt"),
+            )
+        }.distinctBy { it.kind + it.ownerId + it.id }
+    }
+}
+
 @Composable
 fun StoryAudioPicker(onRecord: (File, Double) -> Unit, onUse: (File, Double, String) -> Unit) {
     val scope = rememberCoroutineScope()

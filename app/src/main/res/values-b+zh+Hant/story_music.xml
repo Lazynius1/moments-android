@@ -25,7 +25,7 @@
     <string name="story_music_save">儲存歌曲</string>
     <string name="story_music_unsave">從已儲存移除</string>
     <string name="story_music_posts">使用這首歌的貼文</string>
-    <string name="story_music_posts_placeholder">含音樂的貼文將顯示在這裡。</string>
+    <string name="story_music_posts_empty">目前沒有其他使用此音訊的限時動態</string>
     <string name="story_music_saved_confirmation">歌曲已儲存至最愛</string>
     <string name="story_music_unsaved_confirmation">歌曲已從最愛移除</string>
 </resources>

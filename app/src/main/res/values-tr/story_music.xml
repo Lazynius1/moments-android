@@ -25,7 +25,7 @@
     <string name="story_music_save">Şarkıyı kaydet</string>
     <string name="story_music_unsave">Kaydedilenlerden kaldır</string>
     <string name="story_music_posts">Bu şarkıyı kullanan gönderiler</string>
-    <string name="story_music_posts_placeholder">Müzikli gönderiler burada görünecek.</string>
+    <string name="story_music_posts_empty">Şu anda bu sesi kullanan başka hikâye yok</string>
     <string name="story_music_saved_confirmation">Şarkı favorilere kaydedildi</string>
     <string name="story_music_unsaved_confirmation">Şarkı favorilerden kaldırıldı</string>
 </resources>

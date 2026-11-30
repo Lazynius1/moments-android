@@ -25,7 +25,7 @@
     <string name="story_music_save">Desar la cançó</string>
     <string name="story_music_unsave">Treure de Desades</string>
     <string name="story_music_posts">Publicacions amb aquesta cançó</string>
-    <string name="story_music_posts_placeholder">Les publicacions amb música apareixeran aquí.</string>
+    <string name="story_music_posts_empty">Ara mateix no hi ha més històries amb aquest àudio</string>
     <string name="story_music_saved_confirmation">Cançó desada als preferits</string>
     <string name="story_music_unsaved_confirmation">Cançó eliminada dels preferits</string>
 </resources>

@@ -25,7 +25,7 @@
     <string name="story_music_save">曲を保存</string>
     <string name="story_music_unsave">保存済みから削除</string>
     <string name="story_music_posts">この曲を使った投稿</string>
-    <string name="story_music_posts_placeholder">音楽付きの投稿がここに表示されます。</string>
+    <string name="story_music_posts_empty">現在、この音源を使ったほかのストーリーはありません</string>
     <string name="story_music_saved_confirmation">曲をお気に入りに保存しました</string>
     <string name="story_music_unsaved_confirmation">曲をお気に入りから削除しました</string>
 </resources>

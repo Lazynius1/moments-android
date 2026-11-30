@@ -25,7 +25,7 @@
     <string name="story_music_save">Simpan lagu</string>
     <string name="story_music_unsave">Hapus dari tersimpan</string>
     <string name="story_music_posts">Postingan dengan lagu ini</string>
-    <string name="story_music_posts_placeholder">Postingan dengan musik akan muncul di sini.</string>
+    <string name="story_music_posts_empty">Saat ini tidak ada story lain dengan audio ini</string>
     <string name="story_music_saved_confirmation">Lagu disimpan ke favorit</string>
     <string name="story_music_unsaved_confirmation">Lagu dihapus dari favorit</string>
 </resources>

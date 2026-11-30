@@ -25,7 +25,7 @@
     <string name="story_music_save">Guardar música</string>
     <string name="story_music_unsave">Remover das guardadas</string>
     <string name="story_music_posts">Publicações com esta música</string>
-    <string name="story_music_posts_placeholder">As publicações com música aparecerão aqui.</string>
+    <string name="story_music_posts_empty">De momento, não há outros stories com este áudio</string>
     <string name="story_music_saved_confirmation">Música guardada nos favoritos</string>
     <string name="story_music_unsaved_confirmation">Música removida dos favoritos</string>
 </resources>

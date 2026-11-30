@@ -25,7 +25,7 @@
     <string name="story_music_save">गाना सहेजें</string>
     <string name="story_music_unsave">सहेजे गए से हटाएँ</string>
     <string name="story_music_posts">इस गाने वाले पोस्ट</string>
-    <string name="story_music_posts_placeholder">संगीत वाले पोस्ट यहाँ दिखाई देंगे।</string>
+    <string name="story_music_posts_empty">अभी इस ऑडियो के साथ कोई और स्टोरी नहीं है</string>
     <string name="story_music_saved_confirmation">गाना पसंदीदा में सहेजा गया</string>
     <string name="story_music_unsaved_confirmation">गाना पसंदीदा से हटा दिया गया</string>
 </resources>

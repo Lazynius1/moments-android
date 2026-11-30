@@ -17,6 +17,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -29,7 +31,14 @@ import com.moments.android.views.components.VerifiedBadgeView
 import kotlinx.coroutines.*
 
 @Composable
-fun StoryMusicTrackSheet(track: StoryMusicTrack, originalAudio: StoryOriginalAudioSource? = null, onCreatorTap: ((String) -> Unit)? = null, onDismiss: () -> Unit) {
+fun StoryMusicTrackSheet(
+    track: StoryMusicTrack,
+    originalAudio: StoryOriginalAudioSource? = null,
+    onCreatorTap: ((String) -> Unit)? = null,
+    // (kind, ownerId, id): kind es "story" o "moment".
+    onItemTap: ((kind: String, ownerId: String, id: String) -> Unit)? = null,
+    onDismiss: () -> Unit,
+) {
     val library = remember { StoryMusicLibrary() }
     val audio = rememberStoryMusicAudio()
     val scope = rememberCoroutineScope()
@@ -39,12 +48,23 @@ fun StoryMusicTrackSheet(track: StoryMusicTrack, originalAudio: StoryOriginalAud
     val isSaved = if (originalAudio == null) library.contains(track.id) else originalDetail?.saved == true
     var resolving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
+    // null mientras carga: se muestran las celdas grises.
+    var posts by remember { mutableStateOf<List<StoryAudioPost>?>(null) }
     LaunchedEffect(Unit) {
         if (originalAudio == null) library.load() else {
             try { originalDetail = StoryOriginalAudioCatalog.detail(originalAudio) }
             catch (cancel: CancellationException) { throw cancel }
-            catch (_: Exception) { failed = true }
+            catch (_: Exception) { failed = true; posts = emptyList() }
         }
+    }
+    // El audio original necesita su id (el del detalle) antes de pedir la cuadrícula.
+    val postsAudioId = if (originalAudio == null) null else originalDetail?.track?.id
+    LaunchedEffect(postsAudioId) {
+        if (originalAudio != null && postsAudioId == null) return@LaunchedEffect
+        posts = try {
+            StoryAudioPostsCatalog.load(trackId = track.id.takeIf { originalAudio == null }, audioId = postsAudioId)
+        } catch (cancel: CancellationException) { throw cancel }
+        catch (_: Exception) { emptyList() }
     }
     MomentsModalSheet(onDismissRequest = onDismiss, largeOnly = false) {
         Column(Modifier.fillMaxWidth().heightIn(max = 720.dp).verticalScroll(rememberScrollState()).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -108,15 +128,56 @@ fun StoryMusicTrackSheet(track: StoryMusicTrack, originalAudio: StoryOriginalAud
                 Text(stringResource(if (it.reason == "audience") R.string.story_audio_restricted_audience else R.string.story_audio_restricted_creator), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text(stringResource(R.string.story_music_posts), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.story_music_posts_placeholder), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                repeat(2) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                        repeat(3) { Box(Modifier.weight(1f).aspectRatio(3f / 4f).background(MaterialTheme.colorScheme.surfaceContainerHigh)) }
+            // Rejilla sin lazy: la ficha ya hace scroll vertical y anidar uno lazy rompe.
+            val loadedPosts = posts
+            when {
+                loadedPosts == null -> Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    repeat(2) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                            repeat(3) { Box(Modifier.weight(1f).aspectRatio(3f / 4f).background(MaterialTheme.colorScheme.surfaceContainerHigh)) }
+                        }
+                    }
+                }
+                loadedPosts.isEmpty() -> Text(stringResource(R.string.story_music_posts_empty), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                else -> Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    loadedPosts.chunked(3).forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                            row.forEach { post ->
+                                StoryAudioPostCell(post, Modifier.weight(1f), enabled = onItemTap != null) {
+                                    audio.pause()
+                                    onItemTap?.invoke(post.kind, post.ownerId, post.id)
+                                }
+                            }
+                            repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
                     }
                 }
             }
             if (failed || library.failed || audio.failed) Text(stringResource(R.string.story_music_unavailable_detail), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun StoryAudioPostCell(post: StoryAudioPost, modifier: Modifier, enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier.aspectRatio(3f / 4f).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
+    ) {
+        AsyncImage(post.thumbnailURL, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        if (post.isVideo) {
+            Icon(Icons.Default.PlayArrow, null, Modifier.align(Alignment.TopEnd).padding(6.dp).size(20.dp), tint = Color.White)
+        }
+        // Autor abajo a la izquierda sobre un degradado suave para que se lea en fotos claras.
+        Row(
+            Modifier.align(Alignment.BottomStart).fillMaxWidth()
+                .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.55f))))
+                .padding(start = 6.dp, end = 6.dp, top = 16.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            AsyncImage(post.profileImageURL, null, Modifier.size(16.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.3f)), contentScale = ContentScale.Crop)
+            Text(post.username, color = Color.White, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
 }

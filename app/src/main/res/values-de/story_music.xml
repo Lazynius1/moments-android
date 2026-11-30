@@ -25,7 +25,7 @@
     <string name="story_music_save">Song speichern</string>
     <string name="story_music_unsave">Aus Gespeichert entfernen</string>
     <string name="story_music_posts">Beiträge mit diesem Song</string>
-    <string name="story_music_posts_placeholder">Beiträge mit Musik erscheinen hier.</string>
+    <string name="story_music_posts_empty">Gerade gibt es keine weiteren Stories mit diesem Audio</string>
     <string name="story_music_saved_confirmation">Song zu Favoriten hinzugefügt</string>
     <string name="story_music_unsaved_confirmation">Song aus Favoriten entfernt</string>
 </resources>

@@ -25,7 +25,7 @@
     <string name="story_music_save">Zapisz utwór</string>
     <string name="story_music_unsave">Usuń z zapisanych</string>
     <string name="story_music_posts">Posty z tym utworem</string>
-    <string name="story_music_posts_placeholder">Tutaj pojawią się posty z muzyką.</string>
+    <string name="story_music_posts_empty">Obecnie nie ma innych relacji z tym dźwiękiem</string>
     <string name="story_music_saved_confirmation">Utwór dodany do ulubionych</string>
     <string name="story_music_unsaved_confirmation">Utwór usunięty z ulubionych</string>
 </resources>

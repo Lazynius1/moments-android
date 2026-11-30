@@ -25,7 +25,7 @@
     <string name="story_music_save">Nummer opslaan</string>
     <string name="story_music_unsave">Verwijderen uit opgeslagen</string>
     <string name="story_music_posts">Posts met dit nummer</string>
-    <string name="story_music_posts_placeholder">Posts met muziek verschijnen hier.</string>
+    <string name="story_music_posts_empty">Er zijn nu geen andere stories met deze audio</string>
     <string name="story_music_saved_confirmation">Nummer opgeslagen in favorieten</string>
     <string name="story_music_unsaved_confirmation">Nummer verwijderd uit favorieten</string>
 </resources>
