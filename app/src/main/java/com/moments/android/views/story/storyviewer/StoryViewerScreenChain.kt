@@ -37,6 +37,8 @@ internal object StoryViewerChainLogic {
         val firstPart = runCatching {
             db.collection("users").document(storyAuthorId).collection("stories")
                 .whereEqualTo("chainId", chainId)
+                // Las cadenas son públicas; así lo pueden comprobar las reglas.
+                .whereEqualTo("audience", "everyone")
                 .whereEqualTo("chainPosition", 1)
                 .limit(1)
                 .get().await()

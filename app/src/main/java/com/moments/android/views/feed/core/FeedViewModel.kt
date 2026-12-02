@@ -118,7 +118,6 @@ class FeedViewModel : ViewModel() {
     private var mutedUserIdsCacheTimestampMs: Long = 0L
     private val mutedUserIdsCacheTtlMs = 20_000L
     private var cachedFollowingIds: Set<String> = emptySet()
-    private var forYouLegacyGlobalStreamCursor: ForYouDiscoveryService.GlobalStreamCursor? = null
 
     // Rename maps to match iOS naming mentally: backendCursors / backendReachedEnd
     private val backendCursors get() = cursors
@@ -396,7 +395,6 @@ class FeedViewModel : ViewModel() {
         feedLoadedFromBackend[FeedType.ForYou] = false
         reachedEnd[FeedType.Following] = false
         reachedEnd[FeedType.ForYou] = false
-        forYouLegacyGlobalStreamCursor = null
         clearListeners()
         mutedUserIdsCache = emptySet()
         mutedUserIdsCacheTimestampMs = 0L
@@ -529,7 +527,6 @@ class FeedViewModel : ViewModel() {
     }
 
     private suspend fun fetchForYouMomentsLegacy(userId: String) {
-        forYouLegacyGlobalStreamCursor = null
         try {
             val finalMoments = loadLegacyForYouPage(
                 userId = userId,
@@ -566,8 +563,6 @@ class FeedViewModel : ViewModel() {
         cachedFollowingIds = followingIds
 
         val blockedUserIds = user.blockedUsers.toSet()
-        val excludingAuthors = followingIds + userId + blockedUserIds
-        val streamCursor = if (isInitialLoad) null else forYouLegacyGlobalStreamCursor
 
         val discovery = ForYouDiscoveryService.loadDiscoveryAuthors(
             viewerId = userId,
@@ -585,17 +580,8 @@ class FeedViewModel : ViewModel() {
             )
         }.getOrDefault(emptyList())
 
-        val (globalMoments, nextCursor) = ForYouDiscoveryService.fetchGlobalEveryoneMoments(
-            excludingAuthorIds = excludingAuthors,
-            excludingMomentIds = existingMomentIds,
-            globalStreamCursor = streamCursor,
-        )
-        if (nextCursor != null) {
-            forYouLegacyGlobalStreamCursor = nextCursor
-        }
-
         val mergedById = linkedMapOf<String, Moment>()
-        for (moment in authorMoments + globalMoments) {
+        for (moment in authorMoments) {
             val momentId = moment.id ?: continue
             if (momentId in existingMomentIds) continue
             mergedById[momentId] = moment

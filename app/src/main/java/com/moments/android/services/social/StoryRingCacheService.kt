@@ -1,5 +1,7 @@
 package com.moments.android.services.social
 
+import com.moments.android.services.firestore.getOfflineAwareOrThrow
+import com.moments.android.services.privacy.VisibleContentQueries
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
@@ -149,20 +151,22 @@ object StoryRingResolverService {
         db: FirebaseFirestore,
     ): StoryRingSnapshot {
         // ≡ iOS getDocuments { snapshot, _ in … } — error → vacío, nunca crash.
+        // Solo historias activas de audiencias que el usuario puede ver (las reglas lo comprueban).
         val documents = runCatching {
-            // iOS: expirationDate > now, order by timestamp ascending.
-            db.collection("users").document(authorId).collection("stories")
-                .whereGreaterThan("expirationDate", Timestamp.now())
-                .orderBy("timestamp", Query.Direction.ASCENDING)
-                .getOfflineAware()
-                ?.documents
+            VisibleContentQueries.getDocuments(
+                kind = VisibleContentQueries.Kind.STORIES,
+                ownerId = authorId,
+                sort = VisibleContentQueries.oldestFirst,
+                fetch = { it.getOfflineAwareOrThrow() },
+            ) { it.orderBy("timestamp", Query.Direction.ASCENDING) }
         }.recoverCatching {
             // Fallback sin índice: filtrar/ordenar en cliente.
-            db.collection("users").document(authorId).collection("stories")
-                .whereGreaterThan("expirationDate", Timestamp.now())
-                .getOfflineAware()
-                ?.documents
-                ?.sortedBy { (it.get("timestamp") as? Timestamp)?.toDate()?.time ?: 0L }
+            VisibleContentQueries.getDocuments(
+                kind = VisibleContentQueries.Kind.STORIES,
+                ownerId = authorId,
+                sort = VisibleContentQueries.oldestFirst,
+                fetch = { it.getOfflineAwareOrThrow() },
+            )
         }.getOrNull() ?: return cacheAndReturn(viewerId, authorId, emptySnapshot)
 
         if (documents.isEmpty()) {

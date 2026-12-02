@@ -1,5 +1,7 @@
 package com.moments.android.services.firestore
 
+import com.moments.android.services.privacy.ContentAudienceScopeService
+import com.moments.android.services.privacy.VisibleContentQueries
 import com.google.firebase.FirebaseApp
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
@@ -974,13 +976,22 @@ class FirestoreService(
         coroutineScope {
             authorIds.distinct().take(60).map { authorId ->
                 async {
+                    // Solo cuenta lo que el usuario puede ver (sin archivados ni programados).
                     runCatching {
-                        val count = db.collection("users").document(authorId).collection("moments")
-                            .whereGreaterThan("timestamp", Timestamp(since))
-                            .limit(10)
-                            .get()
-                            .await()
-                            .size()
+                        val now = Date()
+                        val count = VisibleContentQueries.getDocuments(
+                            kind = VisibleContentQueries.Kind.MOMENTS,
+                            ownerId = authorId,
+                            limit = 10,
+                        ) {
+                            it.whereGreaterThan("timestamp", Timestamp(since))
+                                .orderBy("timestamp", Query.Direction.DESCENDING)
+                                .limit(10)
+                        }
+                            .count { doc ->
+                                doc.getBoolean("isArchived") != true &&
+                                    doc.getTimestamp("scheduledDate")?.toDate()?.after(now) != true
+                            }
                         authorId to count
                     }.getOrDefault(authorId to 0)
                 }
@@ -1009,16 +1020,44 @@ class FirestoreService(
     }
 
     private suspend fun fetchMomentsFromUsersBatch(userIds: List<String>, perUserLimit: Int): List<Moment> {
-        val snap = db.collectionGroup("moments")
-            .whereIn("authorId", userIds)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .limit((perUserLimit * userIds.size).coerceAtLeast(20).toLong())
-            .get()
-            .await()
-        val decoded = snap.documents.mapNotNull { doc ->
+        // Autores ajenos: cada consulta fija las audiencias que el usuario puede ver de esos
+        // autores (las reglas lo comprueban); se agrupan por audiencias para seguir usando
+        // collectionGroup. Las listas personalizadas van aparte, por autor.
+        val currentUserId = FirebaseAuth.getInstance().currentUser?.uid.orEmpty()
+        val scopes = ContentAudienceScopeService.scopes(userIds)
+        val queries = mutableListOf<Query>()
+        if (currentUserId.isNotEmpty() && currentUserId in userIds) {
+            queries += db.collectionGroup("moments")
+                .whereEqualTo("authorId", currentUserId)
+                .orderBy("timestamp", Query.Direction.DESCENDING)
+                .limit(perUserLimit.coerceAtLeast(1).toLong())
+        }
+        val others = userIds.filter { it != currentUserId }
+        others.groupBy { scopes[it]?.audiences ?: listOf("everyone") }.forEach { (audiences, authors) ->
+            // Firestore admite como mucho 30 combinaciones autor × audiencia por consulta.
+            val chunkSize = (30 / audiences.size.coerceAtLeast(1)).coerceAtLeast(1)
+            authors.chunked(chunkSize).forEach { chunk ->
+                queries += db.collectionGroup("moments")
+                    .whereIn("authorId", chunk)
+                    .whereIn("audience", audiences)
+                    .orderBy("timestamp", Query.Direction.DESCENDING)
+                    .limit((perUserLimit * chunk.size).coerceAtLeast(20).toLong())
+            }
+        }
+        others.mapNotNull { scopes[it] }.filter { it.customListIds.isNotEmpty() }.forEach { scope ->
+            queries += VisibleContentQueries.queries(VisibleContentQueries.Kind.MOMENTS, scope) {
+                it.orderBy("timestamp", Query.Direction.DESCENDING).limit(perUserLimit.coerceAtLeast(1).toLong())
+            }.drop(1)
+        }
+        // Si alguna falla (sin índice o con una relación cambiada) se pasa a la consulta por autor.
+        val documents = coroutineScope {
+            queries.map { query -> async { query.get().await().documents } }.awaitAll().flatten()
+        }
+        val seenPaths = HashSet<String>()
+        val decoded = documents.filter { seenPaths.add(it.reference.path) }.mapNotNull { doc ->
             @Suppress("UNCHECKED_CAST")
             runCatching { Moment.from(doc.id, doc.data as Map<String, Any?>) }.getOrNull()
-        }
+        }.sortedByDescending { it.timestamp }
         val filtered = filterScheduledMomentsForCurrentViewer(decoded)
         val perAuthorCount = mutableMapOf<String, Int>()
         return filtered.filter { moment ->
@@ -1037,12 +1076,13 @@ class FirestoreService(
             val results = userIds.map { userId ->
                 async {
                     runCatching {
-                        val snap = db.collection("users").document(userId).collection("moments")
-                            .orderBy("timestamp", Query.Direction.DESCENDING)
-                            .limit(perUserLimit.toLong())
-                            .get()
-                            .await()
-                        snap.documents.mapNotNull { doc ->
+                        val docs = VisibleContentQueries.getDocuments(
+                            kind = VisibleContentQueries.Kind.MOMENTS,
+                            ownerId = userId,
+                            sort = VisibleContentQueries.newestFirst,
+                            limit = perUserLimit,
+                        ) { it.orderBy("timestamp", Query.Direction.DESCENDING).limit(perUserLimit.toLong()) }
+                        docs.mapNotNull { doc ->
                             @Suppress("UNCHECKED_CAST")
                             runCatching { Moment.from(doc.id, doc.data as Map<String, Any?>) }.getOrNull()
                         }

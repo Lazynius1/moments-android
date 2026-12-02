@@ -17,8 +17,8 @@ import com.moments.android.notifications.services.InAppActionToast
 import com.moments.android.notifications.services.InAppNotificationService
 import com.moments.android.services.persistence.LocalPersistenceService
 import com.moments.android.services.privacy.ContentAudience
-import com.moments.android.services.privacy.ContentVisibilityService
-import com.moments.android.services.privacy.ContentVisibilityType
+import com.moments.android.services.privacy.PrivacyService
+import com.moments.android.services.privacy.VisibleContentQueries
 import com.moments.android.services.network.CloudFunctionsClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -462,12 +462,21 @@ private suspend fun FirestoreService.createMomentDocument(
 data class MomentsPage(val moments: List<Moment>, val lastDocument: DocumentSnapshot?)
 
 suspend fun FirestoreService.fetchMoments(userId: String): List<Moment> = coroutineScope {
-    val momentsRef = db.collection("users").document(userId).collection("moments")
+    // Perfil ajeno: solo audiencias que el usuario puede ver (las reglas lo comprueban).
     val pinnedDeferred = async {
-        momentsRef.whereEqualTo("isPinned", true).limit(50).get().await().documents
+        VisibleContentQueries.getDocuments(
+            kind = VisibleContentQueries.Kind.MOMENTS,
+            ownerId = userId,
+            limit = 50,
+        ) { it.whereEqualTo("isPinned", true).limit(50) }
     }
     val recentDeferred = async {
-        momentsRef.orderBy("timestamp", Query.Direction.DESCENDING).limit(50).get().await().documents
+        VisibleContentQueries.getDocuments(
+            kind = VisibleContentQueries.Kind.MOMENTS,
+            ownerId = userId,
+            sort = VisibleContentQueries.newestFirst,
+            limit = 50,
+        ) { it.orderBy("timestamp", Query.Direction.DESCENDING).limit(50) }
     }
     val pinnedDocuments = pinnedDeferred.await()
     val recentDocuments = recentDeferred.await()
@@ -552,8 +561,8 @@ suspend fun FirestoreService.fetchMoreMoments(
 }
 
 /**
- * Paridad iOS `Moment.visibilityType` + `customViewers`/`hiddenFrom` (siempre nil hoy).
- * `customList` / `onlyMe` caen en EVERYONE como el switch Swift.
+ * Comprobación completa de audiencia (incluye "ocultar mi contenido de", silenciados,
+ * listas personalizadas y Solo yo), la misma que usan el feed y las historias.
  */
 private suspend fun FirestoreService.filterMomentsForVisibility(
     moments: List<Moment>,
@@ -561,19 +570,8 @@ private suspend fun FirestoreService.filterMomentsForVisibility(
 ): List<Moment> = coroutineScope {
     val visibleIds = moments.map { moment ->
         async {
-            val type = when (moment.audience) {
-                ContentAudience.MUTUALS.raw -> ContentVisibilityType.MUTUALS
-                ContentAudience.BEST_FRIENDS.raw -> ContentVisibilityType.BEST_FRIENDS
-                ContentAudience.CUSTOM.raw -> ContentVisibilityType.CUSTOM
-                else -> ContentVisibilityType.EVERYONE
-            }
-            val canSee = ContentVisibilityService.canUserSeeContent(
-                contentOwnerId = moment.authorId,
-                viewerId = viewerId,
-                contentType = type,
-                customViewers = null,
-                hiddenFrom = null,
-            )
+            val canSee = runCatching { PrivacyService.canUserViewMomentEnhanced(moment, viewerId) }
+                .getOrDefault(false)
             if (canSee) moment.id else null
         }
     }.awaitAll().filterNotNull().toSet()

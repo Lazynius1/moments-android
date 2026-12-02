@@ -1,5 +1,6 @@
 package com.moments.android.services.social
 
+import com.moments.android.services.privacy.VisibleContentQueries
 import android.location.Location
 import java.security.MessageDigest
 import com.google.firebase.Timestamp
@@ -93,14 +94,18 @@ object EchoService {
                 val results = wave.flatMap { chunk ->
                     chunk.filter { it.isNotEmpty() }.map { authorId ->
                         async {
+                            // Solo audiencias que el usuario puede ver.
                             runCatching {
-                                db.collection("users").document(authorId).collection("moments")
-                                    .whereGreaterThan("timestamp", Timestamp(since))
-                                    .orderBy("timestamp", Query.Direction.DESCENDING)
-                                    .limit(50)
-                                    .get()
-                                    .await()
-                                    .documents
+                                VisibleContentQueries.getDocuments(
+                                    kind = VisibleContentQueries.Kind.MOMENTS,
+                                    ownerId = authorId,
+                                    sort = VisibleContentQueries.newestFirst,
+                                    limit = 50,
+                                ) {
+                                    it.whereGreaterThan("timestamp", Timestamp(since))
+                                        .orderBy("timestamp", Query.Direction.DESCENDING)
+                                        .limit(50)
+                                }
                             }.getOrDefault(emptyList())
                         }
                     }

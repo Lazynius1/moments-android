@@ -18,6 +18,7 @@ import com.moments.android.services.cache.ImagePrefetchManager
 import com.moments.android.services.privacy.ContentAudience
 import com.moments.android.services.privacy.ContentVisibilityService
 import com.moments.android.services.privacy.ContentVisibilityType
+import com.moments.android.services.privacy.VisibleContentQueries
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -467,8 +468,9 @@ suspend fun FirestoreService.fetchActiveStoriesForUsers(userIds: List<String>): 
     if (normalized.isEmpty()) return emptyMap()
     val aggregated = mutableMapOf<String, MutableList<Story>>()
     for (batch in normalized.chunked(10)) {
-        val batchResult = runCatching { fetchActiveStoriesBatch(batch) }
-            .getOrElse { fetchActiveStoriesLegacy(batch) }
+        // Las reglas solo dejan listar historias por collectionGroup en cadenas públicas, así
+        // que la consulta por lotes siempre se rechazaba: se consulta por autor.
+        val batchResult = fetchActiveStoriesLegacy(batch)
         for ((authorId, stories) in batchResult) {
             aggregated.getOrPut(authorId) { mutableListOf() }.addAll(stories)
         }
@@ -476,29 +478,16 @@ suspend fun FirestoreService.fetchActiveStoriesForUsers(userIds: List<String>): 
     return aggregated.mapValues { (_, stories) -> stories.sortedBy { it.timestamp.time } }
 }
 
-private suspend fun FirestoreService.fetchActiveStoriesBatch(userIds: List<String>): Map<String, List<Story>> {
-    val snap = db.collectionGroup("stories")
-        .whereIn("authorId", userIds)
-        .whereGreaterThan("expirationDate", Timestamp(Date()))
-        .limit(500)
-        .get().await()
-    val storiesByUser = mutableMapOf<String, MutableList<Story>>()
-    for (doc in snap.documents) {
-        @Suppress("UNCHECKED_CAST")
-        val story = Story.from(doc.id, doc.data as Map<String, Any?>) ?: continue
-        storiesByUser.getOrPut(story.authorId) { mutableListOf() }.add(story)
-    }
-    return storiesByUser
-}
-
 private suspend fun FirestoreService.fetchActiveStoriesLegacy(userIds: List<String>): Map<String, List<Story>> =
     coroutineScope {
         userIds.associateWith { userId ->
             async {
-                val snap = db.collection("users").document(userId).collection("stories")
-                    .whereGreaterThan("expirationDate", Timestamp(Date()))
-                    .get().await()
-                snap.documents.mapNotNull { doc ->
+                // Solo historias activas de audiencias que el usuario puede ver; un autor que
+                // falla no invalida al resto.
+                val docs = runCatching {
+                    VisibleContentQueries.getDocuments(kind = VisibleContentQueries.Kind.STORIES, ownerId = userId)
+                }.getOrDefault(emptyList())
+                docs.mapNotNull { doc ->
                     @Suppress("UNCHECKED_CAST")
                     Story.from(doc.id, doc.data as Map<String, Any?>)
                 }.sortedBy { it.timestamp.time }
@@ -529,6 +518,8 @@ suspend fun FirestoreService.fetchStorySummariesForUsers(userIds: List<String>):
 
 suspend fun FirestoreService.rebuildStorySummary(userId: String) {
     require(userId.isNotEmpty()) { "userId vacío" }
+    // Solo el dueño puede leer todas sus historias activas y escribir su ficha.
+    if (userId != FirebaseAuth.getInstance().currentUser?.uid) return
     val snap = db.collection("users").document(userId).collection("stories")
         .whereGreaterThan("expirationDate", Timestamp(Date()))
         .get().await()
@@ -616,13 +607,14 @@ suspend fun FirestoreService.updateHighlight(
 
 suspend fun FirestoreService.prefetchStoriesForUser(userId: String) {
     val currentUserId = FirebaseAuth.getInstance().currentUser?.uid ?: return
-    val snap = db.collection("users").document(userId).collection("stories")
-        .whereGreaterThan("expirationDate", Timestamp(Date()))
-        .orderBy("timestamp", Query.Direction.DESCENDING)
-        .limit(5)
-        .get().await()
-    if (snap.isEmpty) return
-    val stories = snap.documents.mapNotNull { doc ->
+    val documents = VisibleContentQueries.getDocuments(
+        kind = VisibleContentQueries.Kind.STORIES,
+        ownerId = userId,
+        sort = VisibleContentQueries.newestFirst,
+        limit = 5,
+    ) { it.orderBy("timestamp", Query.Direction.DESCENDING).limit(5) }
+    if (documents.isEmpty()) return
+    val stories = documents.mapNotNull { doc ->
         @Suppress("UNCHECKED_CAST")
         Story.from(doc.id, doc.data as Map<String, Any?>)
     }

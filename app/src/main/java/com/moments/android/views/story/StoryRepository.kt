@@ -1,5 +1,6 @@
 package com.moments.android.views.story
 
+import com.moments.android.services.privacy.VisibleContentQueries
 import android.util.Base64
 import android.util.Log
 import com.google.firebase.Timestamp
@@ -66,20 +67,20 @@ class StoryRepository(
      * Si falta el índice compuesto, fallback ordenando en cliente (mismo resultado).
      */
     suspend fun fetchActiveStories(userId: String): List<Story> {
-        val collection = firestoreService.db.collection("users").document(userId).collection("stories")
-        val now = Date()
+        // Autor ajeno: solo historias activas de audiencias que el usuario puede ver.
         return try {
-            collection
-                .whereGreaterThan("expirationDate", now)
-                .orderBy("timestamp", Query.Direction.ASCENDING)
-                .get().await().documents
+            VisibleContentQueries.getDocuments(
+                kind = VisibleContentQueries.Kind.STORIES,
+                ownerId = userId,
+                sort = VisibleContentQueries.oldestFirst,
+            ) { it.orderBy("timestamp", Query.Direction.ASCENDING) }
                 .mapNotNull { decodeStory(it.id, it.data) }
         } catch (_: Exception) {
-            collection
-                .whereGreaterThan("expirationDate", now)
-                .get().await().documents
-                .mapNotNull { decodeStory(it.id, it.data) }
-                .sortedBy { it.timestamp }
+            VisibleContentQueries.getDocuments(
+                kind = VisibleContentQueries.Kind.STORIES,
+                ownerId = userId,
+                sort = VisibleContentQueries.oldestFirst,
+            ).mapNotNull { decodeStory(it.id, it.data) }
         }
     }
 

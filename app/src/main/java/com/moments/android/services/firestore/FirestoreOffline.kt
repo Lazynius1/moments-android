@@ -43,6 +43,14 @@ suspend fun Query.getOfflineAware(): QuerySnapshot? {
     }
 }
 
+/** Como [getOfflineAware] pero propaga los errores que no son de conexión (p. ej. permisos). */
+suspend fun Query.getOfflineAwareOrThrow(): QuerySnapshot {
+    if (!NetworkMonitor.isConnected) return get(Source.CACHE).await()
+    return runCatching { get(Source.DEFAULT).await() }.getOrElse { error ->
+        if (error.isFirestoreOffline()) get(Source.CACHE).await() else throw error
+    }
+}
+
 fun Throwable.isFirestoreOffline(): Boolean {
     val firestore = this as? FirebaseFirestoreException
         ?: (cause as? FirebaseFirestoreException)

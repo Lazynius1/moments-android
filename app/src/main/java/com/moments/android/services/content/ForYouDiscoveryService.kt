@@ -1,16 +1,12 @@
 package com.moments.android.services.content
 
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.Query
 import com.moments.android.models.Moment
 import com.moments.android.services.firestore.FirestoreService
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.tasks.await
-import java.util.Date
 import com.moments.android.services.firestore.fetchUsersWithSharedInterests
 
 /** Port de ForYouDiscoveryService.swift — discovery legacy Para Ti. */
@@ -19,17 +15,10 @@ object ForYouDiscoveryService {
     const val SECOND_DEGREE_CAP = 30
     const val INTEREST_USER_CAP = 40
     const val FOLLOWER_PUBLIC_CAP = 20
-    const val GLOBAL_EVERYONE_FETCH_LIMIT = 120
 
     data class DiscoveryResult(
         val authorIds: List<String>,
         val authorTierById: Map<String, String>,
-    )
-
-    data class GlobalStreamCursor(
-        val timestamp: Date,
-        val momentId: String,
-        val authorId: String,
     )
 
     suspend fun loadDiscoveryAuthors(
@@ -68,52 +57,6 @@ object ForYouDiscoveryService {
         b.forEach { if (it !in tiers) tiers[it] = "B" }
         c.forEach { if (it !in tiers) tiers[it] = "C" }
         DiscoveryResult(authorIds = (a + b + c).toList(), authorTierById = tiers)
-    }
-
-    suspend fun fetchGlobalEveryoneMoments(
-        excludingAuthorIds: Set<String>,
-        excludingMomentIds: Set<String> = emptySet(),
-        globalStreamCursor: GlobalStreamCursor? = null,
-        limit: Int = GLOBAL_EVERYONE_FETCH_LIMIT,
-    ): Pair<List<Moment>, GlobalStreamCursor?> {
-        val db = FirebaseFirestore.getInstance()
-        val cursorSnap: DocumentSnapshot? = if (globalStreamCursor != null) {
-            val snap = db.collection("users").document(globalStreamCursor.authorId)
-                .collection("moments").document(globalStreamCursor.momentId).get().await()
-            if (snap.exists()) snap else null
-        } else null
-
-        var query: Query = db.collectionGroup("moments")
-            .whereEqualTo("audience", "everyone")
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-        if (cursorSnap != null) query = query.startAfter(cursorSnap)
-
-        val documents = query.limit(limit.toLong()).get().await().documents
-        val moments = documents.mapNotNull { doc ->
-            @Suppress("UNCHECKED_CAST")
-            val data = doc.data as? Map<String, Any?> ?: return@mapNotNull null
-            val moment = Moment.from(doc.id, data)
-            val authorId = moment.authorId
-            if (authorId.isEmpty() || authorId in excludingAuthorIds) return@mapNotNull null
-            val mid = moment.id ?: doc.id
-            if (mid in excludingMomentIds) return@mapNotNull null
-            moment
-        }
-
-        val next = if (documents.size >= limit) {
-            val last = documents.last()
-            val data = last.data
-            val authorId = data?.get("authorId") as? String
-            if (!authorId.isNullOrEmpty()) {
-                GlobalStreamCursor(
-                    timestamp = (data["timestamp"] as? Timestamp)?.toDate() ?: Date(0),
-                    momentId = last.id,
-                    authorId = authorId,
-                )
-            } else null
-        } else null
-
-        return moments to next
     }
 
     private suspend fun loadSecondDegreeUserIds(
