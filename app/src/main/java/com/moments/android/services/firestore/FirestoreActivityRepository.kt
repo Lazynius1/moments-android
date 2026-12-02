@@ -85,22 +85,4 @@ suspend fun FirestoreService.registerVisit(visitorId: String, targetUserId: Stri
         "timestamp" to Timestamp(Date()),
     )
     visitsRef.add(visitData).await()
-    updateVisitSummary(targetUserId, visitorId)
-}
-
-private suspend fun FirestoreService.updateVisitSummary(targetUserId: String, visitorId: String) {
-    val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(Date())
-    val visitSummaryRef = db.collection("users").document(targetUserId)
-        .collection("visitSummaries").document(today)
-    runCatching {
-        visitSummaryRef.set(
-            mapOf(
-                "date" to today,
-                "visitorIds" to FieldValue.arrayUnion(visitorId),
-                "visitCount" to FieldValue.increment(1),
-                "timestamp" to Timestamp(Date()),
-            ),
-            com.google.firebase.firestore.SetOptions.merge(),
-        ).await()
-    }
 }
