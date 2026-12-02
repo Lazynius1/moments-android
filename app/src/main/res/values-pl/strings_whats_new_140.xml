@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Nowości w Moments!</string>
+    <string name="whats_new_subtitle_140">Twój 2026 w Moments, opinie prosto z aplikacji i wszystkie czaty.</string>
+    <string name="whats_new_button_140">Odkryj Moments 1.4.0</string>
+    <string name="whats_new_note_closing_140">Dzięki za ten wspólny rok! Do zobaczenia w 2027 ✨</string>
+    <string name="whats_new_section_year_140">Twój rok</string>
+    <string name="whats_new_section_discover_140">Odkrywaj</string>
+    <string name="whats_new_section_more_140">A także</string>
+    <string name="whats_new_year_recap_140_title">Twój 2026 w Moments</string>
+    <string name="whats_new_year_recap_140_description">Twój rok w formie relacji: liczby, miejsca, Twoi ludzie i Twoja osobowość. Od 12 grudnia, w pierwszym kółku relacji.</string>
+    <string name="whats_new_same_audio_140_title">Relacje z tym samym dźwiękiem</string>
+    <string name="whats_new_same_audio_140_description">Dotknij dźwięku w relacji, aby odkryć inne, które go używają.</string>
+    <string name="whats_new_feedback_140_title">Wyślij opinię</string>
+    <string name="whats_new_feedback_140_description">Nowość w Ustawieniach: zgłoś problem, pomysł lub kwestię bezpieczeństwa bez wychodzenia z aplikacji.</string>
+    <string name="whats_new_all_chats_140_title">Wszystkie czaty</string>
+    <string name="whats_new_all_chats_140_description">Gdy dojdziesz do końca skrzynki, wczytają się też starsze rozmowy.</string>
+    <string name="whats_new_fluid_140_title">Szybciej i płynniej</string>
+    <string name="whats_new_fluid_140_description">Lepsza wydajność i stabilność.</string>
+</resources>

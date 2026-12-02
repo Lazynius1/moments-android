@@ -20,13 +20,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Comment
-import androidx.compose.material.icons.filled.AcUnit
-import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Swipe
-import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Feedback
+import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,7 +52,6 @@ import com.moments.android.extensions.momentsChromeGlass
 import com.moments.android.services.performance.MotionPolicy
 import com.moments.android.views.feed.rememberAdaptiveColors
 import kotlinx.coroutines.delay
-import com.moments.android.icons.MomentsIcons
 
 /** ≡ WhatsNew 1.2.0 — título corto + frase breve, icono de Material Icons. */
 private data class WhatsNewFeature(
@@ -77,29 +74,27 @@ fun WhatsNewView(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     val locale = LocalConfiguration.current.locales[0]
     var appearAnimation by remember { mutableStateOf(reduceMotion) }
 
+    // Novedades 1.4.0: resumen anual, audio de historias y mejoras de ajustes/chats.
     val sections = remember {
         listOf(
             WhatsNewSection(
-                title = R.string.whats_new_section_personalize_130,
+                title = R.string.whats_new_section_year_140,
                 features = listOf(
-                    WhatsNewFeature(R.string.whats_new_app_icons_130_title, R.string.whats_new_app_icons_130_description, Icons.Default.Apps),
-                    WhatsNewFeature(R.string.whats_new_seasonal_icons_130_title, R.string.whats_new_seasonal_icons_130_description, Icons.Default.AcUnit),
+                    WhatsNewFeature(R.string.whats_new_year_recap_140_title, R.string.whats_new_year_recap_140_description, Icons.Default.AutoAwesome),
                 ),
             ),
             WhatsNewSection(
-                title = R.string.whats_new_section_create_130,
+                title = R.string.whats_new_section_discover_140,
                 features = listOf(
-                    WhatsNewFeature(R.string.whats_new_ai_label_130_title, R.string.whats_new_ai_label_130_description, MomentsIcons.AILabel),
+                    WhatsNewFeature(R.string.whats_new_same_audio_140_title, R.string.whats_new_same_audio_140_description, Icons.Default.Headphones),
                 ),
             ),
             WhatsNewSection(
-                title = R.string.whats_new_section_more_130,
+                title = R.string.whats_new_section_more_140,
                 features = listOf(
-                    WhatsNewFeature(R.string.whats_new_tab_swipe_130_title, R.string.whats_new_tab_swipe_130_description, Icons.Default.Swipe),
-                    WhatsNewFeature(R.string.whats_new_voice_notes_130_title, R.string.whats_new_voice_notes_130_description, Icons.Default.GraphicEq),
-                    WhatsNewFeature(R.string.whats_new_comments_130_title, R.string.whats_new_comments_130_description, Icons.AutoMirrored.Filled.Comment),
-                    WhatsNewFeature(R.string.whats_new_privacy_130_title, R.string.whats_new_privacy_130_description, Icons.Default.Shield),
-                    WhatsNewFeature(R.string.whats_new_fluid_130_title, R.string.whats_new_fluid_130_description, Icons.Default.Bolt),
+                    WhatsNewFeature(R.string.whats_new_feedback_140_title, R.string.whats_new_feedback_140_description, Icons.Default.Feedback),
+                    WhatsNewFeature(R.string.whats_new_all_chats_140_title, R.string.whats_new_all_chats_140_description, Icons.Default.Forum),
+                    WhatsNewFeature(R.string.whats_new_fluid_140_title, R.string.whats_new_fluid_140_description, Icons.Default.Bolt),
                 ),
             ),
         )
@@ -157,13 +152,13 @@ fun WhatsNewView(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        stringResource(R.string.whats_new_title_130),
+                        stringResource(R.string.whats_new_title_140),
                         color = colors.primary,
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        stringResource(R.string.whats_new_subtitle_130),
+                        stringResource(R.string.whats_new_subtitle_140),
                         color = colors.secondary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
@@ -200,7 +195,7 @@ fun WhatsNewView(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
             }
 
             Text(
-                stringResource(R.string.whats_new_note_closing_130),
+                stringResource(R.string.whats_new_note_closing_140),
                 color = colors.secondary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
@@ -224,7 +219,7 @@ fun WhatsNewView(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    stringResource(R.string.whats_new_button_130),
+                    stringResource(R.string.whats_new_button_140),
                     color = colors.primary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,

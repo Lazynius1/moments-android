@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Momentsの新機能！</string>
+    <string name="whats_new_subtitle_140">2026年の振り返り、アプリからのフィードバック、すべてのチャットが登場。</string>
+    <string name="whats_new_button_140">Moments 1.4.0を見てみる</string>
+    <string name="whats_new_note_closing_140">今年も一緒に過ごしてくれてありがとう！2027年もよろしくね ✨</string>
+    <string name="whats_new_section_year_140">あなたの1年</string>
+    <string name="whats_new_section_discover_140">見つける</string>
+    <string name="whats_new_section_more_140">その他</string>
+    <string name="whats_new_year_recap_140_title">Momentsで過ごしたあなたの2026</string>
+    <string name="whats_new_year_recap_140_description">あなたの1年をストーリー形式で：数字、場所、大切な人、そしてあなたのキャラクター。12月12日から、ストーリーの最初のバブルに登場。</string>
+    <string name="whats_new_same_audio_140_title">同じ音源のストーリー</string>
+    <string name="whats_new_same_audio_140_description">ストーリーの音源をタップすると、同じ音源を使ったほかのストーリーが見つかります。</string>
+    <string name="whats_new_feedback_140_title">フィードバックを送信</string>
+    <string name="whats_new_feedback_140_description">設定に新登場：アプリを離れずに、問題やアイデア、安全上の懸念を送れます。</string>
+    <string name="whats_new_all_chats_140_title">すべてのチャット</string>
+    <string name="whats_new_all_chats_140_description">受信箱の一番下まで来ると、以前の会話も読み込まれます。</string>
+    <string name="whats_new_fluid_140_title">さらに速く、なめらかに</string>
+    <string name="whats_new_fluid_140_description">パフォーマンスと安定性を向上。</string>
+</resources>

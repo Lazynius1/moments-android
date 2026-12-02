@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Yang baru di Moments!</string>
+    <string name="whats_new_subtitle_140">Rekap 2026 Anda, masukan dari aplikasi, dan semua chat Anda.</string>
+    <string name="whats_new_button_140">Jelajahi Moments 1.4.0</string>
+    <string name="whats_new_note_closing_140">Terima kasih telah melewati tahun ini bersama kami! Sampai jumpa di 2027 ✨</string>
+    <string name="whats_new_section_year_140">Tahun Anda</string>
+    <string name="whats_new_section_discover_140">Jelajahi</string>
+    <string name="whats_new_section_more_140">Dan lainnya</string>
+    <string name="whats_new_year_recap_140_title">2026-mu di Moments</string>
+    <string name="whats_new_year_recap_140_description">Tahun Anda dalam format story: angka, tempat, orang-orang terdekat, dan kepribadian Anda. Mulai 12 Desember, di gelembung story pertama.</string>
+    <string name="whats_new_same_audio_140_title">Story dengan audio yang sama</string>
+    <string name="whats_new_same_audio_140_description">Ketuk audio sebuah story untuk menemukan story lain yang memakainya.</string>
+    <string name="whats_new_feedback_140_title">Kirim Masukan</string>
+    <string name="whats_new_feedback_140_description">Baru di Pengaturan: sampaikan masalah, ide, atau laporan keamanan tanpa keluar dari aplikasi.</string>
+    <string name="whats_new_all_chats_140_title">Semua chat Anda</string>
+    <string name="whats_new_all_chats_140_description">Saat sampai di akhir kotak masuk, percakapan lama juga ikut dimuat.</string>
+    <string name="whats_new_fluid_140_title">Lebih cepat dan lancar</string>
+    <string name="whats_new_fluid_140_description">Performa dan stabilitas lebih baik.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Nieuw in Moments!</string>
+    <string name="whats_new_subtitle_140">Jouw 2026 op Moments, feedback vanuit de app en al je chats.</string>
+    <string name="whats_new_button_140">Ontdek Moments 1.4.0</string>
+    <string name="whats_new_note_closing_140">Bedankt dat je dit jaar bij ons was! Tot in 2027 ✨</string>
+    <string name="whats_new_section_year_140">Jouw jaar</string>
+    <string name="whats_new_section_discover_140">Ontdekken</string>
+    <string name="whats_new_section_more_140">En verder</string>
+    <string name="whats_new_year_recap_140_title">Jouw 2026 op Moments</string>
+    <string name="whats_new_year_recap_140_description">Je jaar als story: cijfers, plekken, je mensen en je persoonlijkheid. Vanaf 12 december, in de eerste storybubbel.</string>
+    <string name="whats_new_same_audio_140_title">Stories met dezelfde audio</string>
+    <string name="whats_new_same_audio_140_description">Tik op de audio van een story om andere stories te ontdekken die hem gebruiken.</string>
+    <string name="whats_new_feedback_140_title">Feedback sturen</string>
+    <string name="whats_new_feedback_140_description">Nieuw in Instellingen: meld een probleem, idee of veiligheidszorg zonder de app te verlaten.</string>
+    <string name="whats_new_all_chats_140_title">Al je chats</string>
+    <string name="whats_new_all_chats_140_description">Onderaan je inbox worden nu ook oudere gesprekken geladen.</string>
+    <string name="whats_new_fluid_140_title">Sneller en soepeler</string>
+    <string name="whats_new_fluid_140_description">Betere prestaties en stabiliteit.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Moments의 새로운 기능!</string>
+    <string name="whats_new_subtitle_140">Moments에서의 2026, 앱에서 바로 보내는 의견, 그리고 모든 채팅.</string>
+    <string name="whats_new_button_140">Moments 1.4.0 둘러보기</string>
+    <string name="whats_new_note_closing_140">올해도 함께해 줘서 고마워요! 2027년에 또 만나요 ✨</string>
+    <string name="whats_new_section_year_140">나의 한 해</string>
+    <string name="whats_new_section_discover_140">둘러보기</string>
+    <string name="whats_new_section_more_140">그 밖에</string>
+    <string name="whats_new_year_recap_140_title">Moments에서의 2026</string>
+    <string name="whats_new_year_recap_140_description">나의 한 해를 스토리로: 숫자, 장소, 나의 사람들, 그리고 나의 성격까지. 12월 12일부터 첫 번째 스토리 버블에서 만나요.</string>
+    <string name="whats_new_same_audio_140_title">같은 오디오를 쓴 스토리</string>
+    <string name="whats_new_same_audio_140_description">스토리의 오디오를 탭하면 같은 오디오를 쓴 다른 스토리를 볼 수 있어요.</string>
+    <string name="whats_new_feedback_140_title">의견 보내기</string>
+    <string name="whats_new_feedback_140_description">설정에 새로 추가: 앱을 나가지 않고 문제, 아이디어 또는 안전 문제를 알려 주세요.</string>
+    <string name="whats_new_all_chats_140_title">모든 채팅</string>
+    <string name="whats_new_all_chats_140_description">받은 메시지함 끝까지 내리면 예전 대화도 불러와요.</string>
+    <string name="whats_new_fluid_140_title">더 빠르고 부드럽게</string>
+    <string name="whats_new_fluid_140_description">성능과 안정성 개선.</string>
+</resources>

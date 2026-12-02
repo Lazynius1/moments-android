@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Moments 新功能！</string>
+    <string name="whats_new_subtitle_140">你在 Moments 的 2026、App 內意見回饋，以及你所有的聊天。</string>
+    <string name="whats_new_button_140">探索 Moments 1.4.0</string>
+    <string name="whats_new_note_closing_140">謝謝你今年的陪伴！2027 年見 ✨</string>
+    <string name="whats_new_section_year_140">你的一年</string>
+    <string name="whats_new_section_discover_140">探索</string>
+    <string name="whats_new_section_more_140">其他更新</string>
+    <string name="whats_new_year_recap_140_title">你在 Moments 的 2026</string>
+    <string name="whats_new_year_recap_140_description">用限時動態回顧你的一年：數字、地點、你的朋友和你的個性。12 月 12 日起，就在第一個限時動態泡泡。</string>
+    <string name="whats_new_same_audio_140_title">使用相同音訊的限時動態</string>
+    <string name="whats_new_same_audio_140_description">點一下限時動態的音訊，就能探索其他使用它的限時動態。</string>
+    <string name="whats_new_feedback_140_title">傳送意見回饋</string>
+    <string name="whats_new_feedback_140_description">設定中的新功能：不必離開 App，就能告訴我們問題、想法或安全疑慮。</string>
+    <string name="whats_new_all_chats_140_title">你所有的聊天</string>
+    <string name="whats_new_all_chats_140_description">滑到收件匣底部時，也會載入較舊的對話。</string>
+    <string name="whats_new_fluid_140_title">更快、更流暢</string>
+    <string name="whats_new_fluid_140_description">效能與穩定性提升。</string>
+</resources>

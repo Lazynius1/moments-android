@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">New in Moments!</string>
+    <string name="whats_new_subtitle_140">Your 2026 on Moments, feedback from the app and all your chats.</string>
+    <string name="whats_new_button_140">Explore Moments 1.4.0</string>
+    <string name="whats_new_note_closing_140">Thanks for spending this year with us! See you in 2027 ✨</string>
+    <string name="whats_new_section_year_140">Your year</string>
+    <string name="whats_new_section_discover_140">Discover</string>
+    <string name="whats_new_section_more_140">And more</string>
+    <string name="whats_new_year_recap_140_title">Your 2026 on Moments</string>
+    <string name="whats_new_year_recap_140_description">Your year as a story: numbers, places, your people and your personality. From December 12, in the first story bubble.</string>
+    <string name="whats_new_same_audio_140_title">Stories with the same audio</string>
+    <string name="whats_new_same_audio_140_description">Tap a story\'s audio to discover others that use it.</string>
+    <string name="whats_new_feedback_140_title">Send Feedback</string>
+    <string name="whats_new_feedback_140_description">New in Settings: tell us about a problem, an idea or a safety concern without leaving the app.</string>
+    <string name="whats_new_all_chats_140_title">All your chats</string>
+    <string name="whats_new_all_chats_140_description">When you reach the end of your inbox, older conversations load too.</string>
+    <string name="whats_new_fluid_140_title">Faster and smoother</string>
+    <string name="whats_new_fluid_140_description">Better performance and stability.</string>
+</resources>

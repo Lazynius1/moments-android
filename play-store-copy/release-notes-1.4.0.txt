@@ -1,0 +1,144 @@
+<es-ES>
+• Tu 2026 en Moments — Repasa tu año en formato historia: tus números, tus sitios, tu gente y tu personalidad Moments. A partir del 12 de diciembre.
+
+• Historias con el mismo audio — Toca el audio de una historia para descubrir otras que lo usan.
+
+• Todos tus chats — Al llegar al final de la bandeja se cargan también las conversaciones más antiguas.
+
+• Más rendimiento y estabilidad.
+</es-ES>
+<ca>
+• El teu 2026 a Moments — Repassa el teu any en format història: els teus números, els teus llocs, la teva gent i la teva personalitat Moments. A partir del 12 de desembre.
+
+• Històries amb el mateix àudio — Toca l'àudio d'una història per descobrir-ne d'altres que el fan servir.
+
+• Tots els teus xats — En arribar al final de la safata també es carreguen les converses més antigues.
+
+• Més rendiment i estabilitat.
+</ca>
+<en-US>
+• Your 2026 on Moments — Look back on your year as a story: your numbers, your places, your people and your Moments personality. Starting December 12.
+
+• Stories with the same audio — Tap a story's audio to discover others that use it.
+
+• All your chats — When you reach the end of your inbox, older conversations load too.
+
+• Better performance and stability.
+</en-US>
+<de-DE>
+• Dein 2026 auf Moments — Erlebe dein Jahr noch einmal als Story: deine Zahlen, deine Orte, deine Leute und deine Moments-Persönlichkeit. Ab dem 12. Dezember.
+
+• Stories mit demselben Audio — Tippe auf das Audio einer Story, um weitere Stories damit zu entdecken.
+
+• All deine Chats — Am Ende deines Posteingangs werden jetzt auch ältere Unterhaltungen geladen.
+
+• Mehr Leistung und Stabilität.
+</de-DE>
+<fr-FR>
+• Ton 2026 sur Moments — Revivez votre année en format story : vos chiffres, vos lieux, vos proches et votre personnalité Moments. À partir du 12 décembre.
+
+• Stories avec le même son — Touchez le son d'une story pour découvrir celles qui l'utilisent.
+
+• Tous vos chats — En bas de votre boîte de réception, les conversations plus anciennes se chargent aussi.
+
+• Plus de performance et de stabilité.
+</fr-FR>
+<it-IT>
+• Il tuo 2026 su Moments — Rivivi il tuo anno in formato storia: i tuoi numeri, i tuoi posti, le tue persone e la tua personalità Moments. Dal 12 dicembre.
+
+• Storie con lo stesso audio — Tocca l'audio di una storia per scoprirne altre che lo usano.
+
+• Tutte le tue chat — Arrivando in fondo alla lista delle chat, si caricano anche le conversazioni più vecchie.
+
+• Più prestazioni e stabilità.
+</it-IT>
+<nl-NL>
+• Jouw 2026 op Moments — Beleef je jaar opnieuw als story: je cijfers, je plekken, je mensen en je Moments-persoonlijkheid. Vanaf 12 december.
+
+• Stories met dezelfde audio — Tik op de audio van een story om andere stories te ontdekken die hem gebruiken.
+
+• Al je chats — Onderaan je inbox worden nu ook oudere gesprekken geladen.
+
+• Betere prestaties en stabiliteit.
+</nl-NL>
+<pl-PL>
+• Twój 2026 w Moments — Wróć do swojego roku w formie relacji: Twoje liczby, miejsca, ludzie i osobowość w Moments. Od 12 grudnia.
+
+• Relacje z tym samym dźwiękiem — Dotknij dźwięku w relacji, aby odkryć inne, które go używają.
+
+• Wszystkie czaty — Gdy dojdziesz do końca skrzynki, wczytają się też starsze rozmowy.
+
+• Lepsza wydajność i stabilność.
+</pl-PL>
+<pt-BR>
+• Seu 2026 no Moments — Reviva seu ano em formato de story: seus números, seus lugares, sua galera e sua personalidade Moments. A partir de 12 de dezembro.
+
+• Stories com o mesmo áudio — Toque no áudio de um story para descobrir outros que usam esse áudio.
+
+• Todas as suas conversas — Ao chegar ao fim da caixa de entrada, as conversas mais antigas também carregam.
+
+• Mais desempenho e estabilidade.
+</pt-BR>
+<pt-PT>
+• O teu 2026 no Moments — Revê o teu ano em formato story: os teus números, os teus sítios, a tua malta e a tua personalidade Moments. A partir de 12 de dezembro.
+
+• Stories com o mesmo áudio — Toca no áudio de um story para descobrires outros que o usam.
+
+• Todas as tuas conversas — Ao chegares ao fim da caixa de entrada, as conversas mais antigas também carregam.
+
+• Mais desempenho e estabilidade.
+</pt-PT>
+<tr-TR>
+• Moments'ta 2026 yılın — Yılını hikâye formatında yeniden yaşa: sayıların, yerlerin, insanların ve Moments kişiliğin. 12 Aralık'tan itibaren.
+
+• Aynı sesi kullanan hikâyeler — Bir hikâyenin sesine dokun, aynı sesi kullanan diğer hikâyeleri keşfet.
+
+• Tüm sohbetlerin — Gelen kutusunun sonuna geldiğinde eski sohbetler de yükleniyor.
+
+• Daha iyi performans ve kararlılık.
+</tr-TR>
+<id>
+• 2026-mu di Moments — Kenang kembali tahun Anda dalam format story: angka, tempat, orang-orang terdekat, dan kepribadian Moments Anda. Mulai 12 Desember.
+
+• Story dengan audio yang sama — Ketuk audio sebuah story untuk menemukan story lain yang memakainya.
+
+• Semua chat Anda — Saat sampai di akhir kotak masuk, percakapan lama juga ikut dimuat.
+
+• Performa dan stabilitas lebih baik.
+</id>
+<hi-IN>
+• Moments पर आपका 2026 — अपने साल को स्टोरी फ़ॉर्मेट में फिर से देखें: आपके नंबर, आपकी जगहें, आपके लोग और आपकी Moments पर्सनैलिटी। 12 दिसंबर से।
+
+• एक ही ऑडियो वाली स्टोरीज़ — किसी स्टोरी के ऑडियो पर टैप करें और उसे इस्तेमाल करने वाली दूसरी स्टोरीज़ खोजें।
+
+• आपकी सारी चैट — इनबॉक्स के आख़िर तक पहुँचने पर पुरानी बातचीत भी लोड हो जाती है।
+
+• बेहतर परफ़ॉर्मेंस और स्थिरता।
+</hi-IN>
+<ja-JP>
+• Momentsで過ごしたあなたの2026 — あなたの1年をストーリー形式で振り返ろう：数字、場所、大切な人、そしてあなたのMomentsキャラクター。12月12日から。
+
+• 同じ音源のストーリー — ストーリーの音源をタップすると、同じ音源を使ったほかのストーリーが見つかります。
+
+• すべてのチャット — 受信箱の一番下まで来ると、以前の会話も読み込まれます。
+
+• パフォーマンスと安定性を向上。
+</ja-JP>
+<ko-KR>
+• Moments에서의 2026 — 나의 한 해를 스토리로 돌아보세요: 나의 숫자, 장소, 사람들, 그리고 나의 Moments 성격까지. 12월 12일부터.
+
+• 같은 오디오를 쓴 스토리 — 스토리의 오디오를 탭하면 같은 오디오를 쓴 다른 스토리를 볼 수 있어요.
+
+• 모든 채팅 — 받은 메시지함 끝까지 내리면 예전 대화도 불러와요.
+
+• 성능과 안정성 개선.
+</ko-KR>
+<zh-TW>
+• 你在 Moments 的 2026 — 用限時動態回顧你的一年：你的數字、你的地點、你的朋友，以及你的 Moments 個性。12 月 12 日起。
+
+• 使用相同音訊的限時動態 — 點一下限時動態的音訊，就能探索其他使用它的限時動態。
+
+• 你所有的聊天 — 滑到收件匣底部時，也會載入較舊的對話。
+
+• 效能與穩定性提升。
+</zh-TW>

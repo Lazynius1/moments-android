@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Moments में नया क्या है!</string>
+    <string name="whats_new_subtitle_140">Moments पर आपका 2026, ऐप से फ़ीडबैक और आपकी सारी चैट।</string>
+    <string name="whats_new_button_140">Moments 1.4.0 देखें</string>
+    <string name="whats_new_note_closing_140">यह साल हमारे साथ बिताने के लिए शुक्रिया! 2027 में फिर मिलते हैं ✨</string>
+    <string name="whats_new_section_year_140">आपका साल</string>
+    <string name="whats_new_section_discover_140">खोजें</string>
+    <string name="whats_new_section_more_140">और भी</string>
+    <string name="whats_new_year_recap_140_title">Moments पर आपका 2026</string>
+    <string name="whats_new_year_recap_140_description">आपका साल स्टोरी फ़ॉर्मेट में: नंबर, जगहें, आपके लोग और आपकी पर्सनैलिटी। 12 दिसंबर से, स्टोरीज़ के पहले बबल में।</string>
+    <string name="whats_new_same_audio_140_title">एक ही ऑडियो वाली स्टोरीज़</string>
+    <string name="whats_new_same_audio_140_description">किसी स्टोरी के ऑडियो पर टैप करें और उसे इस्तेमाल करने वाली दूसरी स्टोरीज़ खोजें।</string>
+    <string name="whats_new_feedback_140_title">फ़ीडबैक भेजें</string>
+    <string name="whats_new_feedback_140_description">सेटिंग्स में नया: ऐप छोड़े बिना हमें कोई समस्या, आइडिया या सुरक्षा से जुड़ी चिंता बताएँ।</string>
+    <string name="whats_new_all_chats_140_title">आपकी सारी चैट</string>
+    <string name="whats_new_all_chats_140_description">इनबॉक्स के आख़िर तक पहुँचने पर पुरानी बातचीत भी लोड हो जाती है।</string>
+    <string name="whats_new_fluid_140_title">ज़्यादा तेज़ और स्मूद</string>
+    <string name="whats_new_fluid_140_description">बेहतर परफ़ॉर्मेंस और स्थिरता।</string>
+</resources>

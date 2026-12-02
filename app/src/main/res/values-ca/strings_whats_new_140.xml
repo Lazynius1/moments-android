@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Novetats a Moments!</string>
+    <string name="whats_new_subtitle_140">El teu 2026 a Moments, comentaris des de l\'app i tots els teus xats.</string>
+    <string name="whats_new_button_140">Explora Moments 1.4.0</string>
+    <string name="whats_new_note_closing_140">Gràcies per aquest any amb nosaltres! Ens veiem el 2027 ✨</string>
+    <string name="whats_new_section_year_140">El teu any</string>
+    <string name="whats_new_section_discover_140">Descobreix</string>
+    <string name="whats_new_section_more_140">I a més</string>
+    <string name="whats_new_year_recap_140_title">El teu 2026 a Moments</string>
+    <string name="whats_new_year_recap_140_description">El teu any en format història: números, llocs, la teva gent i la teva personalitat. Des del 12 de desembre, a la primera bombolla d\'històries.</string>
+    <string name="whats_new_same_audio_140_title">Històries amb el mateix àudio</string>
+    <string name="whats_new_same_audio_140_description">Toca l\'àudio d\'una història per descobrir-ne d\'altres que el fan servir.</string>
+    <string name="whats_new_feedback_140_title">Enviar comentaris</string>
+    <string name="whats_new_feedback_140_description">Nou a Configuració: explica\'ns un problema, una idea o un avís de seguretat sense sortir de l\'app.</string>
+    <string name="whats_new_all_chats_140_title">Tots els teus xats</string>
+    <string name="whats_new_all_chats_140_description">En arribar al final de la safata també es carreguen les converses més antigues.</string>
+    <string name="whats_new_fluid_140_title">Més ràpid i fluid</string>
+    <string name="whats_new_fluid_140_description">Més rendiment i estabilitat.</string>
+</resources>

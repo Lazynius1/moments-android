@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Moments\'ta yeni neler var!</string>
+    <string name="whats_new_subtitle_140">Moments\'ta 2026 yılın, uygulamadan geri bildirim ve tüm sohbetlerin.</string>
+    <string name="whats_new_button_140">Moments 1.4.0\'ı keşfet</string>
+    <string name="whats_new_note_closing_140">Bu yıl bizimle olduğun için teşekkürler! 2027\'de görüşmek üzere ✨</string>
+    <string name="whats_new_section_year_140">Senin yılın</string>
+    <string name="whats_new_section_discover_140">Keşfet</string>
+    <string name="whats_new_section_more_140">Ve dahası</string>
+    <string name="whats_new_year_recap_140_title">Moments\'ta 2026 yılın</string>
+    <string name="whats_new_year_recap_140_description">Yılın hikâye formatında: sayılar, yerler, insanların ve kişiliğin. 12 Aralık\'tan itibaren, ilk hikâye balonunda.</string>
+    <string name="whats_new_same_audio_140_title">Aynı sesi kullanan hikâyeler</string>
+    <string name="whats_new_same_audio_140_description">Bir hikâyenin sesine dokun, aynı sesi kullanan diğer hikâyeleri keşfet.</string>
+    <string name="whats_new_feedback_140_title">Geri bildirim gönder</string>
+    <string name="whats_new_feedback_140_description">Ayarlar\'da yeni: Uygulamadan çıkmadan bir sorunu, fikri veya güvenlik endişeni bize ilet.</string>
+    <string name="whats_new_all_chats_140_title">Tüm sohbetlerin</string>
+    <string name="whats_new_all_chats_140_description">Gelen kutusunun sonuna geldiğinde eski sohbetler de yükleniyor.</string>
+    <string name="whats_new_fluid_140_title">Daha hızlı ve akıcı</string>
+    <string name="whats_new_fluid_140_description">Daha iyi performans ve kararlılık.</string>
+</resources>

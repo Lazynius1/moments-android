@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.4.0. -->
+<resources>
+    <string name="whats_new_title_140">Nouveautés de Moments !</string>
+    <string name="whats_new_subtitle_140">Votre récap 2026, vos avis depuis l\'app et tous vos chats.</string>
+    <string name="whats_new_button_140">Explorer Moments 1.4.0</string>
+    <string name="whats_new_note_closing_140">Merci d\'avoir passé cette année avec nous ! Rendez-vous en 2027 ✨</string>
+    <string name="whats_new_section_year_140">Votre année</string>
+    <string name="whats_new_section_discover_140">Découvrir</string>
+    <string name="whats_new_section_more_140">Et aussi</string>
+    <string name="whats_new_year_recap_140_title">Ton 2026 sur Moments</string>
+    <string name="whats_new_year_recap_140_description">Votre année en format story : chiffres, lieux, vos proches et votre personnalité. Dès le 12 décembre, dans la première bulle des stories.</string>
+    <string name="whats_new_same_audio_140_title">Stories avec le même son</string>
+    <string name="whats_new_same_audio_140_description">Touchez le son d\'une story pour découvrir celles qui l\'utilisent.</string>
+    <string name="whats_new_feedback_140_title">Envoyer un avis</string>
+    <string name="whats_new_feedback_140_description">Nouveau dans les Réglages : signalez un problème, une idée ou un souci de sécurité sans quitter l\'app.</string>
+    <string name="whats_new_all_chats_140_title">Tous vos chats</string>
+    <string name="whats_new_all_chats_140_description">En bas de votre boîte de réception, les conversations plus anciennes se chargent aussi.</string>
+    <string name="whats_new_fluid_140_title">Plus rapide et plus fluide</string>
+    <string name="whats_new_fluid_140_description">Plus de performance et de stabilité.</string>
+</resources>
