@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
 /** Port de `GlassmorphicChatView+Voice.swift`.
  *
  * Grabación hold/lock/trim/send + unread divider helpers.
- * Δ: screenshot/capture observers iOS → vanish report en host/Android aparte;
+ * Δ: los observers de captura/grabación de iOS viven en [VanishScreenCaptureObserver];
  * `reconfigureUnreadDividerRow` UIKit no aplica (Compose recomposición).
  */
 @Stable

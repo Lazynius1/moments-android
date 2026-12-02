@@ -900,8 +900,6 @@ class ChatComposerChromeLifecycle(
     private val onSetupOnlineStatus: () -> Unit = {},
     private val onRefreshOtherParticipant: () -> Unit = {},
     private val onCheckStories: () -> Unit = {},
-    private val onInstallScreenshotObserver: () -> Unit = {},
-    private val onRemoveScreenshotObserver: () -> Unit = {},
     private val onCleanupConsumedViewOnce: (String) -> Unit = {},
     private val pendingReplays: (String) -> List<ChatPendingReplay> = { emptyList() },
     private val onConsumeAbandonedReplay: (ChatPendingReplay) -> Unit = {},
@@ -934,7 +932,6 @@ class ChatComposerChromeLifecycle(
         onSetupOnlineStatus()
         onRefreshOtherParticipant()
         onCheckStories()
-        onInstallScreenshotObserver()
     }
 
     fun onDisappear(conversationId: String, preservingChat: Boolean) {
@@ -947,6 +944,5 @@ class ChatComposerChromeLifecycle(
             ChatSessionEngine.deactivate(conversationId)
         }
         viewModel.handleChatDismissedForVanishMode()
-        onRemoveScreenshotObserver()
     }
 }

@@ -21,7 +21,8 @@ import java.util.WeakHashMap
 /**
  * Cómo proteger el contenido (paridad con iOS `ScreenshotProtectedView`).
  *
- * - [ContentSurface]: `SurfaceView.setSecure` — imágenes (feed/momentos). No usar con ExoPlayer.
+ * - [ContentSurface]: `SurfaceView.setSecure` — imágenes (feed/momentos). Con vídeo
+ *   (`containsHardwareVideo`) cae a [WindowFlag] automáticamente.
  * - [WindowFlag]: `FLAG_SECURE` en la Activity — historias, chat/view-once (sí protege vídeo).
  */
 enum class ScreenshotProtectionMode {
@@ -34,8 +35,9 @@ enum class ScreenshotProtectionMode {
  *
  * Condición típica: `(audience?.lowercased() ?? "") != "everyone"`.
  *
- * @param containsHardwareVideo Con [ContentSurface] + vídeo ExoPlayer se omite el host
- *   (parpadeos). Momentos de vídeo lo usan; chat/historias usan [WindowFlag].
+ * @param containsHardwareVideo Con [ContentSurface] + vídeo ExoPlayer no se usa el host
+ *   (parpadeos) y se pasa a `FLAG_SECURE` en la ventana, que sí tapa el vídeo. Lo usan los
+ *   momentos de vídeo; chat/historias ya piden [WindowFlag] directamente.
  */
 @Composable
 fun ScreenshotProtectedView(
@@ -82,8 +84,12 @@ fun ScreenshotProtectedView(
             wrapped()
         }
         ScreenshotProtectionMode.ContentSurface -> {
-            // ContentSurface blit vs ExoPlayer SurfaceView → flicker; skip host for video.
             if (containsHardwareVideo) {
+                // El host seguro copia el dibujo de Compose a un SurfaceView seguro, pero el
+                // fotograma del reproductor (TextureView/SurfaceView de ExoPlayer) no pasa por
+                // esa copia y parpadea. Para el vídeo se usa FLAG_SECURE en la ventana mientras
+                // el post protegido esté compuesto: la captura sale negra (Blackout ≡ iOS).
+                WindowFlagSecureEffect()
                 wrapped()
             } else {
                 val hostModifier = if (fillsContainer) Modifier.fillMaxSize() else Modifier

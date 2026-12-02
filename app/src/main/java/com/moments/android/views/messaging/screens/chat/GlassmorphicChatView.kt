@@ -738,6 +738,13 @@ fun GlassmorphicChatView(
         senderName = voiceSenderName,
     )
 
+    // ≡ iOS installScreenshotObserverIfNeeded: aviso de captura/grabación en modo efímero
+    // (el view model solo lo envía si el modo efímero está activo).
+    VanishScreenCaptureObserver(
+        onScreenshot = session::reportVanishScreenshotIfNeeded,
+        onScreenRecordingStarted = session::reportVanishScreenRecordingIfNeeded,
+    )
+
     DisposableEffect(voice) {
         val removeListener = com.moments.android.utilities.MomentsAudioSession.addInterruptionListener {
             if (voice.isRecording) voice.resetVoiceRecordingInteraction()

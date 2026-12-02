@@ -3,6 +3,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Aviso de captura (Android 14+) y grabación (Android 15+) en chats en modo efímero. No son runtime. -->
+    <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
+    <uses-permission android:name="android.permission.DETECT_SCREEN_RECORDING" />
     <!-- Android 16+: Live Updates (notificaciones promovidas / ProgressStyle). No es runtime. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- AdMob / Android 13+: requerido si declaras uso de Advertising ID en Play Console. -->
