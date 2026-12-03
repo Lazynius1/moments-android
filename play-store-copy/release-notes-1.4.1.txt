@@ -1,0 +1,144 @@
+<es-ES>
+• Audiencias reforzadas — Lo que compartes con Mejores amigos, una lista o Solo yo lo ve solo quien tú eliges.
+
+• Blackout en vídeos — Los vídeos que no son para «Todos» también se protegen de capturas y grabaciones.
+
+• Mensajes temporales — Avisan a la otra persona si haces una captura (Android 14+) o grabas la pantalla (Android 15+).
+
+• Más rendimiento y estabilidad.
+</es-ES>
+<ca>
+• Audiències reforçades — El que comparteixes amb Millors amics, una llista o Només jo només ho veu qui tu tries.
+
+• Blackout en vídeos — Els vídeos que no són per a «Tothom» també es protegeixen de captures i gravacions.
+
+• Missatges temporals — Avisen l'altra persona si fas una captura (Android 14+) o graves la pantalla (Android 15+).
+
+• Més rendiment i estabilitat.
+</ca>
+<en-US>
+• Stronger audiences — What you share with Best Friends, a list or Only Me is seen only by the people you choose.
+
+• Blackout for videos — Videos not shared with Everyone are now protected from screenshots and recordings too.
+
+• Disappearing messages — The other person is notified if you take a screenshot (Android 14+) or record the screen (Android 15+).
+
+• Better performance and stability.
+</en-US>
+<de-DE>
+• Stärkere Zielgruppen — Was du mit besten Freunden, einer Liste oder Nur ich teilst, sehen nur die Personen, die du auswählst.
+
+• Blackout für Videos — Videos, die nicht für alle sind, sind jetzt auch vor Screenshots und Aufnahmen geschützt.
+
+• Selbstlöschende Nachrichten — Die andere Person wird bei Screenshots (Android 14+) oder Bildschirmaufnahmen (Android 15+) benachrichtigt.
+
+• Mehr Leistung und Stabilität.
+</de-DE>
+<fr-FR>
+• Audiences renforcées — Ce que tu partages avec tes Meilleurs amis, une liste ou Moi uniquement n'est vu que par les personnes que tu choisis.
+
+• Blackout pour les vidéos — Les vidéos qui ne sont pas pour « Tout le monde » sont aussi protégées des captures et enregistrements.
+
+• Messages éphémères — L'autre personne est prévenue si tu fais une capture (Android 14+) ou enregistres l'écran (Android 15+).
+
+• Plus de performance et de stabilité.
+</fr-FR>
+<it-IT>
+• Pubblico rafforzato — Ciò che condividi con Migliori amici, una lista o Solo io lo vede solo chi scegli tu.
+
+• Blackout per i video — Anche i video non destinati a «Tutti» sono protetti da screenshot e registrazioni.
+
+• Messaggi effimeri — L'altra persona viene avvisata se fai uno screenshot (Android 14+) o registri lo schermo (Android 15+).
+
+• Più prestazioni e stabilità.
+</it-IT>
+<nl-NL>
+• Sterkere doelgroepen — Wat je deelt met Beste vrienden, een lijst of Alleen ik zien alleen de mensen die jij kiest.
+
+• Blackout voor video's — Video's die niet voor iedereen zijn, zijn nu ook beschermd tegen screenshots en opnames.
+
+• Verdwijnende berichten — De ander krijgt een melding als je een screenshot maakt (Android 14+) of je scherm opneemt (Android 15+).
+
+• Betere prestaties en stabiliteit.
+</nl-NL>
+<pl-PL>
+• Wzmocnione grupy odbiorców — To, co udostępniasz Najlepszym znajomym, liście lub Tylko mnie, widzą tylko wybrane przez Ciebie osoby.
+
+• Blackout dla filmów — Filmy, które nie są dla wszystkich, są teraz też chronione przed zrzutami i nagrywaniem.
+
+• Znikające wiadomości — Druga osoba dostaje powiadomienie o zrzucie ekranu (Android 14+) lub nagrywaniu ekranu (Android 15+).
+
+• Lepsza wydajność i stabilność.
+</pl-PL>
+<pt-BR>
+• Públicos reforçados — O que você compartilha com Melhores amigos, uma lista ou Só eu é visto apenas por quem você escolhe.
+
+• Blackout em vídeos — Vídeos que não são para Todos agora também ficam protegidos de capturas e gravações.
+
+• Mensagens temporárias — A outra pessoa é avisada se você fizer uma captura (Android 14+) ou gravar a tela (Android 15+).
+
+• Mais desempenho e estabilidade.
+</pt-BR>
+<pt-PT>
+• Públicos reforçados — O que partilhas com Melhores amigos, uma lista ou Só eu é visto apenas por quem escolhes.
+
+• Blackout em vídeos — Os vídeos que não são para Todos também ficam protegidos de capturas e gravações.
+
+• Mensagens temporárias — A outra pessoa é avisada se fizeres uma captura (Android 14+) ou gravares o ecrã (Android 15+).
+
+• Mais desempenho e estabilidade.
+</pt-PT>
+<tr-TR>
+• Güçlendirilmiş kitleler — Yakın Arkadaşlar, bir liste veya Sadece Ben ile paylaştıklarını yalnızca senin seçtiğin kişiler görür.
+
+• Videolarda Blackout — Herkese açık olmayan videolar artık ekran görüntüsü ve kayda karşı da korunuyor.
+
+• Süreli mesajlar — Ekran görüntüsü alırsan (Android 14+) veya ekranı kaydedersen (Android 15+) karşı taraf bilgilendirilir.
+
+• Daha iyi performans ve kararlılık.
+</tr-TR>
+<hi-IN>
+• मज़बूत ऑडियंस — बेस्ट फ्रेंड्स, किसी लिस्ट या सिर्फ़ मैं के साथ शेयर की गई चीज़ें सिर्फ़ वही लोग देखते हैं जिन्हें आप चुनते हैं।
+
+• वीडियो के लिए Blackout — जो वीडियो सबके लिए नहीं हैं, वे अब स्क्रीनशॉट और रिकॉर्डिंग से भी सुरक्षित हैं।
+
+• गायब होने वाले मैसेज — स्क्रीनशॉट (Android 14+) या स्क्रीन रिकॉर्डिंग (Android 15+) करने पर दूसरे व्यक्ति को सूचना मिलती है।
+
+• बेहतर परफ़ॉर्मेंस और स्थिरता।
+</hi-IN>
+<id>
+• Audiens lebih kuat — Yang kamu bagikan ke Teman Dekat, sebuah daftar, atau Hanya Saya hanya dilihat oleh orang yang kamu pilih.
+
+• Blackout untuk video — Video yang tidak untuk Semua orang kini juga terlindungi dari tangkapan layar dan rekaman.
+
+• Pesan sementara — Orang lain diberi tahu jika kamu mengambil tangkapan layar (Android 14+) atau merekam layar (Android 15+).
+
+• Performa dan stabilitas lebih baik.
+</id>
+<ja-JP>
+• 公開範囲を強化 — 親しい友達、リスト、自分のみでシェアしたものは、あなたが選んだ人だけに表示されます。
+
+• 動画にもBlackout — 全員公開ではない動画も、スクリーンショットと画面録画から保護されます。
+
+• 消えるメッセージ — スクリーンショット(Android 14以降)や画面録画(Android 15以降)をすると相手に通知されます。
+
+• パフォーマンスと安定性を向上。
+</ja-JP>
+<ko-KR>
+• 공개 대상 강화 — 친한 친구, 리스트 또는 나만 보기로 공유한 콘텐츠는 내가 선택한 사람만 볼 수 있어요.
+
+• 동영상에도 Blackout — 전체 공개가 아닌 동영상도 스크린샷과 화면 녹화로부터 보호돼요.
+
+• 사라지는 메시지 — 스크린샷(Android 14 이상)이나 화면 녹화(Android 15 이상)를 하면 상대방에게 알림이 가요.
+
+• 성능과 안정성 향상.
+</ko-KR>
+<zh-TW>
+• 強化分享對象 — 與摯友、名單或只限自己分享的內容,只有你選擇的人看得到。
+
+• 影片也有 Blackout — 非公開給所有人的影片,現在也能防止截圖與錄影。
+
+• 限時訊息 — 你截圖(Android 14 以上)或錄製螢幕(Android 15 以上)時,對方會收到通知。
+
+• 效能與穩定性提升。
+</zh-TW>
