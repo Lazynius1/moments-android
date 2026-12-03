@@ -26,7 +26,7 @@ android {
         minSdk = 26
         targetSdk = 37
         // Subir versionCode en cada AAB que subas a Play.
-		versionCode = 19
+		versionCode = 20
 		versionName = "1.4.1"
         // Snap Camera Kit ≡ iOS Info.plist SCCameraKit* + SnapCameraKit.plist (vacío = no configurado).
         buildConfigField("String", "SC_CAMERA_KIT_API_TOKEN", "\"\"")
@@ -154,6 +154,7 @@ dependencies {
     implementation(libs.androidx.media3.effect)
     implementation(libs.androidx.media3.common)
     implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.exoplayer.hls)
     implementation(libs.androidx.media3.ui)
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.camera.camera2)
