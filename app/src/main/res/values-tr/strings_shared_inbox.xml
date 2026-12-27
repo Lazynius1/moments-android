@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Compartir en Moments» (pantalla de compartir y envío por mensaje) -->
+<resources>
+    <string name="share_inbox_title">Moments\'ta paylaş</string>
+    <string name="share_inbox_loading">Hazırlanıyor…</string>
+    <string name="share_inbox_error">Bu dosya okunamadı</string>
+    <string name="share_inbox_cancel">Vazgeç</string>
+    <string name="share_inbox_last">Son seçim</string>
+    <string name="share_inbox_moment_title">Moment</string>
+    <string name="share_inbox_moment_subtitle">Profilinde ve akışta paylaş</string>
+    <string name="share_inbox_story_title">Hikâye</string>
+    <string name="share_inbox_story_subtitle">24 saat görünür</string>
+    <string name="share_inbox_message_title">Mesaj</string>
+    <string name="share_inbox_message_subtitle">Arkadaşlarına gönder</string>
+    <string name="share_inbox_reason_story_single">Hikâyeler tek tek paylaşılır</string>
+    <string name="share_inbox_reason_story_video_long">Hikâyeler en fazla 5 dk video destekler</string>
+    <string name="share_inbox_reason_moment_video_long">Moment\'lar en fazla 5 dk video destekler</string>
+    <string name="share_inbox_limit">en fazla %1$d</string>
+    <string name="share_inbox_sending">Gönderiliyor…</string>
+    <string name="share_inbox_sent_to">%1$s kişisine gönderildi</string>
+    <string name="share_inbox_request_only">Fotoğraf ve videoları yalnızca zaten sohbetin olan kişilere gönderebilirsin.</string>
+    <plurals name="share_inbox_photos">
+        <item quantity="one">1 fotoğraf</item>
+        <item quantity="other">%1$d fotoğraf</item>
+    </plurals>
+    <plurals name="share_inbox_videos">
+        <item quantity="one">1 video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="share_inbox_sent_to_count">
+        <item quantity="one">%d kişiye gönderildi</item>
+        <item quantity="other">%1$d kişiye gönderildi</item>
+    </plurals>
+</resources>

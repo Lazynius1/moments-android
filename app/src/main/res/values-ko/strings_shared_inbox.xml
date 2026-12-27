@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Compartir en Moments» (pantalla de compartir y envío por mensaje) -->
+<resources>
+    <string name="share_inbox_title">Moments에 공유</string>
+    <string name="share_inbox_loading">준비 중…</string>
+    <string name="share_inbox_error">이 파일을 읽을 수 없어요</string>
+    <string name="share_inbox_cancel">취소</string>
+    <string name="share_inbox_last">최근 사용</string>
+    <string name="share_inbox_moment_title">모먼트</string>
+    <string name="share_inbox_moment_subtitle">프로필과 피드에 게시</string>
+    <string name="share_inbox_story_title">스토리</string>
+    <string name="share_inbox_story_subtitle">24시간 동안 표시돼요</string>
+    <string name="share_inbox_message_title">메시지</string>
+    <string name="share_inbox_message_subtitle">친구에게 보내기</string>
+    <string name="share_inbox_reason_story_single">스토리는 하나씩 공유돼요</string>
+    <string name="share_inbox_reason_story_video_long">스토리는 5분까지의 동영상을 지원해요</string>
+    <string name="share_inbox_reason_moment_video_long">모먼트는 5분까지의 동영상을 지원해요</string>
+    <string name="share_inbox_limit">최대 %1$d개</string>
+    <string name="share_inbox_sending">보내는 중…</string>
+    <string name="share_inbox_sent_to">%1$s님에게 보냈어요</string>
+    <string name="share_inbox_request_only">사진과 동영상은 이미 채팅이 있는 사람에게만 보낼 수 있어요.</string>
+    <plurals name="share_inbox_photos">
+        <item quantity="one">사진 1장</item>
+        <item quantity="other">사진 %1$d장</item>
+    </plurals>
+    <plurals name="share_inbox_videos">
+        <item quantity="one">동영상 1개</item>
+        <item quantity="other">동영상 %1$d개</item>
+    </plurals>
+    <plurals name="share_inbox_sent_to_count">
+        <item quantity="one">%d명에게 보냈어요</item>
+        <item quantity="other">%1$d명에게 보냈어요</item>
+    </plurals>
+</resources>

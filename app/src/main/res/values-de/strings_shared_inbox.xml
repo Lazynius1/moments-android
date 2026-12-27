@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Compartir en Moments» (pantalla de compartir y envío por mensaje) -->
+<resources>
+    <string name="share_inbox_title">In Moments teilen</string>
+    <string name="share_inbox_loading">Wird vorbereitet…</string>
+    <string name="share_inbox_error">Diese Datei konnte nicht gelesen werden</string>
+    <string name="share_inbox_cancel">Abbrechen</string>
+    <string name="share_inbox_last">Zuletzt</string>
+    <string name="share_inbox_moment_title">Moment</string>
+    <string name="share_inbox_moment_subtitle">In deinem Profil und im Feed posten</string>
+    <string name="share_inbox_story_title">Story</string>
+    <string name="share_inbox_story_subtitle">24 Stunden sichtbar</string>
+    <string name="share_inbox_message_title">Nachricht</string>
+    <string name="share_inbox_message_subtitle">An deine Freunde senden</string>
+    <string name="share_inbox_reason_story_single">Storys werden einzeln geteilt</string>
+    <string name="share_inbox_reason_story_video_long">Storys unterstützen Videos bis 5 Min.</string>
+    <string name="share_inbox_reason_moment_video_long">Moments unterstützen Videos bis 5 Min.</string>
+    <string name="share_inbox_limit">max. %1$d</string>
+    <string name="share_inbox_sending">Wird gesendet…</string>
+    <string name="share_inbox_sent_to">An %1$s gesendet</string>
+    <string name="share_inbox_request_only">Fotos und Videos kannst du nur an Personen senden, mit denen du schon einen Chat hast.</string>
+    <plurals name="share_inbox_photos">
+        <item quantity="one">1 Foto</item>
+        <item quantity="other">%1$d Fotos</item>
+    </plurals>
+    <plurals name="share_inbox_videos">
+        <item quantity="one">1 Video</item>
+        <item quantity="other">%1$d Videos</item>
+    </plurals>
+    <plurals name="share_inbox_sent_to_count">
+        <item quantity="one">An %d Personen gesendet</item>
+        <item quantity="other">An %1$d Personen gesendet</item>
+    </plurals>
+</resources>

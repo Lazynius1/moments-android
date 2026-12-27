@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Compartir en Moments» (pantalla de compartir y envío por mensaje) -->
+<resources>
+    <string name="share_inbox_title">Bagikan ke Moments</string>
+    <string name="share_inbox_loading">Menyiapkan…</string>
+    <string name="share_inbox_error">File ini tidak dapat dibaca</string>
+    <string name="share_inbox_cancel">Batal</string>
+    <string name="share_inbox_last">Terakhir</string>
+    <string name="share_inbox_moment_title">Moment</string>
+    <string name="share_inbox_moment_subtitle">Posting di profil dan feed kamu</string>
+    <string name="share_inbox_story_title">Story</string>
+    <string name="share_inbox_story_subtitle">Terlihat selama 24 jam</string>
+    <string name="share_inbox_message_title">Pesan</string>
+    <string name="share_inbox_message_subtitle">Kirim ke teman-temanmu</string>
+    <string name="share_inbox_reason_story_single">Story dibagikan satu per satu</string>
+    <string name="share_inbox_reason_story_video_long">Story mendukung video hingga 5 mnt</string>
+    <string name="share_inbox_reason_moment_video_long">Moment mendukung video hingga 5 mnt</string>
+    <string name="share_inbox_limit">maks. %1$d</string>
+    <string name="share_inbox_sending">Mengirim…</string>
+    <string name="share_inbox_sent_to">Terkirim ke %1$s</string>
+    <string name="share_inbox_request_only">Kamu hanya bisa mengirim foto dan video ke orang yang sudah punya chat denganmu.</string>
+    <plurals name="share_inbox_photos">
+        <item quantity="one">1 foto</item>
+        <item quantity="other">%1$d foto</item>
+    </plurals>
+    <plurals name="share_inbox_videos">
+        <item quantity="one">1 video</item>
+        <item quantity="other">%1$d video</item>
+    </plurals>
+    <plurals name="share_inbox_sent_to_count">
+        <item quantity="one">Terkirim ke %d orang</item>
+        <item quantity="other">Terkirim ke %1$d orang</item>
+    </plurals>
+</resources>

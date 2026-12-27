@@ -220,7 +220,7 @@ fun StoryGalleryPicker(
 
 /** Port de `StoryLongVideoDecisionOverlay` (StoryGalleryPicker.swift). */
 @Composable
-private fun StoryLongVideoDecisionOverlay(
+internal fun StoryLongVideoDecisionOverlay(
     duration: Double,
     partCount: Int,
     canAutoSplit: Boolean,

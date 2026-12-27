@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Compartir en Moments» (pantalla de compartir y envío por mensaje) -->
+<resources>
+    <string name="share_inbox_title">Compartilhar no Moments</string>
+    <string name="share_inbox_loading">Preparando…</string>
+    <string name="share_inbox_error">Não foi possível ler este arquivo</string>
+    <string name="share_inbox_cancel">Cancelar</string>
+    <string name="share_inbox_last">Última vez</string>
+    <string name="share_inbox_moment_title">Momento</string>
+    <string name="share_inbox_moment_subtitle">Publique no seu perfil e no feed</string>
+    <string name="share_inbox_story_title">Story</string>
+    <string name="share_inbox_story_subtitle">Visível por 24 horas</string>
+    <string name="share_inbox_message_title">Mensagem</string>
+    <string name="share_inbox_message_subtitle">Envie para seus amigos</string>
+    <string name="share_inbox_reason_story_single">Stories são compartilhados um por vez</string>
+    <string name="share_inbox_reason_story_video_long">Stories aceitam vídeos de até 5 min</string>
+    <string name="share_inbox_reason_moment_video_long">Momentos aceitam vídeos de até 5 min</string>
+    <string name="share_inbox_limit">máx. %1$d</string>
+    <string name="share_inbox_sending">Enviando…</string>
+    <string name="share_inbox_sent_to">Enviado para %1$s</string>
+    <string name="share_inbox_request_only">Você só pode enviar fotos e vídeos para pessoas com quem já tem uma conversa.</string>
+    <plurals name="share_inbox_photos">
+        <item quantity="one">1 foto</item>
+        <item quantity="other">%1$d fotos</item>
+    </plurals>
+    <plurals name="share_inbox_videos">
+        <item quantity="one">1 vídeo</item>
+        <item quantity="other">%1$d vídeos</item>
+    </plurals>
+    <plurals name="share_inbox_sent_to_count">
+        <item quantity="one">Enviado para %d pessoas</item>
+        <item quantity="other">Enviado para %1$d pessoas</item>
+    </plurals>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Compartir en Moments» (pantalla de compartir y envío por mensaje) -->
+<resources>
+    <string name="share_inbox_title">Momentsでシェア</string>
+    <string name="share_inbox_loading">準備中…</string>
+    <string name="share_inbox_error">このファイルを読み込めませんでした</string>
+    <string name="share_inbox_cancel">キャンセル</string>
+    <string name="share_inbox_last">前回</string>
+    <string name="share_inbox_moment_title">Moment</string>
+    <string name="share_inbox_moment_subtitle">プロフィールとフィードに投稿</string>
+    <string name="share_inbox_story_title">ストーリーズ</string>
+    <string name="share_inbox_story_subtitle">24時間表示されます</string>
+    <string name="share_inbox_message_title">メッセージ</string>
+    <string name="share_inbox_message_subtitle">友達に送信</string>
+    <string name="share_inbox_reason_story_single">ストーリーズは1件ずつシェアされます</string>
+    <string name="share_inbox_reason_story_video_long">ストーリーズは5分までの動画に対応</string>
+    <string name="share_inbox_reason_moment_video_long">Momentは5分までの動画に対応</string>
+    <string name="share_inbox_limit">最大%1$d件</string>
+    <string name="share_inbox_sending">送信中…</string>
+    <string name="share_inbox_sent_to">%1$sに送信しました</string>
+    <string name="share_inbox_request_only">写真や動画は、すでにチャットがある相手にのみ送信できます。</string>
+    <plurals name="share_inbox_photos">
+        <item quantity="one">写真1枚</item>
+        <item quantity="other">写真%1$d枚</item>
+    </plurals>
+    <plurals name="share_inbox_videos">
+        <item quantity="one">動画1本</item>
+        <item quantity="other">動画%1$d本</item>
+    </plurals>
+    <plurals name="share_inbox_sent_to_count">
+        <item quantity="one">%d人に送信しました</item>
+        <item quantity="other">%1$d人に送信しました</item>
+    </plurals>
+</resources>

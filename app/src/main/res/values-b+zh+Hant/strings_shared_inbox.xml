@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Compartir en Moments» (pantalla de compartir y envío por mensaje) -->
+<resources>
+    <string name="share_inbox_title">分享到 Moments</string>
+    <string name="share_inbox_loading">準備中…</string>
+    <string name="share_inbox_error">無法讀取此檔案</string>
+    <string name="share_inbox_cancel">取消</string>
+    <string name="share_inbox_last">上次使用</string>
+    <string name="share_inbox_moment_title">Moment</string>
+    <string name="share_inbox_moment_subtitle">發佈到你的個人檔案和動態消息</string>
+    <string name="share_inbox_story_title">限時動態</string>
+    <string name="share_inbox_story_subtitle">顯示 24 小時</string>
+    <string name="share_inbox_message_title">訊息</string>
+    <string name="share_inbox_message_subtitle">傳送給朋友</string>
+    <string name="share_inbox_reason_story_single">限時動態一次分享一則</string>
+    <string name="share_inbox_reason_story_video_long">限時動態支援最長 5 分鐘的影片</string>
+    <string name="share_inbox_reason_moment_video_long">Moment 支援最長 5 分鐘的影片</string>
+    <string name="share_inbox_limit">最多 %1$d 個</string>
+    <string name="share_inbox_sending">傳送中…</string>
+    <string name="share_inbox_sent_to">已傳送給 %1$s</string>
+    <string name="share_inbox_request_only">你只能傳送相片和影片給已經有聊天的對象。</string>
+    <plurals name="share_inbox_photos">
+        <item quantity="one">1 張相片</item>
+        <item quantity="other">%1$d 張相片</item>
+    </plurals>
+    <plurals name="share_inbox_videos">
+        <item quantity="one">1 部影片</item>
+        <item quantity="other">%1$d 部影片</item>
+    </plurals>
+    <plurals name="share_inbox_sent_to_count">
+        <item quantity="one">已傳送給 %d 人</item>
+        <item quantity="other">已傳送給 %1$d 人</item>
+    </plurals>
+</resources>

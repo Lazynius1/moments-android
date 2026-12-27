@@ -547,7 +547,9 @@ fun ShareRecipientsPickerSheet(
     val colors = rememberAdaptiveShareColors()
     val firestore = remember { FirestoreService() }
     val uid = FirebaseAuth.getInstance().currentUser?.uid
-    val teal = Color.fromHex("00A896")
+    // Selección en tinta de marca (sin teal): negro en claro, blanco en oscuro.
+    val teal = colors.primary
+    val onTeal = if (colors.primary == Color.White) Color.fromHex("0B1215") else Color.White
 
     var searchText by remember { mutableStateOf("") }
     var selectedUsers by remember { mutableStateOf<Set<String>>(emptySet()) }
@@ -581,6 +583,17 @@ fun ShareRecipientsPickerSheet(
             }
         }
         onDispose { }
+    }
+
+    // El callback del inbox es único: si la bandeja de Mensajes lo reclama (arranque en frío),
+    // la lista llega igualmente por el flujo publicado.
+    LaunchedEffect(uid) {
+        ChatService.publishedInbox.collect { published ->
+            if (published != null) {
+                conversations = published
+                isLoading = false
+            }
+        }
     }
 
     LaunchedEffect(searchText) {
@@ -1005,7 +1018,9 @@ private fun SendActionBottomBar(
     val context = LocalContext.current
     val density = LocalDensity.current
     val colors = rememberAdaptiveShareColors()
-    val teal = Color.fromHex("00A896")
+    // Selección en tinta de marca (sin teal): negro en claro, blanco en oscuro.
+    val teal = colors.primary
+    val onTeal = if (colors.primary == Color.White) Color.fromHex("0B1215") else Color.White
     val enabled = selectedCount > 0
 
     Box(
@@ -1031,7 +1046,7 @@ private fun SendActionBottomBar(
             Icon(
                 Icons.AutoMirrored.Filled.Send,
                 null,
-                tint = if (enabled) Color.White else colors.primary,
+                tint = if (enabled) onTeal else colors.primary,
                 modifier = Modifier.size(18.dp),
             )
             Text(
@@ -1040,7 +1055,7 @@ private fun SendActionBottomBar(
                 } else {
                     stringResource(R.string.share_select_contacts)
                 },
-                color = if (enabled) Color.White else colors.primary,
+                color = if (enabled) onTeal else colors.primary,
                 fontSize = with(density) { legacyPoppinsSize(context, 16).toSp() },
                 fontWeight = FontWeight.SemiBold,
             )
@@ -1060,7 +1075,9 @@ private fun PersonCell(
     val context = LocalContext.current
     val density = LocalDensity.current
     val colors = rememberAdaptiveShareColors()
-    val teal = Color.fromHex("00A896")
+    // Selección en tinta de marca (sin teal): negro en claro, blanco en oscuro.
+    val teal = colors.primary
+    val onTeal = if (colors.primary == Color.White) Color.fromHex("0B1215") else Color.White
     var isVisible by remember { mutableStateOf(false) }
     val appearScale by animateFloatAsState(
         targetValue = if (isVisible) 1f else 0.8f,
@@ -1131,7 +1148,7 @@ private fun PersonCell(
                         .background(Brush.linearGradient(listOf(teal, teal.copy(0.8f))), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(12.dp))
+                    Icon(Icons.Filled.Check, null, tint = onTeal, modifier = Modifier.size(12.dp))
                 }
             }
         }
@@ -1158,7 +1175,9 @@ private fun GlobalUserCell(
     val context = LocalContext.current
     val density = LocalDensity.current
     val colors = rememberAdaptiveShareColors()
-    val teal = Color.fromHex("00A896")
+    // Selección en tinta de marca (sin teal): negro en claro, blanco en oscuro.
+    val teal = colors.primary
+    val onTeal = if (colors.primary == Color.White) Color.fromHex("0B1215") else Color.White
 
     Column(
         Modifier
@@ -1202,7 +1221,7 @@ private fun GlobalUserCell(
                         .background(teal, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(10.dp))
+                    Icon(Icons.Filled.Check, null, tint = onTeal, modifier = Modifier.size(10.dp))
                 }
             }
         }
@@ -2249,7 +2268,7 @@ fun MomentVisualContent(
                         .fillMaxSize()
                         .background(
                             Brush.linearGradient(
-                                listOf(Color.fromHex("00A896"), Color.fromHex("02C39A")),
+                                listOf(Color.fromHex("2A3035"), Color.fromHex("0B1215")),
                             ),
                         ),
                     contentAlignment = Alignment.Center,

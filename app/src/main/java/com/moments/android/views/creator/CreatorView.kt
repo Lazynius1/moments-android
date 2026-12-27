@@ -52,6 +52,8 @@ fun CreatorView(
     initialSticker: StickerData? = null,
     initialMedia: List<CreatorMedia>? = null,
     startInCameraWhenOnlySticker: Boolean = false,
+    /** Medios que llegan para publicar como momento (p. ej. compartidos desde otra app). */
+    initialMomentFlow: CreatorFlow? = null,
     modifier: Modifier = Modifier,
     /** Pantalla inicial o cámara de historias: desde ahí se puede volver deslizando. */
     onAtRootChange: ((Boolean) -> Unit)? = null,
@@ -61,6 +63,7 @@ fun CreatorView(
     var currentFlow by remember {
         mutableStateOf(
             when {
+                initialMedia != null && initialMomentFlow != null -> initialMomentFlow
                 initialMedia != null -> CreatorFlow.STORY_EDITING
                 initialSticker != null && startInCameraWhenOnlySticker -> CreatorFlow.STORY_CAMERA
                 initialSticker != null -> CreatorFlow.STORY_EDITING
@@ -72,6 +75,7 @@ fun CreatorView(
     var contentType by remember {
         mutableStateOf(
             when {
+                initialMedia != null && initialMomentFlow != null -> CreatorContentType.MOMENT
                 initialMedia != null || initialSticker != null || openInStoryMode -> CreatorContentType.STORY
                 else -> CreatorContentType.MOMENT
             },
@@ -101,7 +105,7 @@ fun CreatorView(
 
     // ≡ onAppear setupResponseStickerListener + setupContinueChainListener
     LaunchedEffect(Unit) {
-        if (openInStoryMode || initialSticker != null || initialMedia != null) {
+        if (openInStoryMode || initialSticker != null || (initialMedia != null && initialMomentFlow == null)) {
             onIsCreatingStoryChange(true)
         }
         if (initialSticker != null && responseSticker == null) {

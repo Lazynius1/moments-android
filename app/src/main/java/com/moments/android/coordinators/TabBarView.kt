@@ -573,6 +573,9 @@ fun TabBarScreen(
         }
 
         FeedReelsHostOverlay()
+
+        // «Compartir en Moments»: abre el creador o el envío por mensaje con lo recibido.
+        com.moments.android.views.sharing.SharedInboxHost()
     }
     }
 }

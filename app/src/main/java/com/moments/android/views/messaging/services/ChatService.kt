@@ -156,6 +156,9 @@ object ChatService {
     private var inboxUserId: String? = null
     private var inboxOnUpdate: ((Result<List<Conversation>>) -> Unit)? = null
     private var lastPublishedInbox: List<Conversation>? = null
+    /** Último inbox publicado, para pantallas que no son dueñas del listener (p. ej. «Enviar a…»). */
+    private val _publishedInbox = MutableStateFlow<List<Conversation>?>(null)
+    val publishedInbox: StateFlow<List<Conversation>?> = _publishedInbox.asStateFlow()
     private var hasDirectInbox = false
     private var hasGroupInbox = false
     private var directInbox = emptyList<Conversation>()
@@ -2027,6 +2030,7 @@ object ChatService {
         directInbox = emptyList()
         groupInbox = emptyList()
         lastPublishedInbox = null
+        _publishedInbox.value = null
         groupInboxRevision = 0
         resetDirectInboxPaging()
         // Sin MetadataChanges.INCLUDE: solo cambios de documentos. La única dependencia real era
@@ -2373,6 +2377,7 @@ object ChatService {
         inboxUserId = null
         inboxOnUpdate = null
         lastPublishedInbox = null
+        _publishedInbox.value = null
         hasDirectInbox = false
         hasGroupInbox = false
         directInbox = emptyList()
@@ -2387,6 +2392,7 @@ object ChatService {
         val merged = (mergedDirectInbox() + groupInbox).sortedByDescending { it.timestamp }
         archivedConversationIds = merged.filter { it.isArchived(userId) }.mapNotNull { it.id }.toSet()
         lastPublishedInbox = merged
+        _publishedInbox.value = merged
         scope.launch { LocalPersistenceService.saveConversationsAsync(merged, sync = true) }
         inboxOnUpdate?.invoke(Result.success(merged))
     }
