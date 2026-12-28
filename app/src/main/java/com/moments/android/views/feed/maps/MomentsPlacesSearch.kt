@@ -2,6 +2,7 @@ package com.moments.android.views.feed.maps
 
 import android.content.Context
 import android.location.Location
+import android.util.Log
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.model.CircularBounds
@@ -10,6 +11,7 @@ import com.google.android.libraries.places.api.net.PlacesClient
 import com.google.android.libraries.places.api.net.SearchByTextRequest
 import com.google.android.libraries.places.api.net.SearchNearbyRequest
 import com.moments.android.BuildConfig
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
 
 /**
@@ -17,6 +19,7 @@ import kotlinx.coroutines.tasks.await
  * Token: `GOOGLE_MAPS_API_KEY` en local.properties → BuildConfig.
  */
 object MomentsPlacesSearch {
+    private const val TAG = "MomentsPlacesSearch"
     private const val NEARBY_RADIUS_METERS = 1_000.0
     private const val SEARCH_RADIUS_METERS = 10_000.0
 
@@ -63,9 +66,8 @@ object MomentsPlacesSearch {
         )
             .setMaxResultCount(maxResults.coerceIn(1, 20))
             .build()
-        return client.searchNearby(request).await().places.mapNotNull { place ->
-            toHit(place, latitude, longitude)
-        }
+        return placesOrEmpty { client.searchNearby(request).await().places }
+            .mapNotNull { place -> toHit(place, latitude, longitude) }
     }
 
     /** Text search ≡ iOS `MKLocalSearch` naturalLanguageQuery. */
@@ -83,9 +85,8 @@ object MomentsPlacesSearch {
             .setMaxResultCount(maxResults.coerceIn(1, 20))
             .setLocationBias(CircularBounds.newInstance(LatLng(latitude, longitude), SEARCH_RADIUS_METERS))
             .build()
-        return client.searchByText(request).await().places.mapNotNull { place ->
-            toHit(place, latitude, longitude)
-        }
+        return placesOrEmpty { client.searchByText(request).await().places }
+            .mapNotNull { place -> toHit(place, latitude, longitude) }
     }
 
     /**
@@ -113,6 +114,17 @@ object MomentsPlacesSearch {
             seen.add("%.5f,%.5f".format(hit.latitude, hit.longitude))
         }.sortedBy { it.distanceMeters ?: Double.MAX_VALUE }.take(totalLimit)
     }
+
+    /** Sin red, sin cuota o con Places caído no hay resultados: buscar un sitio nunca cierra la app. */
+    private suspend fun placesOrEmpty(request: suspend () -> List<Place>): List<Place> =
+        try {
+            request()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Log.w(TAG, "Places request failed", error)
+            emptyList()
+        }
 
     private fun toHit(place: Place, originLat: Double, originLng: Double): Hit? {
         val coordinate = place.location ?: return null

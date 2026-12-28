@@ -420,8 +420,11 @@ private fun GroupMemberLine(
         TextButton(enabled = valid && !store.busy, onClick = { scope.launch {
             val result = store.saveMembers(name, selected.sorted(), group) ?: return@launch
             if (photo != null && group == null) {
-                val doc = com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("groupConversations").document(result.id).get().await()
-                store.setPhoto(photo!!, GroupConversation.from(doc))
+                // El grupo ya existe: si la foto no llega a subir, se puede poner después.
+                runCatching {
+                    val doc = com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("groupConversations").document(result.id).get().await()
+                    store.setPhoto(photo!!, GroupConversation.from(doc))
+                }
             }
             if (result.skipped.isEmpty()) onSaved(result.id) else skipContinue = result
         } }) { Text(g(if (group == null) "create" else "add")) }

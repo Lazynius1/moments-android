@@ -27,6 +27,10 @@
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
+    <!-- Android 8 y 9: guardar en la galería y hacer fotos con la cámara del sistema -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <application
         android:name=".MomentsApplication"
         android:allowBackup="false"

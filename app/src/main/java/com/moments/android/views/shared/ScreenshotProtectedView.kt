@@ -1,6 +1,7 @@
 package com.moments.android.views.shared
 
 import com.moments.android.BuildConfig
+import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import androidx.compose.foundation.layout.Box
@@ -15,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.window.DialogWindowProvider
 import com.moments.android.ad.findActivity
 import java.util.WeakHashMap
 
@@ -23,7 +25,7 @@ import java.util.WeakHashMap
  *
  * - [ContentSurface]: `SurfaceView.setSecure` — imágenes (feed/momentos). Con vídeo
  *   (`containsHardwareVideo`) cae a [WindowFlag] automáticamente.
- * - [WindowFlag]: `FLAG_SECURE` en la Activity — historias, chat/view-once (sí protege vídeo).
+ * - [WindowFlag]: `FLAG_SECURE` en la Activity y en el diálogo que lo contenga — historias, chat/view-once (sí protege vídeo).
  */
 enum class ScreenshotProtectionMode {
     ContentSurface,
@@ -107,20 +109,24 @@ private fun WindowFlagSecureEffect() {
     val view = LocalView.current
     val activity = context.findActivity() ?: view.context.findActivity()
 
-    DisposableEffect(activity) {
-        val window = activity?.window
-        if (window != null) {
-            SecureFlagRegistry.acquire(window)
-            onDispose { SecureFlagRegistry.release(window) }
-        } else {
-            onDispose { }
-        }
+    DisposableEffect(activity, view) {
+        // Un visor abierto como diálogo vive en su propia ventana: la marca de la actividad no lo cubre.
+        val windows = listOfNotNull(activity?.window, view.findDialogWindow()).distinct()
+        windows.forEach(SecureFlagRegistry::acquire)
+        onDispose { windows.forEach(SecureFlagRegistry::release) }
     }
 
     SideEffect {
         activity?.window?.let(SecureFlagRegistry::ensureSecure)
+        view.findDialogWindow()?.let(SecureFlagRegistry::ensureSecure)
     }
 }
+
+private fun View.findDialogWindow(): Window? =
+    generateSequence(parent) { it.parent }
+        .filterIsInstance<DialogWindowProvider>()
+        .firstOrNull()
+        ?.window
 
 @Composable
 fun ScreenshotProtected(

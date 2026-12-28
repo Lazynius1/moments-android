@@ -33,6 +33,7 @@ class ContentVisibilityViewModel {
 
     var hiddenFromUsers by mutableStateOf<List<AppUser>>(emptyList())
 
+    private val hiddenChanges = mutableMapOf<String, Boolean>()
     private val firestoreService = FirestoreService()
     private val scope = CoroutineScope(Dispatchers.IO)
 
@@ -73,11 +74,34 @@ class ContentVisibilityViewModel {
                     val hiddenIds = visibility["hiddenFromUsers"] as? List<String> ?: emptyList()
                     if (hiddenIds.isNotEmpty()) {
                         val users = runCatching { firestoreService.fetchUsers(hiddenIds) }.getOrDefault(emptyList())
-                        withContext(Dispatchers.Main) { hiddenFromUsers = users }
+                        withContext(Dispatchers.Main) {
+                            // Los cambios hechos mientras cargaba la lista mandan sobre lo descargado.
+                            val changed = hiddenFromUsers.filter { hiddenChanges[it.id] == true }
+                            hiddenFromUsers = users.filter { it.id !in hiddenChanges } + changed
+                        }
                     }
                 }
             }
             withContext(Dispatchers.Main) { completion() }
+        }
+    }
+
+    /**
+     * Oculta o deja de ocultar a una sola persona, sin reescribir la lista: en memoria solo
+     * están las cuentas que han cargado y las demás se perderían.
+     */
+    fun setHidden(hidden: Boolean, user: AppUser) {
+        val others = hiddenFromUsers.filter { it.id != user.id }
+        hiddenFromUsers = if (hidden) others + user else others
+        hiddenChanges[user.id] = hidden
+        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        scope.launch {
+            runCatching {
+                firestoreService.db.collection("users").document(userId).update(
+                    "contentVisibilitySettings.hiddenFromUsers",
+                    if (hidden) FieldValue.arrayUnion(user.id) else FieldValue.arrayRemove(user.id),
+                ).await()
+            }
         }
     }
 
@@ -136,7 +160,6 @@ class ContentVisibilityViewModel {
         val updates = mutableMapOf<String, Any>(
             "contentVisibilitySettings.$audienceKey" to audience.raw,
             "contentVisibilitySettings.$customUsersKey" to customUsers,
-            "contentVisibilitySettings.hiddenFromUsers" to hiddenFromUsers.map { it.id },
         )
         updates["contentVisibilitySettings.$listIdKey"] =
             if (!listId.isNullOrEmpty()) listId else FieldValue.delete()

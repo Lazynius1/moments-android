@@ -30,17 +30,31 @@ class UploadForegroundService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val notification = buildNotification(this)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(
-                NOTIFICATION_ID,
-                notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
-            )
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
+        try {
+            val notification = buildNotification(this)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+        } catch (error: Exception) {
+            // Desde segundo plano el sistema puede negarlo; el outbox retoma la subida al volver.
+            Log.w(TAG, "Unable to enter foreground", error)
+            UploadForegroundKeeper.onServiceForeground()
+            stopSelf()
+            return START_NOT_STICKY
         }
-        return START_STICKY
+        // La subida ha terminado antes de que el sistema llegara a arrancar el servicio.
+        if (!UploadForegroundKeeper.onServiceForeground()) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+        }
+        // Tras una muerte del proceso no queda ninguna subida que sostener: la retoma el outbox.
+        return START_NOT_STICKY
     }
 
     override fun onTimeout(startId: Int, fgsType: Int) {
@@ -109,6 +123,14 @@ class UploadForegroundService : Service() {
 object UploadForegroundKeeper {
     private val lock = Any()
     private var refs = 0
+    /** Pedido al sistema y aún sin llegar a `startForeground`: pararlo ahí cierra la app. */
+    private var isStarting = false
+
+    /** @return false si ya no queda ninguna subida y el servicio debe pararse solo. */
+    fun onServiceForeground(): Boolean = synchronized(lock) {
+        isStarting = false
+        refs > 0
+    }
 
     val isHeld: Boolean
         get() = synchronized(lock) { refs > 0 }
@@ -117,8 +139,9 @@ object UploadForegroundKeeper {
         val app = context.applicationContext
         synchronized(lock) {
             refs += 1
-            if (refs == 1) {
+            if (refs == 1 && !isStarting) {
                 try {
+                    isStarting = true
                     val intent = Intent(app, UploadForegroundService::class.java).setAction(
                         UploadForegroundService.ACTION_START,
                     )
@@ -127,6 +150,7 @@ object UploadForegroundKeeper {
                     // Sin FGS el outbox sigue siendo la red de seguridad al reabrir.
                     Log.e("MomentsUploadFgs", "Unable to start upload foreground service", error)
                     refs = 0
+                    isStarting = false
                 }
             }
         }
@@ -136,7 +160,7 @@ object UploadForegroundKeeper {
         val app = context.applicationContext
         synchronized(lock) {
             refs = (refs - 1).coerceAtLeast(0)
-            if (refs == 0) {
+            if (refs == 0 && !isStarting) {
                 app.stopService(Intent(app, UploadForegroundService::class.java))
             }
         }

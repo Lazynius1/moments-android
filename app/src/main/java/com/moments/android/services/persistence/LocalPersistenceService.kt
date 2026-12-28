@@ -917,6 +917,10 @@ object LocalPersistenceService {
             .map { it.toNotification() }
     }
 
+    suspend fun clearNotificationsAsync() = withContext(Dispatchers.IO) {
+        notificationsMutex.withLock { MomentsRoomStore.dao().deleteAllNotifications() }
+    }
+
     suspend fun saveNotificationsAsync(notifications: List<MomentsNotification>, sync: Boolean = false) =
         withContext(Dispatchers.IO) {
             notificationsMutex.withLock {

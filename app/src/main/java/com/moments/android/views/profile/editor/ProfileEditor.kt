@@ -319,9 +319,7 @@ fun ModernEditProfileView(
                 onCapture = { media ->
                     scope.launch {
                         val bitmap = withContext(Dispatchers.IO) {
-                            context.contentResolver.openInputStream(media.uri)?.use {
-                                BitmapFactory.decodeStream(it)
-                            }
+                            decodeCapturedPhoto(context, media.uri)
                         }
                         showCamera = false
                         bitmap?.let(::uploadCaptured)
@@ -1246,3 +1244,16 @@ private suspend fun uploadProfileImage(bitmap: Bitmap): String? {
         path
     }.getOrNull()
 }
+
+/** Una foto de 50 MP a tamaño completo ocupa unos 200 MB: para el perfil basta con mucho menos. */
+private fun decodeCapturedPhoto(context: android.content.Context, uri: android.net.Uri): android.graphics.Bitmap? =
+    runCatching {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+        var sample = 1
+        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= CAPTURED_PHOTO_MIN_SIDE) sample *= 2
+        val options = BitmapFactory.Options().apply { inSampleSize = sample }
+        context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+    }.getOrNull()
+
+private const val CAPTURED_PHOTO_MIN_SIDE = 2048

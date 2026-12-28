@@ -864,11 +864,6 @@ private fun HiddenFromView(
         isSearching = false
     }
 
-    fun persistHidden() {
-        viewModel.saveStorySettings()
-        viewModel.savePostSettings()
-    }
-
     Column(Modifier.fillMaxSize()) {
         Box(
             Modifier
@@ -927,11 +922,7 @@ private fun HiddenFromView(
                             user = user,
                             isSelected = true,
                             primary = primary,
-                            onTap = {
-                                viewModel.hiddenFromUsers =
-                                    viewModel.hiddenFromUsers.filter { it.id != user.id }
-                                persistHidden()
-                            },
+                            onTap = { viewModel.setHidden(false, user) },
                         )
                     }
                 }
@@ -950,14 +941,7 @@ private fun HiddenFromView(
                             user = user,
                             isSelected = isHidden,
                             primary = primary,
-                            onTap = {
-                                viewModel.hiddenFromUsers = if (isHidden) {
-                                    viewModel.hiddenFromUsers.filter { it.id != user.id }
-                                } else {
-                                    viewModel.hiddenFromUsers + user
-                                }
-                                persistHidden()
-                            },
+                            onTap = { viewModel.setHidden(!isHidden, user) },
                         )
                     }
                 } else if (viewModel.hiddenFromUsers.isEmpty() && searchText.isEmpty()) {

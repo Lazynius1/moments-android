@@ -1135,7 +1135,7 @@ object TabBarDeepLinkHandler {
         }
 
         // profile/{username}: resolución async Firestore → push Profile sintético
-        if (scheme in setOf("moments", "glowsy") && host == "profile" && uri.pathSegments.size > 1) {
+        if (scheme in setOf("moments", "glowsy") && host == "profile" && uri.pathSegments.isNotEmpty()) {
             val username = uri.lastPathSegment.orEmpty()
             scope.launch(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { firestoreService.fetchUserByUsername(username) }
@@ -1166,7 +1166,7 @@ object TabBarDeepLinkHandler {
         when {
             parsed is MomentsNavKey.Moment && parsed.authorId.isBlank() -> {
                 scope.launch {
-                    val author = firestoreService.fetchMomentAuthorId(parsed.id)
+                    val author = runCatching { firestoreService.fetchMomentAuthorId(parsed.id) }.getOrNull()
                     if (!author.isNullOrEmpty()) {
                         openDeepLink(MomentsNavKey.Moment(parsed.id, author), fromNewTask)
                     }

@@ -982,7 +982,8 @@ class ConversationSettingsViewModel(
         val targetUserId = conversation?.otherParticipantId?.takeIf { it.isNotBlank() } ?: return
         if (currentUserId.isBlank()) return
         viewModelScope.launch(Dispatchers.IO) {
-            FirestoreService().blockUser(currentUserId, targetUserId)
+            // Si el servidor lo rechaza no se sale del chat: así se ve que no ha quedado bloqueado.
+            runCatching { FirestoreService().blockUser(currentUserId, targetUserId) }.onFailure { return@launch }
             ChatDraftEvents.emit(ChatDraftEvent.ParticipantStateChanged(targetUserId))
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onBlocked() }
         }

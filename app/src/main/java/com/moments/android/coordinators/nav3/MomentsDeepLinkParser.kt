@@ -36,13 +36,13 @@ object MomentsDeepLinkParser {
         val segments = uri.pathSegments
 
         return when {
-            host == "moment" && segments.size > 1 ->
-                MomentsNavKey.Moment(id = segments[1], authorId = shareAuthorId(uri))
+            host == "moment" && segments.isNotEmpty() ->
+                momentKey(segments[0], uri)
             host == "story" && path == "/create" ->
                 MomentsNavKey.Creator
             host == "profile" && path == "/visits" ->
                 MomentsNavKey.ShowProfileVisits
-            host == "profile" && segments.size > 1 ->
+            host == "profile" && segments.isNotEmpty() ->
                 // Username → requiere Firestore; TabBar DeepLinkHandler lo resuelve.
                 null
             host == "messages" -> MomentsNavKey.ShowMessages
@@ -50,7 +50,7 @@ object MomentsDeepLinkParser {
             host == "notifications" -> MomentsNavKey.ShowNotifications
             host == "stories" -> MomentsNavKey.ShowStories
             host == "echoes" || host == "echo" ->
-                segments.getOrNull(0)?.takeIf { it.isNotBlank() }?.let { MomentsNavKey.Echo(it) }
+                segments.getOrNull(0)?.takeIf(::isValidId)?.let { MomentsNavKey.Echo(it) }
             else -> null
         }
     }
@@ -60,11 +60,19 @@ object MomentsDeepLinkParser {
         if (host !in universalHosts) return null
         val segments = uri.pathSegments
         if (segments.size >= 2 && segments[0] == "moment") {
-            return MomentsNavKey.Moment(id = segments[1], authorId = shareAuthorId(uri))
+            return momentKey(segments[1], uri)
         }
         return null
     }
 
     /** Query `a` del share (`https://momentsapp.app/moment/{id}?a={authorId}`). */
-    private fun shareAuthorId(uri: Uri): String = uri.getQueryParameter("a")?.trim().orEmpty()
+    private fun shareAuthorId(uri: Uri): String =
+        uri.getQueryParameter("a")?.trim()?.takeIf(::isValidId).orEmpty()
+
+    private fun momentKey(momentId: String, uri: Uri): MomentsNavKey.Moment? =
+        if (isValidId(momentId)) MomentsNavKey.Moment(id = momentId, authorId = shareAuthorId(uri)) else null
+
+    /** Un id con `/` (o vacío) forma una ruta de Firestore inválida y lanza una excepción. */
+    private fun isValidId(id: String): Boolean =
+        id.isNotBlank() && '/' !in id && id != "." && id != ".."
 }

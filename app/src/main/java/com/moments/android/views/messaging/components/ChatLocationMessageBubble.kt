@@ -493,15 +493,20 @@ fun ChatLocationDetailView(
     }
 
     fun openMaps(directions: Boolean) {
-        val uri = if (directions) {
-            Uri.parse("google.navigation:q=${payload.lat},${payload.lng}")
-        } else {
-            Uri.parse(
-                "geo:${payload.lat},${payload.lng}?q=${payload.lat},${payload.lng}" +
-                    "(${Uri.encode(payload.name ?: context.getString(R.string.chat_attachment_location))})",
+        val point = "${payload.lat},${payload.lng}"
+        val name = Uri.encode(payload.name ?: context.getString(R.string.chat_attachment_location))
+        // De la app de navegación a cualquier app de mapas y, si no hay ninguna, al navegador.
+        val candidates = buildList {
+            if (directions) add("google.navigation:q=$point")
+            add("geo:$point?q=$point($name)")
+            add(
+                if (directions) "https://www.google.com/maps/dir/?api=1&destination=$point"
+                else "https://www.google.com/maps/search/?api=1&query=$point",
             )
         }
-        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+        candidates.any { uri ->
+            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri))) }.isSuccess
+        }
     }
 
     fun stopLiveSharing() {

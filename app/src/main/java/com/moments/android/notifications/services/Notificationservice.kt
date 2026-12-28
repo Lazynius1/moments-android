@@ -3,6 +3,7 @@ package com.moments.android.notifications.services
 import android.content.Context
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.AggregateSource
 import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
@@ -17,6 +18,8 @@ import com.moments.android.services.persistence.LocalPersistenceService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -583,16 +586,35 @@ object NotificationService {
         }
     }
 
-    suspend fun fetchNotificationsOnce(userId: String): Result<List<MomentsNotification>> = runCatching {
-        db.collection("users").document(userId).collection("notifications")
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .get()
-            .await()
-            .documents
-            .mapNotNull { decodeNotificationDocument(it) }
+    data class PendingCounts(val total: Int, val echoes: Int, val tags: Int)
+
+    private fun pendingQuery(userId: String, type: NotificationType? = null): Query {
+        val query = db.collection("users").document(userId).collection("notifications")
+            .whereEqualTo("isPending", true)
+        return if (type == null) query else query.whereEqualTo("type", type.raw)
     }
 
-    fun resetOnSignOut() {
+    /** Los cuenta el servidor: no hace falta descargar el historial. Falla si no hay red. */
+    suspend fun fetchPendingCounts(userId: String): Result<PendingCounts> = runCatching {
+        coroutineScope {
+            suspend fun count(type: NotificationType? = null): Int =
+                pendingQuery(userId, type).count().get(AggregateSource.SERVER).await().count.toInt()
+            val total = async { count() }
+            val echoes = async { count(NotificationType.ECHO_SUGGESTION) }
+            val tags = async { count(NotificationType.PHOTO_TAG) }
+            PendingCounts(total.await(), echoes.await(), tags.await())
+        }
+    }
+
+    /** Quién tiene pendiente una solicitud de seguimiento al usuario. */
+    suspend fun fetchPendingFollowRequestSenders(userId: String): Result<Set<String>> = runCatching {
+        pendingQuery(userId, NotificationType.FOLLOW_REQUEST).get().await()
+            .documents
+            .mapNotNull { it.getString("senderId") }
+            .toSet()
+    }
+
+    suspend fun resetOnSignOut() {
         stopObserving()
         _notifications.value = emptyList()
         _unreadCount.value = 0
@@ -602,5 +624,7 @@ object NotificationService {
         liveHeadNotificationIds = emptySet()
         hasLoadedAdditionalPages = false
         isFirstSnapshot = true
+        // La caché no distingue entre cuentas: la siguiente vería estas notificaciones.
+        LocalPersistenceService.clearNotificationsAsync()
     }
 }

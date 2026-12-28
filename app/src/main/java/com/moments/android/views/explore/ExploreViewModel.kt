@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.auth.FirebaseAuth
 import com.moments.android.models.AppUser
 import com.moments.android.models.Moment
-import com.moments.android.models.NotificationType
 import com.moments.android.models.cache.CachedSearch
 import com.moments.android.notifications.services.NotificationService
 import com.moments.android.services.firestore.FirestoreService
@@ -455,21 +454,18 @@ class ExploreViewModel(
         val followersRequest = async {
             runCatching { firestore.fetchFollowers(userId) }.getOrDefault(emptyList())
         }
-        val notificationsRequest = async {
-            NotificationService.fetchNotificationsOnce(userId).getOrDefault(emptyList())
+        val pendingRequest = async {
+            NotificationService.fetchPendingFollowRequestSenders(userId).getOrDefault(emptySet())
         }
 
         val following = followingRequest.await()
         val followers = followersRequest.await()
-        val notifications = notificationsRequest.await()
+        val pendingSenders = pendingRequest.await()
 
         val loadedFollowedIds = following.map { it.id }.toSet()
         followedUserIds = loadedFollowedIds
         followerUserIds = followers.map { it.id }.toSet()
-        pendingRequests = notifications
-            .filter { it.type == NotificationType.FOLLOW_REQUEST && it.isPending }
-            .map { it.senderId }
-            .toSet()
+        pendingRequests = pendingSenders
 
         suggestedUsers = suggestedUsers.filter { it.id !in loadedFollowedIds }
         updateButtonStatesForAllUsers()

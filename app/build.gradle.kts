@@ -146,6 +146,7 @@ dependencies {
     implementation("com.google.mlkit:language-id:17.0.6")
     implementation(libs.coil.compose)
     implementation(libs.coil.gif)
+    implementation(libs.coil.video)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)

@@ -247,7 +247,13 @@ object AuthService {
     private suspend fun handleAuthStateChange(user: FirebaseUser?) {
         // Un evento encolado puede pertenecer a la sesión anterior.
         if (user?.uid != auth.currentUser?.uid) return
+        val previousUserId = lastChatScopedUserId
         invalidateChatScopedStateIfNeeded(user?.uid)
+        if (previousUserId != null && previousUserId != user?.uid) {
+            // También cuando la sesión se cierra desde otro dispositivo, sin pasar por `logout()`.
+            NotificationService.resetOnSignOut()
+            if (user != null) NotificationService.startObserving()
+        }
 
         if (transitionLock) {
             if (user != null) _currentFirebaseUser.value = user
@@ -1592,9 +1598,9 @@ object AuthService {
         scope.launch {
             stopSuspensionListener()
             runCatching { LiveLocationSharingService.endActiveSessionForSignOut() }
-            FCMTokenService.clearFCMToken()
-            // clearFCMToken no borra el token del dispositivo: el topic seguiría vivo.
+            // La baja del topic necesita el token: va antes de soltar el dispositivo.
             com.moments.android.views.yearrecap.YearRecapService.resetOnSignOut()
+            FCMTokenService.releaseDevice()
             NotificationService.resetOnSignOut()
             InAppNotificationService.stopListening()
             com.moments.android.views.messaging.services.ChatService.stopConversationsListener()
@@ -1606,6 +1612,7 @@ object AuthService {
                 RestoreCredentialsService.clearForLogout(context)
             }
             runCatching { auth.signOut() }
+            FCMTokenService.finishDeviceRelease()
             PrivateAccountStore.stop()
             LocalPersistenceService.clearCurrentUserAsync()
             OnboardingDraftStore.clear()

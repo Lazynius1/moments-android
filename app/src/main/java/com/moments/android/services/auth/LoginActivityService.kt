@@ -17,6 +17,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
+import com.moments.android.notifications.services.FCMTokenService
 import com.moments.android.models.LoginSession
 import kotlinx.coroutines.tasks.await
 import java.net.NetworkInterface
@@ -170,7 +171,13 @@ object LoginActivityService : LocationListener {
                 ),
                 com.google.firebase.firestore.SetOptions.merge(),
             ).await()
-        if (signOutIfCurrentDevice) FirebaseAuth.getInstance().signOut()
+        if (signOutIfCurrentDevice) releaseDeviceAndSignOut()
+    }
+
+    private suspend fun releaseDeviceAndSignOut() {
+        FCMTokenService.releaseDevice()
+        FirebaseAuth.getInstance().signOut()
+        FCMTokenService.finishDeviceRelease()
     }
 
     fun markCurrentSessionSignedOut(userId: String) {
@@ -188,7 +195,7 @@ object LoginActivityService : LocationListener {
         val snapshot = db.collection("users").document(userId)
             .collection("loginActivity").get().await()
         if (snapshot.isEmpty) {
-            FirebaseAuth.getInstance().signOut()
+            releaseDeviceAndSignOut()
             return
         }
         val now = Timestamp(Date())
@@ -206,7 +213,7 @@ object LoginActivityService : LocationListener {
             )
         }
         batch.commit().await()
-        FirebaseAuth.getInstance().signOut()
+        releaseDeviceAndSignOut()
     }
 
     fun requestLocationPermission() {

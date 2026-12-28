@@ -505,7 +505,7 @@ fun GoogleSearchSuggestionsView(
                     override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                         val url = request?.url?.toString() ?: return false
                         if (request.isForMainFrame && request.hasGesture()) {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
                             return true
                         }
                         return false
@@ -514,7 +514,7 @@ fun GoogleSearchSuggestionsView(
                     @Deprecated("Deprecated in Java")
                     override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
                         url ?: return false
-                        context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
                         return true
                     }
 

@@ -77,13 +77,15 @@ class SettingsViewModel {
     ) {
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
         scope.launch(Dispatchers.IO) {
-            PrivacyService.updatePrivacySettings(
-                userId = userId,
-                isPrivate = isPrivate,
-                showMutuals = showMutuals,
-                showFollowing = showFollowing,
-                showFollowers = showFollowers,
-            )
+            runCatching {
+                PrivacyService.updatePrivacySettings(
+                    userId = userId,
+                    isPrivate = isPrivate,
+                    showMutuals = showMutuals,
+                    showFollowing = showFollowing,
+                    showFollowers = showFollowers,
+                )
+            }
         }
     }
 
@@ -129,7 +131,7 @@ class SettingsViewModel {
     fun clearActiveHours() {
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
         scope.launch(Dispatchers.IO) {
-            firestoreService.clearActiveHours(userId)
+            runCatching { firestoreService.clearActiveHours(userId) }
         }
     }
 
@@ -142,7 +144,7 @@ class SettingsViewModel {
             com.moments.android.views.yearrecap.YearRecapService.setLaunchTopicEnabled(isEnabled)
         }
         scope.launch(Dispatchers.IO) {
-            firestoreService.updateNotificationPreferences(userId, updated)
+            runCatching { firestoreService.updateNotificationPreferences(userId, updated) }
         }
     }
 }

@@ -88,6 +88,7 @@ object ChatService {
 
     /** ≡ `typingTimeout` (3s) — se usa al portar start/stop typing. */
     const val TYPING_TIMEOUT_MS = 3_000L
+    private const val TYPING_REFRESH_MS = 5_000L
 
     private val db get() = FirebaseFirestore.getInstance()
     internal val firestore get() = db
@@ -1185,7 +1186,8 @@ object ChatService {
     }
 
     /**
-     * ≡ `markAllPendingMessagesAsDelivered()` — barre todas las conversaciones del usuario.
+     * ≡ `markAllPendingMessagesAsDelivered()` — solo las conversaciones con algo sin leer:
+     * en las demás no puede quedar un mensaje sin entregar.
      */
     suspend fun markAllPendingMessagesAsDelivered(): Result<Unit> = runCatching {
         val currentUserId = FirebaseAuth.getInstance().currentUser?.uid ?: return@runCatching
@@ -1194,6 +1196,7 @@ object ChatService {
             .get()
             .await()
             .documents
+            .filter { (it.get("readStatus") as? Map<*, *>)?.get(currentUserId) == false }
         for (conversationDoc in conversations) {
             val conversationId = conversationDoc.id
             val messages = db.messagingThread(conversationId)
@@ -1825,21 +1828,35 @@ object ChatService {
 
     private var typingAutoStopJob: kotlinx.coroutines.Job? = null
 
+    /** Conversación donde ya consta que se está escribiendo; se renueva de vez en cuando, no por tecla. */
+    @Volatile
+    private var activeTypingKey: String? = null
+
+    @Volatile
+    private var typingWrittenAt = 0L
+
+    /** Conversaciones cuyo aviso ya se ha borrado y no se ha vuelto a escribir. */
+    private val clearedTypingKeys = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
     /** ≡ `startTyping` — payload userId+timestamp; auto-stop a los 3s. */
     fun startTyping(conversationId: String, userId: String) {
         if (conversationId.isBlank() || userId.isBlank()) return
-        scope.launch {
-            runCatching {
-                db.messagingThread(conversationId)
-                    .collection("typing").document(userId)
-                    .set(
-                        mapOf(
-                            "userId" to userId,
-                            "timestamp" to FieldValue.serverTimestamp(),
-                        ),
-                    )
-                    .await()
-            }
+        val key = "$conversationId/$userId"
+        val now = android.os.SystemClock.elapsedRealtime()
+        val isFresh = activeTypingKey == key && now - typingWrittenAt < TYPING_REFRESH_MS
+        if (!isFresh) {
+            activeTypingKey = key
+            typingWrittenAt = now
+            clearedTypingKeys.remove(key)
+            // Sin await: Firestore ya encola las escrituras en orden y un borrado posterior no se adelanta.
+            db.messagingThread(conversationId)
+                .collection("typing").document(userId)
+                .set(
+                    mapOf(
+                        "userId" to userId,
+                        "timestamp" to FieldValue.serverTimestamp(),
+                    ),
+                )
         }
         typingAutoStopJob?.cancel()
         typingAutoStopJob = scope.launch {
@@ -1852,12 +1869,10 @@ object ChatService {
         if (conversationId.isBlank() || userId.isBlank()) return
         typingAutoStopJob?.cancel()
         typingAutoStopJob = null
-        scope.launch {
-            runCatching {
-                db.messagingThread(conversationId)
-                    .collection("typing").document(userId).delete().await()
-            }
-        }
+        val key = "$conversationId/$userId"
+        if (activeTypingKey == key) activeTypingKey = null
+        if (!clearedTypingKeys.add(key)) return
+        db.messagingThread(conversationId).collection("typing").document(userId).delete()
     }
 
     suspend fun editMessage(

@@ -229,12 +229,15 @@ private fun createCaptureUri(context: Context, isVideo: Boolean): Uri? {
             )
         }
     }
-    val collection = if (isVideo) {
-        MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-    } else {
-        MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+    // El volumen «external_primary» no existe antes de Android 10.
+    val hasPrimaryVolume = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+    val collection = when {
+        isVideo && hasPrimaryVolume -> MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+        isVideo -> MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+        hasPrimaryVolume -> MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+        else -> MediaStore.Images.Media.EXTERNAL_CONTENT_URI
     }
-    return context.contentResolver.insert(collection, values)
+    return runCatching { context.contentResolver.insert(collection, values) }.getOrNull()
 }
 
 private fun readCaptureAspectRatio(context: Context, uri: Uri, isVideo: Boolean): CreatorAspectRatio =

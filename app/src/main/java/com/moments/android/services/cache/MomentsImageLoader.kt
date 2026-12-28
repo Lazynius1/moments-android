@@ -2,6 +2,7 @@ package com.moments.android.services.cache
 
 import android.content.Context
 import coil.ImageLoader
+import coil.decode.VideoFrameDecoder
 import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import coil.request.CachePolicy
@@ -32,9 +33,11 @@ object MomentsImageLoader {
             .respectCacheHeaders(false)
             .memoryCachePolicy(CachePolicy.ENABLED)
             .diskCachePolicy(CachePolicy.ENABLED)
-        // Modo capturas: imágenes de demo desde assets y sin peticiones a Google / Firebase.
-        if (BuildConfig.DEBUG && ScreenshotMode.isActive) {
-            builder.components { add(ScreenshotImages.CoilInterceptor) }
+        builder.components {
+            // Miniaturas de los vídeos de la galería.
+            add(VideoFrameDecoder.Factory())
+            // Modo capturas: imágenes de demo desde assets y sin peticiones a Google / Firebase.
+            if (BuildConfig.DEBUG && ScreenshotMode.isActive) add(ScreenshotImages.CoilInterceptor)
         }
         return builder.build()
     }

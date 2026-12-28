@@ -92,11 +92,11 @@ object NotificationBadgeService {
         }
         scope.launch {
             runCatching {
-                NotificationService.fetchNotificationsOnce(userId).getOrNull()?.let { notifications ->
-                    val pending = notifications.filter { it.isPending }
-                    _unreadNotificationsCount.value = pending.size
-                    _unreadEchoesCount.value = pending.count { it.type == NotificationType.ECHO_SUGGESTION }
-                    _unreadTagsCount.value = pending.count { it.type == NotificationType.PHOTO_TAG }
+                NotificationService.fetchPendingCounts(userId).getOrNull()?.let { counts ->
+                    if (FirebaseAuth.getInstance().currentUser?.uid != userId) return@let
+                    _unreadNotificationsCount.value = counts.total
+                    _unreadEchoesCount.value = counts.echoes
+                    _unreadTagsCount.value = counts.tags
                     persistWidgetCounts()
                 }
                 val snapshot = db.collection("conversations")
