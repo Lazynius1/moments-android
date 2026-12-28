@@ -574,9 +574,9 @@
     <string name="hidden_layers_size">Tamaño</string>
     <string name="hidden_layers_viewer_audio">Audio oculto</string>
     <string name="hidden_layers_viewer_hint">Toca los destellos</string>
-    <string name="hidden_layers_viewer_locked_all">%1$d secretos se abren %1$s</string>
+    <string name="hidden_layers_viewer_locked_all">%1$d secretos se abren %2$s</string>
     <string name="hidden_layers_viewer_locked_generic">Aún no</string>
-    <string name="hidden_layers_viewer_locked_mixed">%1$d secretos ahora · %2$d más %1$s</string>
+    <string name="hidden_layers_viewer_locked_mixed">%1$d secretos ahora · %2$d más %3$s</string>
     <string name="hidden_layers_viewer_locked_single">Un secreto se abre %1$s</string>
     <string name="hidden_layers_viewer_locked_until">Se abre %1$s</string>
     <string name="hidden_layers_viewer_unlock_today">hoy a las %1$s</string>

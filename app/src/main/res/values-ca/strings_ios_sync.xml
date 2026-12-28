@@ -802,9 +802,9 @@
     <string name="hidden_layers_unlock_tonight">Aquesta nit</string>
     <string name="hidden_layers_viewer_audio">Àudio ocult</string>
     <string name="hidden_layers_viewer_hint">Toca els espurnejos</string>
-    <string name="hidden_layers_viewer_locked_all">%1$d secrets s\'obren %1$s</string>
+    <string name="hidden_layers_viewer_locked_all">%1$d secrets s\'obren %2$s</string>
     <string name="hidden_layers_viewer_locked_generic">Encara no</string>
-    <string name="hidden_layers_viewer_locked_mixed">%1$d secrets ara · %2$d més %1$s</string>
+    <string name="hidden_layers_viewer_locked_mixed">%1$d secrets ara · %2$d més %3$s</string>
     <string name="hidden_layers_viewer_locked_single">Un secret s\'obre %1$s</string>
     <string name="hidden_layers_viewer_locked_until">S\'obre %1$s</string>
     <string name="hidden_layers_viewer_unlock_today">avui a les %1$s</string>

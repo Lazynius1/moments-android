@@ -795,9 +795,9 @@
     <string name="hidden_layers_unlock_tonight">Stanotte</string>
     <string name="hidden_layers_viewer_audio">Audio nascosto</string>
     <string name="hidden_layers_viewer_hint">Tocca le scintille</string>
-    <string name="hidden_layers_viewer_locked_all">%1$d segreti si aprono %1$s</string>
+    <string name="hidden_layers_viewer_locked_all">%1$d segreti si aprono %2$s</string>
     <string name="hidden_layers_viewer_locked_generic">Non ancora</string>
-    <string name="hidden_layers_viewer_locked_mixed">%1$d segreti ora · %2$d altri %1$s</string>
+    <string name="hidden_layers_viewer_locked_mixed">%1$d segreti ora · %2$d altri %3$s</string>
     <string name="hidden_layers_viewer_locked_single">Un segreto si apre %1$s</string>
     <string name="hidden_layers_viewer_locked_until">Si apre %1$s</string>
     <string name="hidden_layers_viewer_unlock_today">oggi alle %1$s</string>

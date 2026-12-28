@@ -801,9 +801,9 @@
     <string name="hidden_layers_unlock_tonight">Esta noite</string>
     <string name="hidden_layers_viewer_audio">Áudio oculto</string>
     <string name="hidden_layers_viewer_hint">Toca nos brilhos</string>
-    <string name="hidden_layers_viewer_locked_all">%1$d segredos abrem %1$s</string>
+    <string name="hidden_layers_viewer_locked_all">%1$d segredos abrem %2$s</string>
     <string name="hidden_layers_viewer_locked_generic">Ainda não</string>
-    <string name="hidden_layers_viewer_locked_mixed">%1$d segredos agora · mais %2$d %1$s</string>
+    <string name="hidden_layers_viewer_locked_mixed">%1$d segredos agora · mais %2$d %3$s</string>
     <string name="hidden_layers_viewer_locked_single">Um segredo abre %1$s</string>
     <string name="hidden_layers_viewer_locked_until">Abre %1$s</string>
     <string name="hidden_layers_viewer_unlock_today">hoje às %1$s</string>

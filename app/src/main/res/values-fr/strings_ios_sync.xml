@@ -740,10 +740,10 @@
     <string name="hidden_layers_metrics_chip_people">%1$d personnes</string>
     <string name="hidden_layers_metrics_chip_top">Secret le plus découvert : %1$s</string>
     <string name="hidden_layers_metrics_empty_subtitle">Quand quelqu’un touche un calque, tu le verras ici</string>
-    <string name="hidden_layers_metrics_error">Hidden layer metrics could not be loaded.</string>
+    <string name="hidden_layers_metrics_error">Impossible de charger les statistiques des calques cachés.</string>
     <string name="hidden_layers_metrics_latest_people">Dernières personnes</string>
     <string name="hidden_layers_metrics_latest_people_empty">Il n’y a pas encore d’activité récente sur ce calque.</string>
-    <string name="hidden_layers_metrics_loading">Loading secret activity…</string>
+    <string name="hidden_layers_metrics_loading">Chargement de l’activité des secrets…</string>
     <string name="hidden_layers_metrics_row_discoveries">%1$d découvertes</string>
     <string name="hidden_layers_metrics_row_latest">Dernière : %1$s</string>
     <string name="hidden_layers_metrics_row_people">%1$d personnes</string>
@@ -761,8 +761,8 @@
     <string name="hidden_layers_unlock_title">Disponibilité</string>
     <string name="hidden_layers_unlock_tomorrow">Demain</string>
     <string name="hidden_layers_unlock_tonight">Ce soir</string>
-    <string name="hidden_layers_viewer_locked_all">%1$d secrets open %1$s</string>
-    <string name="hidden_layers_viewer_locked_mixed">%1$d secrets now · %2$d more %1$s</string>
+    <string name="hidden_layers_viewer_locked_all">%1$d secrets s\'ouvrent %2$s</string>
+    <string name="hidden_layers_viewer_locked_mixed">%1$d secrets maintenant · %2$d de plus %3$s</string>
     <string name="interest_astronomia">Astronomie</string>
     <string name="interest_baile">Danse</string>
     <string name="interest_cafe">Café</string>

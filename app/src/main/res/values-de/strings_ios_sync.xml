@@ -797,9 +797,9 @@
     <string name="hidden_layers_unlock_tonight">Heute Abend</string>
     <string name="hidden_layers_viewer_audio">Verborgenes Audio</string>
     <string name="hidden_layers_viewer_hint">Tippe auf die Glitzerpunkte</string>
-    <string name="hidden_layers_viewer_locked_all">%1$d Geheimnisse öffnen %1$s</string>
+    <string name="hidden_layers_viewer_locked_all">%1$d Geheimnisse öffnen %2$s</string>
     <string name="hidden_layers_viewer_locked_generic">Noch nicht</string>
-    <string name="hidden_layers_viewer_locked_mixed">%1$d Geheimnisse jetzt · %2$d weitere %1$s</string>
+    <string name="hidden_layers_viewer_locked_mixed">%1$d Geheimnisse jetzt · %2$d weitere %3$s</string>
     <string name="hidden_layers_viewer_locked_single">Ein Geheimnis öffnet %1$s</string>
     <string name="hidden_layers_viewer_locked_until">Öffnet %1$s</string>
     <string name="hidden_layers_viewer_unlock_today">heute um %1$s</string>
