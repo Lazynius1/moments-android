@@ -1,5 +1,6 @@
 package com.moments.android.views.profile.core
 
+import android.os.SystemClock
 import android.content.Context
 import android.net.Uri
 import androidx.compose.runtime.getValue
@@ -77,6 +78,9 @@ class ProfileViewModel(
     var isLoadingMoments by mutableStateOf(true)
     var isLoadingTagged by mutableStateOf(false)
     var isRefreshing by mutableStateOf(false)
+    /** Cambia al recargar el perfil a mano, para volver a pedir los destacados. */
+    var highlightsRefreshToken by mutableStateOf(0)
+        private set
     var isOffline by mutableStateOf(false)
     var errorMessage by mutableStateOf<String?>(null)
     var visits by mutableStateOf<List<AppUser>>(emptyList())
@@ -206,16 +210,27 @@ class ProfileViewModel(
         viewModelScope.launch { fetchVisits(userId) }
     }
 
+    /** Al volver a la lista desde un perfil no hace falta pedir las visitas otra vez. */
+    fun refreshVisitsIfNeeded() {
+        if (isLoadingVisits) return
+        val age = SystemClock.elapsedRealtime() - lastVisitsRefreshMs
+        if (groupedVisits.isNotEmpty() && age < 60_000L) return
+        refreshVisits()
+    }
+
     fun refreshConnections() {
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
         viewModelScope.launch { fetchConnections(userId) }
     }
+
+    private var lastVisitsRefreshMs = 0L
 
     private suspend fun fetchVisits(userId: String) {
         isLoadingVisits = true
         try {
             val grouped = ProfileVisitsService.fetchGroupedVisits(userId)
             groupedVisits = grouped
+            lastVisitsRefreshMs = SystemClock.elapsedRealtime()
             visits = grouped.map { it.user }
             visitTimestamps = grouped.associate { it.user.id to it.visits.map { visit -> visit.timestamp } }
             val cal = Calendar.getInstance()
@@ -278,6 +293,7 @@ class ProfileViewModel(
 
     /** ≡ `performRefresh` — sin poner `isLoading` (evita skeleton en pull-to-refresh). */
     private suspend fun performRefresh(userId: String) {
+        highlightsRefreshToken++
         var hasErrors = false
         coroutineScope {
             val profileJob = async {

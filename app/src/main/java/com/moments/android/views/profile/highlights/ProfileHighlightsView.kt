@@ -1,5 +1,6 @@
 package com.moments.android.views.profile.highlights
 
+import android.os.SystemClock
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -90,8 +91,9 @@ fun ProfileHighlightsView(
     val circleSize: Dp = if (isCompact) 56.dp else 74.dp
     val horizontalSpacing: Dp = if (isCompact) 10.dp else 16.dp
 
-    var highlights by remember(userId) { mutableStateOf<List<HighlightedStory>>(emptyList()) }
-    var isLoading by remember(userId) { mutableStateOf(true) }
+    val recent = remember(userId) { RecentHighlights.get(userId) }
+    var highlights by remember(userId) { mutableStateOf(recent.orEmpty()) }
+    var isLoading by remember(userId) { mutableStateOf(recent == null) }
     var errorMessage by remember(userId) { mutableStateOf<String?>(null) }
     val presentation = remember { HighlightPresentationCoordinator() }
 
@@ -100,17 +102,24 @@ fun ProfileHighlightsView(
 
     suspend fun reload(forceRefresh: Boolean = false) {
         if (userId.isBlank()) return
+        if (!forceRefresh && RecentHighlights.isRecent(userId)) {
+            highlights = RecentHighlights.get(userId).orEmpty()
+            isLoading = false
+            return
+        }
         if (!reloadMutex.tryLock()) {
             reloadAfterCurrent = reloadAfterCurrent || forceRefresh
             return
         }
         try {
+            var keepsCached = !forceRefresh
             do {
+                keepsCached = keepsCached && !reloadAfterCurrent
                 reloadAfterCurrent = false
-                isLoading = true
+                isLoading = RecentHighlights.get(userId) == null
                 errorMessage = null
                 try {
-                    highlights = loadVisibleHighlights(userId)
+                    highlights = loadVisibleHighlights(userId, keepsCached)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (error: Exception) {
@@ -124,7 +133,8 @@ fun ProfileHighlightsView(
         }
     }
 
-    LaunchedEffect(userId, refreshTrigger) { reload() }
+    val initialRefreshTrigger = remember(userId) { refreshTrigger }
+    LaunchedEffect(userId, refreshTrigger) { reload(forceRefresh = refreshTrigger != initialRefreshTrigger) }
 
     Column(
         modifier,
@@ -348,6 +358,36 @@ private fun PlusButtonPlaceholder(size: Dp) {
     }
 }
 
+/**
+ * Compartida entre perfiles: lo guardado se enseña al momento y solo se vuelve a pedir,
+ * por detrás, si ya no es reciente.
+ */
+private object RecentHighlights {
+    /** Los propios solo cambian desde aquí, y entonces se piden con `forceRefresh`. */
+    private const val OWN_LIFETIME_MS = 60 * 60 * 1_000L
+    private const val OTHER_LIFETIME_MS = 2 * 60 * 1_000L
+    private val entries = mutableMapOf<String, Pair<List<HighlightedStory>, Long>>()
+
+    fun get(userId: String): List<HighlightedStory>? = key(userId)?.let { entries[it] }?.first
+
+    fun isRecent(userId: String): Boolean {
+        val storedAt = key(userId)?.let { entries[it] }?.second ?: return false
+        val isOwn = userId == FirebaseAuth.getInstance().currentUser?.uid
+        return SystemClock.elapsedRealtime() - storedAt < if (isOwn) OWN_LIFETIME_MS else OTHER_LIFETIME_MS
+    }
+
+    fun put(userId: String, highlights: List<HighlightedStory>) {
+        entries[key(userId) ?: return] = highlights to SystemClock.elapsedRealtime()
+    }
+
+    fun remove(userId: String) {
+        entries.remove(key(userId) ?: return)
+    }
+
+    private fun key(userId: String): String? =
+        FirebaseAuth.getInstance().currentUser?.uid?.let { "$it/$userId" }
+}
+
 private fun isPermissionDenied(error: Throwable): Boolean {
     val message = error.message.orEmpty().lowercase()
     return "missing or insufficient permissions" in message ||
@@ -359,10 +399,16 @@ private fun isPermissionDenied(error: Throwable): Boolean {
  * Equivalente a `ProfileHighlightsViewModel.loadHighlights`: primero el backend,
  * y si no responde, Firestore + filtrado por privacidad para perfiles ajenos.
  */
-private suspend fun loadVisibleHighlights(userId: String): List<HighlightedStory> {
+private suspend fun loadVisibleHighlights(userId: String, keepsCached: Boolean): List<HighlightedStory> {
     val viewerId = FirebaseAuth.getInstance().currentUser?.uid ?: return emptyList()
 
-    BackendFeedService.fetchVisibleHighlights(targetUserId = userId, limit = 30)?.let { return it.highlights }
+    BackendFeedService.fetchVisibleHighlights(targetUserId = userId, limit = 30)?.let {
+        if (FirebaseAuth.getInstance().currentUser?.uid == viewerId) RecentHighlights.put(userId, it.highlights)
+        return it.highlights
+    }
+    // Sin respuesta del servidor vale más lo guardado que la copia local de Firestore.
+    if (keepsCached) RecentHighlights.get(userId)?.let { return it }
+    RecentHighlights.remove(userId)
 
     val firestore = FirestoreService()
     val all = firestore.fetchHighlights(userId)

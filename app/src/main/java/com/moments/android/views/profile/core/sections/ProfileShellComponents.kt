@@ -258,6 +258,7 @@ fun ModernProfileContentView(
                             userId = profileId,
                             isOwnProfile = profileId == FirebaseAuth.getInstance().currentUser?.uid,
                             isCompact = true,
+                            refreshTrigger = viewModel.highlightsRefreshToken,
                             modifier = Modifier.padding(bottom = 6.dp),
                         )
                         // «Tu 2026 en Moments»: solo en el propio perfil y mientras esté disponible.

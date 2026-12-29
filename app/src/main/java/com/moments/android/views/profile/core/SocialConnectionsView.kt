@@ -333,7 +333,7 @@ fun SocialConnectionsScreen(
         }
         if (includesVisits) {
             if (isOwnProfile) {
-                (listViewModel as? ProfileViewModel)?.refreshVisits()
+                (listViewModel as? ProfileViewModel)?.refreshVisitsIfNeeded()
             } else {
                 visitsViewModel.fetchVisits()
             }

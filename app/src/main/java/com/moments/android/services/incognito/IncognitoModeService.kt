@@ -3,6 +3,7 @@ package com.moments.android.services.incognito
 import com.moments.android.BuildConfig
 import com.moments.android.debugscreenshots.ScreenshotMode
 import android.content.Context
+import android.text.format.DateUtils
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.moments.android.activities.IncognitoLiveUpdateNotificationHelper
@@ -105,6 +106,10 @@ object IncognitoModeService {
     private var countdownJob: Job? = null
     private var sessionExpectedEndTime: Date? = null
     private var lastKnownTimezoneIdentifier = TimeZone.getDefault().id
+    /** Último estado confirmado por el servidor, y de qué cuenta es. */
+    private var lastSync: Pair<String, Date>? = null
+    private var loadingUserId: String? = null
+    private const val STATE_LIFETIME_MS = 5 * 60 * 1_000L
 
     fun initialize(context: Context) {
         if (appContext == null) {
@@ -115,12 +120,36 @@ object IncognitoModeService {
         }
     }
 
-    fun loadState() {
-        scope.launch { perform(Action.GET) }
+    fun loadState() = refresh()
+
+    /**
+     * Se llama al volver a la app y cada vez que aparece el perfil: solo pregunta al
+     * servidor si el estado que tenemos ya no es reciente.
+     */
+    fun refresh() {
+        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        if (userId == null) {
+            _lastErrorState.value = LastErrorState.UNAUTHORIZED
+            return
+        }
+        if (loadingUserId == userId || hasRecentState(userId)) return
+        loadingUserId = userId
+        scope.launch {
+            try {
+                perform(Action.GET)
+            } finally {
+                if (loadingUserId == userId) loadingUserId = null
+            }
+        }
     }
 
-    fun refresh() {
-        scope.launch { perform(Action.GET) }
+    private fun hasRecentState(userId: String): Boolean {
+        val (syncedUserId, syncedAt) = lastSync ?: return false
+        val error = _lastErrorState.value
+        if (syncedUserId != userId || (error != null && error != LastErrorState.EXHAUSTED)) return false
+        // Los minutos se renuevan con el día.
+        return System.currentTimeMillis() - syncedAt.time in 0 until STATE_LIFETIME_MS &&
+            DateUtils.isToday(syncedAt.time)
     }
 
     fun activate() {
@@ -161,6 +190,8 @@ object IncognitoModeService {
         _dailyBudgetSeconds.value = 30 * 60
         sessionExpectedEndTime = null
         _lastErrorState.value = null
+        lastSync = null
+        loadingUserId = null
         prefs()?.edit()
             ?.remove(SharedPrefsKeys.MIRRORED_STATE)
             ?.remove(SharedPrefsKeys.MIRRORED_IS_ACTIVE)
@@ -185,6 +216,7 @@ object IncognitoModeService {
             val token = user.getIdToken(false).await().token ?: throw IllegalStateException("No token")
             val response = callBackend(action, token)
             apply(response.state)
+            lastSync = user.uid to Date()
 
             if (response.reason == "exhausted") {
                 _lastErrorState.value = LastErrorState.EXHAUSTED

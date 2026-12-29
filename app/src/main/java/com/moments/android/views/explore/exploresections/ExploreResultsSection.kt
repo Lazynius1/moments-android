@@ -46,8 +46,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -150,9 +150,11 @@ fun ExplorePagingFooter(isLoading: Boolean, failed: Boolean, hasMore: Boolean, o
             // Separación media del grid: menos que el bloque viejo de "Cargar más", sin pegarlo.
             .padding(top = 20.dp, bottom = 72.dp)
             .onGloballyPositioned { coords ->
-                val bounds = coords.boundsInWindow()
+                // Sin recortar: boundsInWindow() da un rectángulo a cero cuando el pie está
+                // fuera de pantalla, parecía visible y se pedían todas las páginas seguidas.
+                val top = coords.positionInWindow().y
                 val buffer = 160f
-                footerVisible = bounds.top < view.height + buffer && bounds.bottom > -buffer
+                footerVisible = top < view.height + buffer && top + coords.size.height > -buffer
             },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
