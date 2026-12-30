@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.5.0. -->
+<resources>
+    <string name="whats_new_title_150">Momentsの新機能！</string>
+    <string name="whats_new_subtitle_150">どのアプリからでも写真や動画をMomentsでシェアできます。</string>
+    <string name="whats_new_button_150">Moments 1.5.0を見てみる</string>
+    <string name="whats_new_note_closing_150">たくさんの瞬間をシェアしてくれてありがとう！2027年もよろしくね ✨</string>
+    <string name="whats_new_section_share_150">シェア</string>
+    <string name="whats_new_section_more_150">その他</string>
+    <string name="whats_new_share_150_title">Momentsでシェア</string>
+    <string name="whats_new_share_150_description">ギャラリーや他のアプリで「共有」をタップしてMomentsを選ぶだけ。Moment、ストーリーズ、メッセージにできます。</string>
+    <string name="whats_new_stable_150_title">さらに速く、安定</string>
+    <string name="whats_new_stable_150_description">待ち時間と予期しない終了を減らしました。</string>
+</resources>

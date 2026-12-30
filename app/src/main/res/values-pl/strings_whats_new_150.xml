@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.5.0. -->
+<resources>
+    <string name="whats_new_title_150">Nowości w Moments!</string>
+    <string name="whats_new_subtitle_150">Udostępniaj zdjęcia i filmy w Moments z dowolnej aplikacji.</string>
+    <string name="whats_new_button_150">Odkryj Moments 1.5.0</string>
+    <string name="whats_new_note_closing_150">Dzięki, że dzielisz się swoimi momentami! Szczęśliwego 2027 ✨</string>
+    <string name="whats_new_section_share_150">Udostępnianie</string>
+    <string name="whats_new_section_more_150">A także</string>
+    <string name="whats_new_share_150_title">Udostępnij w Moments</string>
+    <string name="whats_new_share_150_description">W galerii lub innej aplikacji stuknij Udostępnij i wybierz Moments: zrób z tego moment, relację lub wiadomość.</string>
+    <string name="whats_new_stable_150_title">Szybciej i stabilniej</string>
+    <string name="whats_new_stable_150_description">Mniej czekania i mniej nieoczekiwanych zamknięć.</string>
+</resources>

@@ -31,20 +31,28 @@ object WhatsNewPresentationCoordinator {
     @Volatile private var didPresentThisLaunch = false
     private var evaluationJob: Job? = null
     private var feedAppearAtMs: Long = 0L
+    /** Scope del feed mientras está visible; null si no lo está. */
+    private var feedScope: CoroutineScope? = null
 
     fun handleSplashFinished(context: Context) {
         val prefs = prefs(context)
         val current = currentVersion(context)
         // Primera install (sin key) o upgrade → mismas notas; no hay onboarding aparte.
-        if (!prefs.contains(KEY_LAST_VERSION)) {
-            isPending = true
-            return
+        isPending = if (!prefs.contains(KEY_LAST_VERSION)) {
+            true
+        } else {
+            (prefs.getString(KEY_LAST_VERSION, current) ?: current) != current
         }
-        val last = prefs.getString(KEY_LAST_VERSION, current) ?: current
-        isPending = last != current
+        // El feed suele aparecer bajo el splash, antes de saber si hay novedades pendientes.
+        feedScope?.let { startEvaluationIfNeeded(context, it) }
     }
 
     fun feedBecameActive(context: Context, scope: CoroutineScope) {
+        feedScope = scope
+        startEvaluationIfNeeded(context, scope)
+    }
+
+    private fun startEvaluationIfNeeded(context: Context, scope: CoroutineScope) {
         if (!isPending || didPresentThisLaunch) return
         if (FirebaseAuth.getInstance().currentUser == null) return
         feedAppearAtMs = System.currentTimeMillis()
@@ -66,6 +74,7 @@ object WhatsNewPresentationCoordinator {
     }
 
     fun feedBecameInactive() {
+        feedScope = null
         evaluationJob?.cancel()
         evaluationJob = null
     }
@@ -110,5 +119,5 @@ object WhatsNewPresentationCoordinator {
             context.packageManager.getPackageInfo(context.packageName, 0)
         }
         info.versionName
-    }.getOrNull() ?: "1.4.0"
+    }.getOrNull() ?: "1.5.0"
 }

@@ -20,11 +20,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bolt
-import androidx.compose.material.icons.filled.Feedback
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -74,27 +71,19 @@ fun WhatsNewView(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     val locale = LocalConfiguration.current.locales[0]
     var appearAnimation by remember { mutableStateOf(reduceMotion) }
 
-    // Novedades 1.4.0: resumen anual, audio de historias y mejoras de ajustes/chats.
+    // Novedades 1.5.0: compartir desde otras apps y estabilidad.
     val sections = remember {
         listOf(
             WhatsNewSection(
-                title = R.string.whats_new_section_year_140,
+                title = R.string.whats_new_section_share_150,
                 features = listOf(
-                    WhatsNewFeature(R.string.whats_new_year_recap_140_title, R.string.whats_new_year_recap_140_description, Icons.Default.AutoAwesome),
+                    WhatsNewFeature(R.string.whats_new_share_150_title, R.string.whats_new_share_150_description, Icons.Default.Share),
                 ),
             ),
             WhatsNewSection(
-                title = R.string.whats_new_section_discover_140,
+                title = R.string.whats_new_section_more_150,
                 features = listOf(
-                    WhatsNewFeature(R.string.whats_new_same_audio_140_title, R.string.whats_new_same_audio_140_description, Icons.Default.Headphones),
-                ),
-            ),
-            WhatsNewSection(
-                title = R.string.whats_new_section_more_140,
-                features = listOf(
-                    WhatsNewFeature(R.string.whats_new_feedback_140_title, R.string.whats_new_feedback_140_description, Icons.Default.Feedback),
-                    WhatsNewFeature(R.string.whats_new_all_chats_140_title, R.string.whats_new_all_chats_140_description, Icons.Default.Forum),
-                    WhatsNewFeature(R.string.whats_new_fluid_140_title, R.string.whats_new_fluid_140_description, Icons.Default.Bolt),
+                    WhatsNewFeature(R.string.whats_new_stable_150_title, R.string.whats_new_stable_150_description, Icons.Default.Bolt),
                 ),
             ),
         )
@@ -152,13 +141,13 @@ fun WhatsNewView(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        stringResource(R.string.whats_new_title_140),
+                        stringResource(R.string.whats_new_title_150),
                         color = colors.primary,
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
-                        stringResource(R.string.whats_new_subtitle_140),
+                        stringResource(R.string.whats_new_subtitle_150),
                         color = colors.secondary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
@@ -195,7 +184,7 @@ fun WhatsNewView(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
             }
 
             Text(
-                stringResource(R.string.whats_new_note_closing_140),
+                stringResource(R.string.whats_new_note_closing_150),
                 color = colors.secondary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
@@ -219,7 +208,7 @@ fun WhatsNewView(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    stringResource(R.string.whats_new_button_140),
+                    stringResource(R.string.whats_new_button_150),
                     color = colors.primary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,

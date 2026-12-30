@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.5.0. -->
+<resources>
+    <string name="whats_new_title_150">Moments\'ta yeni neler var!</string>
+    <string name="whats_new_subtitle_150">Fotoğraf ve videoları herhangi bir uygulamadan Moments\'ta paylaş.</string>
+    <string name="whats_new_button_150">Moments 1.5.0\'ı keşfet</string>
+    <string name="whats_new_note_closing_150">Anlarını paylaştığın için teşekkürler! Mutlu 2027 ✨</string>
+    <string name="whats_new_section_share_150">Paylaş</string>
+    <string name="whats_new_section_more_150">Ve dahası</string>
+    <string name="whats_new_share_150_title">Moments\'ta paylaş</string>
+    <string name="whats_new_share_150_description">Galerinde veya başka bir uygulamada Paylaş\'a dokunup Moments\'ı seç: bir moment, hikâye veya mesaja dönüştür.</string>
+    <string name="whats_new_stable_150_title">Daha hızlı ve kararlı</string>
+    <string name="whats_new_stable_150_description">Daha az bekleme, daha az beklenmedik kapanma.</string>
+</resources>

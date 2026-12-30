@@ -1,0 +1,80 @@
+<es-ES>
+• Compartir en Moments — En tu galería o en otra app, toca Compartir y elige Moments: conviértelo en un momento, una historia o un mensaje.
+
+• Más rápido y estable — Menos esperas y menos cierres inesperados.
+</es-ES>
+<ca>
+• Compartir a Moments — A la galeria o en una altra app, toca Compartir i tria Moments: converteix-ho en un moment, una història o un missatge.
+
+• Més ràpid i estable — Menys esperes i menys tancaments inesperats.
+</ca>
+<en-US>
+• Share to Moments — In your gallery or another app, tap Share and choose Moments: turn it into a moment, a story or a message.
+
+• Faster and more stable — Less waiting and fewer unexpected crashes.
+</en-US>
+<de-DE>
+• In Moments teilen — Tippe in deiner Galerie oder einer anderen App auf „Teilen“ und wähle Moments: Mach daraus einen Moment, eine Story oder eine Nachricht.
+
+• Schneller und stabiler — Weniger Warten und weniger unerwartete Abstürze.
+</de-DE>
+<fr-FR>
+• Partager sur Moments — Dans votre galerie ou une autre app, touchez Partager et choisissez Moments : faites-en un moment, une story ou un message.
+
+• Plus rapide et plus stable — Moins d'attente et moins de fermetures inattendues.
+</fr-FR>
+<it-IT>
+• Condividi su Moments — Nella galleria o in un'altra app, tocca Condividi e scegli Moments: trasformalo in un momento, una storia o un messaggio.
+
+• Più veloce e stabile — Meno attese e meno chiusure impreviste.
+</it-IT>
+<nl-NL>
+• Delen in Moments — Tik in je galerij of een andere app op Delen en kies Moments: maak er een moment, een verhaal of een bericht van.
+
+• Sneller en stabieler — Minder wachten en minder onverwachte crashes.
+</nl-NL>
+<pl-PL>
+• Udostępnij w Moments — W galerii lub innej aplikacji stuknij Udostępnij i wybierz Moments: zrób z tego moment, relację lub wiadomość.
+
+• Szybciej i stabilniej — Mniej czekania i mniej nieoczekiwanych zamknięć.
+</pl-PL>
+<pt-BR>
+• Compartilhar no Moments — Na galeria ou em outro app, toque em Compartilhar e escolha Moments: transforme em um momento, um story ou uma mensagem.
+
+• Mais rápido e estável — Menos espera e menos fechamentos inesperados.
+</pt-BR>
+<pt-PT>
+• Partilhar no Moments — Na galeria ou noutra app, toca em Partilhar e escolhe Moments: transforma-o num momento, numa história ou numa mensagem.
+
+• Mais rápido e estável — Menos espera e menos encerramentos inesperados.
+</pt-PT>
+<tr-TR>
+• Moments'ta paylaş — Galerinde veya başka bir uygulamada Paylaş'a dokunup Moments'ı seç: bir moment, hikâye veya mesaja dönüştür.
+
+• Daha hızlı ve kararlı — Daha az bekleme, daha az beklenmedik kapanma.
+</tr-TR>
+<hi-IN>
+• Moments पर शेयर करें — गैलरी या किसी दूसरे ऐप में शेयर पर टैप करें और Moments चुनें: उसे मोमेंट, स्टोरी या मैसेज बनाएं।
+
+• ज़्यादा तेज़ और स्थिर — कम इंतज़ार और ऐप का अचानक बंद होना कम।
+</hi-IN>
+<id>
+• Bagikan ke Moments — Di galeri atau aplikasi lain, ketuk Bagikan lalu pilih Moments: jadikan moment, story, atau pesan.
+
+• Lebih cepat dan stabil — Lebih sedikit menunggu dan lebih jarang tertutup tiba-tiba.
+</id>
+<ja-JP>
+• Momentsでシェア — ギャラリーや他のアプリで「共有」をタップしてMomentsを選ぶだけ。Moment、ストーリーズ、メッセージにできます。
+
+• さらに速く、安定 — 待ち時間と予期しない終了を減らしました。
+</ja-JP>
+<ko-KR>
+• Moments에 공유 — 갤러리나 다른 앱에서 공유를 누르고 Moments를 선택하세요. 모먼트, 스토리, 메시지로 만들 수 있어요.
+
+• 더 빠르고 안정적으로 — 기다림과 예기치 않은 종료를 줄였어요.
+</ko-KR>
+<zh-TW>
+• 分享到 Moments — 在相簿或其他 App 中點一下「分享」並選擇 Moments，就能變成 Moment、限時動態或訊息。
+
+• 更快、更穩定 — 減少等待，也減少意外關閉。
+</zh-TW>

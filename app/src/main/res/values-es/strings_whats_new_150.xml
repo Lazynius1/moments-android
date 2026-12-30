@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.5.0. -->
+<resources>
+    <string name="whats_new_title_150">¡Novedades en Moments!</string>
+    <string name="whats_new_subtitle_150">Comparte fotos y vídeos en Moments desde cualquier app.</string>
+    <string name="whats_new_button_150">Explorar Moments 1.5.0</string>
+    <string name="whats_new_note_closing_150">¡Gracias por compartir tus momentos! Feliz 2027 ✨</string>
+    <string name="whats_new_section_share_150">Comparte</string>
+    <string name="whats_new_section_more_150">Y más</string>
+    <string name="whats_new_share_150_title">Compartir en Moments</string>
+    <string name="whats_new_share_150_description">En tu galería o en otra app, toca Compartir y elige Moments: conviértelo en un momento, una historia o un mensaje.</string>
+    <string name="whats_new_stable_150_title">Más rápido y estable</string>
+    <string name="whats_new_stable_150_description">Menos esperas y menos cierres inesperados.</string>
+</resources>
