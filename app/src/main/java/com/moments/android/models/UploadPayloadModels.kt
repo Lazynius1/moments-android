@@ -120,6 +120,7 @@ data class MomentUploadPayload(
     /** Etiqueta de contenido generado con IA. */
     val aiGenerated: Boolean = false,
     val aiLabelSource: String? = null,
+    val textMoment: TextMomentContent? = null,
 )
 
 data class StoryUploadPayload(
@@ -201,6 +202,7 @@ object UploadPayloadDecoder {
         }
         MomentUploadPayload(
             plannedMomentId = json.optString("plannedMomentId").takeIf { json.has("plannedMomentId") && !json.isNull("plannedMomentId") },
+            textMoment = TextMomentContent.fromJson(json.optJSONObject("textMoment")),
             userId = json.optString("userId").takeIf { json.has("userId") && !json.isNull("userId") },
             content = json.getString("content"),
             mediaPaths = mediaPaths,
@@ -292,6 +294,7 @@ object UploadPayloadDecoder {
         payload.plannedMomentId?.let { json.put("plannedMomentId", it) }
         payload.userId?.let { json.put("userId", it) }
         json.put("content", payload.content)
+        payload.textMoment?.let { json.put("textMoment", it.toJson()) }
         json.put(
             "mediaPaths",
             JSONArray().apply {

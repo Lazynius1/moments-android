@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PriorityHigh
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -353,6 +354,7 @@ private fun UploadCluster(
                 status = status,
                 errorMessage = errorMessage,
                 thumb = thumb,
+                isText = moment.textMoment != null,
                 renderedProgress = renderedProgress,
                 colors = colors,
                 gradient = gradient,
@@ -567,6 +569,7 @@ private fun ExpandedPanel(
     status: UploadStatus,
     errorMessage: String?,
     thumb: android.graphics.Bitmap?,
+    isText: Boolean,
     renderedProgress: Double,
     colors: OverlayColors,
     gradient: Brush,
@@ -575,7 +578,7 @@ private fun ExpandedPanel(
     onCancel: () -> Unit,
 ) {
     val title = content.ifBlank { stringResource(R.string.feed_uploading_new_moment) }
-    val detail = detailText(status, mediaCount, currentIndex, errorMessage)
+    val detail = detailText(status, mediaCount, currentIndex, errorMessage, isText)
     val label = statusLabel(status)
 
     Row(
@@ -595,7 +598,7 @@ private fun ExpandedPanel(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ThumbnailView(thumb, mediaCount, currentIndex, colors)
+        ThumbnailView(thumb, isText, mediaCount, currentIndex, colors)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 title,
@@ -624,6 +627,7 @@ private fun ExpandedPanel(
 @Composable
 private fun ThumbnailView(
     thumb: android.graphics.Bitmap?,
+    isText: Boolean,
     mediaCount: Int,
     currentIndex: Int,
     colors: OverlayColors,
@@ -645,7 +649,7 @@ private fun ThumbnailView(
                 )
             } else {
                 Icon(
-                    Icons.Outlined.Image,
+                    if (isText) Icons.AutoMirrored.Outlined.Notes else Icons.Outlined.Image,
                     contentDescription = null,
                     tint = colors.iconMuted,
                     modifier = Modifier.size(14.dp),
@@ -739,6 +743,7 @@ private fun detailText(
     mediaCount: Int,
     currentIndex: Int,
     errorMessage: String?,
+    isText: Boolean,
 ): String {
     val fileDetail = stringResource(R.string.feed_uploading_files, mediaCount)
     return when (status) {
@@ -749,7 +754,7 @@ private fun detailText(
             if (mediaCount > 1) {
                 "$statusTxt · ${currentIndex + 1}/$mediaCount · $fileDetail"
             } else {
-                "$statusTxt · $fileDetail"
+                if (isText) statusTxt else "$statusTxt · $fileDetail"
             }
         }
         UploadStatus.Processing -> stringResource(R.string.feed_uploading_creating)

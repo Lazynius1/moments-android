@@ -385,6 +385,7 @@ suspend fun FirestoreService.createMomentWithCustomList(
     momentId: String? = null,
     aiGenerated: Boolean = false,
     aiLabelSource: String? = null,
+    textMoment: TextMomentContent? = null,
 ): String = createMomentDocument(
     userId, content, mediaItems, taggedUsers, mentionedUsers, location,
     locationCoordinate, ContentAudience.CUSTOM_LIST.raw, customListId, aspectRatio,
@@ -392,6 +393,7 @@ suspend fun FirestoreService.createMomentWithCustomList(
     includeMapVisibility = true,
     aiGenerated = aiGenerated,
     aiLabelSource = aiLabelSource,
+    textMoment = textMoment,
 )
 
 /** createMomentWithVisibility / CustomList iOS: `setData` con ID + `mapVisibility`. */

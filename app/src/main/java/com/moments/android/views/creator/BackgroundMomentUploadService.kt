@@ -1,5 +1,10 @@
 package com.moments.android.views.creator
 
+import java.io.IOException
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.flow.first
+import com.moments.android.services.network.NetworkMonitor
+import com.moments.android.models.TextMomentContent
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -103,6 +108,8 @@ class UploadingMoment(
     /** Etiqueta IA: "creator" | "metadata"; solo si aiGenerated. */
     val aiGenerated: Boolean = false,
     val aiLabelSource: String? = null,
+    /** Momento de texto: sin medios, solo se escribe el documento. */
+    val textMoment: TextMomentContent? = null,
     tempId: String? = null,
     plannedMomentId: String? = null,
 ) : PendingPublication {
@@ -228,10 +235,11 @@ object BackgroundMomentUploadService {
         plannedMomentId: String? = null,
         aiGenerated: Boolean = false,
         aiLabelSource: String? = null,
+        textMoment: TextMomentContent? = null,
     ): UploadingMoment? {
         val ctx = appContext ?: return null
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return null
-        if (mediaItems.isEmpty()) return null
+        if (mediaItems.isEmpty() && textMoment == null) return null
 
         pauseFeedListeners()
 
@@ -254,6 +262,7 @@ object BackgroundMomentUploadService {
             hiddenLayers = hiddenLayers.orEmpty(),
             aiGenerated = aiGenerated,
             aiLabelSource = if (aiGenerated) aiLabelSource else null,
+            textMoment = textMoment,
             tempId = recoveryActionId,
             plannedMomentId = plannedMomentId,
         )
@@ -307,6 +316,8 @@ object BackgroundMomentUploadService {
                 uploadingMoment.momentId = uploadingMoment.plannedMomentId
             }
 
+            // Los archivos ya esperan a la red al subir; un texto solo escribe en Firestore.
+            if (uploadingMoment.textMoment != null) waitForConnection()
             val mediaUrls = uploadMediaFiles(uploadingMoment)
             updateProgress(uploadingMoment, 0.8, UploadStatus.Processing)
             val momentId = createMomentInFirestore(uploadingMoment, mediaUrls)
@@ -349,6 +360,12 @@ object BackgroundMomentUploadService {
                 it.status == UploadStatus.Uploading ||
                 it.status == UploadStatus.Processing
         }
+    }
+
+    /** Mismo margen que da Storage a una subida; después queda en la cola hasta que vuelva la conexión. */
+    private suspend fun waitForConnection() {
+        val connected = withTimeoutOrNull(600_000) { NetworkMonitor.isConnectedFlow.first { it } }
+        if (connected == null) throw IOException(appContext?.getString(R.string.auth_error_network))
     }
 
     private fun notifyTaggedAndMentioned(uploadingMoment: UploadingMoment, momentId: String) {
@@ -590,6 +607,7 @@ object BackgroundMomentUploadService {
                 momentId = uploadingMoment.plannedMomentId,
                 aiGenerated = uploadingMoment.aiGenerated,
                 aiLabelSource = uploadingMoment.aiLabelSource,
+                textMoment = uploadingMoment.textMoment,
             )
         } else {
             firestoreService.createMomentWithVisibility(
@@ -611,6 +629,7 @@ object BackgroundMomentUploadService {
                 momentId = uploadingMoment.plannedMomentId,
                 aiGenerated = uploadingMoment.aiGenerated,
                 aiLabelSource = uploadingMoment.aiLabelSource,
+                textMoment = uploadingMoment.textMoment,
             )
         }
     }
@@ -799,7 +818,7 @@ object BackgroundMomentUploadService {
         val cachedMedia = uploadingMoment.mediaItems.map { media ->
             saveMediaToDisk(ctx, media, uploadingMoment.tempId)
         }
-        if (cachedMedia.isEmpty()) error("No media persisted")
+        if (cachedMedia.isEmpty() && uploadingMoment.textMoment == null) error("No media persisted")
 
         val cachedHiddenLayers = uploadingMoment.hiddenLayers.map { layer ->
             saveHiddenLayerToDisk(ctx, layer, uploadingMoment.tempId)
@@ -825,6 +844,7 @@ object BackgroundMomentUploadService {
             hiddenLayers = cachedHiddenLayers.takeIf { it.isNotEmpty() },
             aiGenerated = uploadingMoment.aiGenerated,
             aiLabelSource = uploadingMoment.aiLabelSource,
+            textMoment = uploadingMoment.textMoment,
         )
         val action = CachedAction(
             id = uploadingMoment.tempId,
@@ -958,13 +978,18 @@ object BackgroundMomentUploadService {
                     moment.status == UploadStatus.Processing
                 active &&
                     moment.content == payload.content &&
-                    moment.audienceSetting == payload.audienceSetting
+                    moment.audienceSetting == payload.audienceSetting &&
+                    moment.textMoment == payload.textMoment
             }
             if (alreadyUploading) {
                 LocalPersistenceService.updateActionStatusAsync(
                     action.id,
                     CachedAction.ActionStatus.PENDING,
                 )
+                // Un texto que se quedó sin conexión sale solo en cuanto vuelve.
+                withContext(Dispatchers.Main.immediate) {
+                    uploadingMoments.firstOrNull { it.tempId == action.id && it.textMoment != null }?.let(::retryUpload)
+                }
                 return
             }
 
@@ -998,7 +1023,7 @@ object BackgroundMomentUploadService {
                 )
             }
 
-            if (mediaItems.isEmpty()) {
+            if (mediaItems.isEmpty() && payload.textMoment == null) {
                 LocalPersistenceService.updateActionStatusAsync(
                     action.id,
                     CachedAction.ActionStatus.FAILED,
@@ -1067,6 +1092,7 @@ object BackgroundMomentUploadService {
                     plannedMomentId = payload.plannedMomentId,
                     aiGenerated = payload.aiGenerated,
                     aiLabelSource = payload.aiLabelSource,
+                    textMoment = payload.textMoment,
                 )
             }
         } catch (e: Exception) {

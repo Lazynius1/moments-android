@@ -31,20 +31,16 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,18 +61,13 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.firebase.auth.FirebaseAuth
 import com.moments.android.R
-import com.moments.android.coordinators.CoordinatorNavigationEvent
-import com.moments.android.coordinators.NavigationEventBus
 import com.moments.android.extensions.MomentsChromeGlass
 import com.moments.android.extensions.momentsChromeGlass
 import com.moments.android.views.creator.audienceselector.ContentAudience
-import com.moments.android.services.firestore.FirestoreService
-import com.moments.android.services.firestore.createMomentWithVisibility
-import com.moments.android.services.network.NetworkMonitor
 import com.moments.android.utilities.HapticManager
 import com.moments.android.views.components.AudienceIconView
+import com.moments.android.views.creator.BackgroundMomentUploadService
 import com.moments.android.views.creator.audienceselector.AudienceSelectionView
 import com.moments.android.views.creator.audienceselector.contentAudienceTitle
 import com.moments.android.views.creator.components.TextMomentColor
@@ -84,8 +75,6 @@ import com.moments.android.views.creator.components.TextMomentDraft
 import com.moments.android.views.creator.components.TextMomentFont
 import com.moments.android.views.feed.moments.HiddenTextView
 import com.moments.android.views.shared.MomentsModalSheet
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.launch
 
 private val EditorFontSize = 28.dp
 
@@ -103,7 +92,6 @@ fun TextMomentComposerView(
     val canvas = if (isDark) Color(0xFF0B1215) else Color(0xFFFAF9F6)
     val content = MomentsChromeGlass.contentColor(isDark)
     val secondary = content.copy(alpha = 0.6f)
-    val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
 
@@ -115,8 +103,6 @@ fun TextMomentComposerView(
     var selectedListName by remember { mutableStateOf<String?>(null) }
     var customSelectedUsers by remember { mutableStateOf<List<String>>(emptyList()) }
     var showsAudience by remember { mutableStateOf(false) }
-    var isPublishing by remember { mutableStateOf(false) }
-    var publishFailed by remember { mutableStateOf(false) }
 
     val showsInk = draft.isHidden && !isEditing && draft.trimmedText.isNotEmpty()
     val remaining = draft.characterLimit - draft.text.length
@@ -153,41 +139,25 @@ fun TextMomentComposerView(
     }
 
     fun publish() {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
-        if (!draft.canPublish || isPublishing) return
+        if (!draft.canPublish) return
         focusManager.clearFocus()
-        // Sin conexión la escritura se quedaría esperando sin avisar.
-        if (!NetworkMonitor.isConnected) {
+        // Misma cola que los momentos con foto: sin conexión se guarda y sale al volver.
+        val uploading = BackgroundMomentUploadService.uploadMoment(
+            content = "",
+            mediaItems = emptyList(),
+            audienceSetting = audience.raw,
+            customViewers = customSelectedUsers.takeIf { audience == ContentAudience.CUSTOM },
+            customListId = selectedListId.takeIf { audience == ContentAudience.CUSTOM_LIST },
+            aspectRatio = "1:1",
+            textMoment = draft.content,
+        )
+        if (uploading == null) {
             HapticManager.shared.warning()
-            publishFailed = true
             return
         }
-        isPublishing = true
-        scope.launch {
-            try {
-                FirestoreService.shared.createMomentWithVisibility(
-                    userId = userId,
-                    content = "",
-                    mediaItems = emptyList(),
-                    audience = audience,
-                    customViewers = customSelectedUsers.takeIf { audience == ContentAudience.CUSTOM },
-                    selectedListId = selectedListId.takeIf { audience == ContentAudience.CUSTOM_LIST },
-                    aspectRatio = "1:1",
-                    textMoment = draft.content,
-                )
-                HapticManager.shared.success()
-                onDraftChange(TextMomentDraft())
-                onDismiss()
-                NavigationEventBus.emit(CoordinatorNavigationEvent.ReturnToFeedAfterMomentPublish)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                HapticManager.shared.warning()
-                publishFailed = true
-            } finally {
-                isPublishing = false
-            }
-        }
+        HapticManager.shared.success()
+        onDraftChange(TextMomentDraft())
+        onDismiss()
     }
 
     Column(modifier.fillMaxSize().background(canvas).imePadding()) {
@@ -215,7 +185,6 @@ fun TextMomentComposerView(
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                        enabled = !isPublishing,
                     ) {
                         focusManager.clearFocus()
                         showsAudience = true
@@ -241,22 +210,18 @@ fun TextMomentComposerView(
                 Modifier
                     .alpha(if (draft.canPublish) 1f else 0.45f)
                     .momentsChromeGlass(CircleShape, interactive = true)
-                    .clickable(enabled = draft.canPublish && !isPublishing) { publish() }
+                    .clickable(enabled = draft.canPublish) { publish() }
                     .defaultMinSize(minWidth = 40.dp, minHeight = 40.dp)
                     .padding(horizontal = 16.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                if (isPublishing) {
-                    CircularProgressIndicator(Modifier.size(18.dp), color = content, strokeWidth = 2.dp)
-                } else {
-                    Text(
-                        stringResource(R.string.creator_publish),
-                        color = content,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                    )
-                }
+                Text(
+                    stringResource(R.string.creator_publish),
+                    color = content,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                )
             }
         }
 
@@ -274,7 +239,6 @@ fun TextMomentComposerView(
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
-                            enabled = !isPublishing,
                         ) {
                             isEditing = true
                             wantsFocus = true
@@ -303,7 +267,6 @@ fun TextMomentComposerView(
                 BasicTextField(
                     value = draft.text,
                     onValueChange = { onDraftChange(draft.copy(text = it)) },
-                    enabled = !isPublishing,
                     textStyle = style,
                     cursorBrush = SolidColor(tint),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
@@ -453,16 +416,5 @@ fun TextMomentComposerView(
                 modifier = Modifier.fillMaxWidth().weight(1f),
             )
         }
-    }
-
-    if (publishFailed) {
-        AlertDialog(
-            onDismissRequest = { publishFailed = false },
-            title = { Text(stringResource(R.string.common_error)) },
-            text = { Text(stringResource(R.string.auth_error_network)) },
-            confirmButton = {
-                TextButton(onClick = { publishFailed = false }) { Text(stringResource(R.string.common_ok)) }
-            },
-        )
     }
 }
