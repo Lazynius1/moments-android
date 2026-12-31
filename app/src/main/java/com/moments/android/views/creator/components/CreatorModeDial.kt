@@ -41,7 +41,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.moments.android.BuildConfig
 import com.moments.android.R
 import com.moments.android.extensions.MomentsChromeGlass
 import com.moments.android.extensions.momentsChromeGlass
@@ -59,7 +58,7 @@ enum class CreatorMode(@StringRes val title: Int, val flow: CreatorFlow) {
     ;
 
     companion object {
-        val available: List<CreatorMode> = if (BuildConfig.DEBUG) entries else listOf(MOMENT, STORY)
+        val available: List<CreatorMode> = entries
 
         /** Modo de las pantallas iniciales; null una vez dentro de un editor. */
         fun from(flow: CreatorFlow): CreatorMode? = entries.firstOrNull { it.flow == flow }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.6.0. -->
+<resources>
+    <string name="whats_new_title_160">Nieuw in Moments!</string>
+    <string name="whats_new_subtitle_160">Schrijf tekstmomenten, zichtbaar of verborgen.</string>
+    <string name="whats_new_button_160">Ontdek Moments 1.6.0</string>
+    <string name="whats_new_note_closing_160">Bedankt voor het delen van je momenten! Gelukkig 2027 ✨</string>
+    <string name="whats_new_section_text_160">Tekstmomenten</string>
+    <string name="whats_new_section_share_160">Delen</string>
+    <string name="whats_new_section_more_160">En verder</string>
+    <string name="whats_new_text_160_title">Plaats alleen tekst</string>
+    <string name="whats_new_text_160_description">Schrijf wat je wilt en kies het lettertype en de kleur.</string>
+    <string name="whats_new_hidden_text_160_title">Verborgen tekst</string>
+    <string name="whats_new_hidden_text_160_description">Dek hem af en je kunt hem alleen lezen door er met je vinger overheen te gaan.</string>
+    <string name="whats_new_share_160_title">Delen in Moments</string>
+    <string name="whats_new_share_160_description">Tik in je galerij of een andere app op Delen en kies Moments: maak er een moment, een verhaal of een bericht van.</string>
+    <string name="whats_new_stable_160_title">Sneller en stabieler</string>
+    <string name="whats_new_stable_160_description">Minder wachten en minder onverwachte crashes.</string>
+</resources>

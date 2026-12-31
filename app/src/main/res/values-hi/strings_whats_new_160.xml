@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.6.0. -->
+<resources>
+    <string name="whats_new_title_160">Moments में नया क्या है!</string>
+    <string name="whats_new_subtitle_160">दिखने वाले या छिपे हुए टेक्स्ट मोमेंट लिखें।</string>
+    <string name="whats_new_button_160">Moments 1.6.0 देखें</string>
+    <string name="whats_new_note_closing_160">अपने पल शेयर करने के लिए शुक्रिया! 2027 मुबारक ✨</string>
+    <string name="whats_new_section_text_160">टेक्स्ट मोमेंट</string>
+    <string name="whats_new_section_share_160">शेयर करें</string>
+    <string name="whats_new_section_more_160">और भी</string>
+    <string name="whats_new_text_160_title">सिर्फ़ टेक्स्ट पोस्ट करें</string>
+    <string name="whats_new_text_160_description">जो चाहें लिखें, फ़ॉन्ट और रंग चुनें।</string>
+    <string name="whats_new_hidden_text_160_title">छिपा हुआ टेक्स्ट</string>
+    <string name="whats_new_hidden_text_160_description">इसे ढक दें, फिर इसे सिर्फ़ उंगली फिराकर ही पढ़ा जा सकेगा।</string>
+    <string name="whats_new_share_160_title">Moments पर शेयर करें</string>
+    <string name="whats_new_share_160_description">गैलरी या किसी दूसरे ऐप में शेयर पर टैप करें और Moments चुनें: उसे मोमेंट, स्टोरी या मैसेज बनाएं।</string>
+    <string name="whats_new_stable_160_title">ज़्यादा तेज़ और स्थिर</string>
+    <string name="whats_new_stable_160_description">कम इंतज़ार और ऐप का अचानक बंद होना कम।</string>
+</resources>

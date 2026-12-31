@@ -3,6 +3,7 @@ package com.moments.android.views.feed.moments
 import android.graphics.Bitmap
 import android.graphics.BlurMaskFilter
 import android.graphics.Paint
+import android.os.Build
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Spacer
@@ -86,7 +87,8 @@ fun HiddenTextView(
         LaunchedEffect(Unit) {
             while (true) {
                 withFrameMillis { inkTime = it }
-                delay(8)
+                // Entre 45 y 60 por segundo, también en pantallas más rápidas: se mueve menos de un píxel cada vez.
+                delay(12)
             }
         }
     }
@@ -140,8 +142,9 @@ fun HiddenTextView(
                 // Sin la tinta lista no se dibuja nada: el texto nunca asoma.
                 val result = layout ?: return@drawWithContent
                 // Aire alrededor del texto para que la tinta no se corte en los bordes.
-                val margin = fontSize.toPx() * 0.6f
-                val area = Rect(-margin, -margin, size.width + margin, size.height + margin)
+                // En píxeles enteros: la capa y la máscara acaban justo en el mismo sitio.
+                val margin = ceil(fontSize.toPx() * 0.6f)
+                val area = Rect(-margin, -margin, ceil(size.width) + margin, ceil(size.height) + margin)
                 val mask = ink.mask(result, area, fontSize.toPx() * 0.36f)
 
                 drawIntoCanvas { canvas ->
@@ -150,7 +153,7 @@ fun HiddenTextView(
                     drawImage(
                         mask,
                         dstOffset = IntOffset(area.left.roundToInt(), area.top.roundToInt()),
-                        dstSize = IntSize(ceil(area.width).toInt(), ceil(area.height).toInt()),
+                        dstSize = IntSize(area.width.roundToInt(), area.height.roundToInt()),
                         blendMode = BlendMode.DstIn,
                     )
                     if (lens.isRunning) {
@@ -312,13 +315,24 @@ fun HiddenTextDust(text: String, color: TextMomentColor, modifier: Modifier = Mo
  * cada una en su dirección, y enseguida renacen en otro sitio.
  */
 private class HiddenTextInk {
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeCap = Paint.Cap.SQUARE
-    }
-    private val points = Array(OPACITY_LEVELS * SIZE_LEVELS) { FloatArray(256) }
-    private val used = IntArray(OPACITY_LEVELS * SIZE_LEVELS)
+    private val paint = Paint()
     private var randomState = 0L
+    private var motesWidth = 0f
+    private var motesHeight = 0f
+    private var lifetimes = DoubleArray(0)
+    private var phases = DoubleArray(0)
+    private var cycles = LongArray(0)
+    private var startX = FloatArray(0)
+    private var startY = FloatArray(0)
+    private var travelX = FloatArray(0)
+    private var travelY = FloatArray(0)
+    private var brightness = FloatArray(0)
+    private var diameters = FloatArray(0)
+
+    /** Un cuadradito por mota: cuatro esquinas con su color y dos triángulos. */
+    private var corners = FloatArray(0)
+    private var shades = IntArray(0)
+    private var triangles = ShortArray(0)
     private var maskSource: TextLayoutResult? = null
     private var mask: ImageBitmap? = null
 
@@ -329,43 +343,98 @@ private class HiddenTextInk {
         val height = area.height / unit
         val time = millis / 1000.0
         val count = (width * height / 16).toInt().coerceIn(0, MAX_DOTS)
-        used.fill(0)
+        prepareMotes(count, width, height)
+        val rgb = color.toArgb() and 0xFFFFFF
+        val fullAlpha = color.alpha * 255
+        for (index in 0 until count) {
+            val age = time / lifetimes[index] + phases[index]
+            val cycle = floor(age)
+            val progress = (age - cycle).toFloat()
+            // Al apagarse vuelve a nacer en otro sitio y con otro rumbo.
+            if (cycles[index] != cycle.toLong()) spawn(index, cycle.toLong(), width, height)
+
+            val x = area.left + (startX[index] + travelX[index] * progress) * unit
+            val y = area.top + (startY[index] + travelY[index] * progress) * unit
+            val half = diameters[index] * unit / 2
+            val corner = index * 8
+            corners[corner] = x - half
+            corners[corner + 1] = y - half
+            corners[corner + 2] = x + half
+            corners[corner + 3] = y - half
+            corners[corner + 4] = x + half
+            corners[corner + 5] = y + half
+            corners[corner + 6] = x - half
+            corners[corner + 7] = y + half
+            val opacity = brightness[index] * min(1f, (1f - progress) / 0.25f)
+            val shade = ((fullAlpha * opacity).toInt() shl 24) or rgb
+            shades[index * 4] = shade
+            shades[index * 4 + 1] = shade
+            shades[index * 4 + 2] = shade
+            shades[index * 4 + 3] = shade
+        }
+        drawIntoCanvas { canvas -> drawMotes(canvas.nativeCanvas, count) }
+    }
+
+    private fun drawMotes(canvas: android.graphics.Canvas, count: Int) {
+        // Todas en una sola tanda: de una en una gastan varias veces más.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            canvas.drawVertices(
+                android.graphics.Canvas.VertexMode.TRIANGLES,
+                count * 8, corners, 0,
+                null, 0,
+                shades, 0,
+                triangles, 0, count * 6,
+                paint,
+            )
+            return
+        }
+        for (index in 0 until count) {
+            val corner = index * 8
+            paint.color = shades[index * 4]
+            canvas.drawRect(corners[corner], corners[corner + 1], corners[corner + 4], corners[corner + 5], paint)
+        }
+    }
+
+    /** Lo que no cambia mientras el cuadro tenga el mismo tamaño. */
+    private fun prepareMotes(count: Int, width: Float, height: Float) {
+        if (lifetimes.size == count && motesWidth == width && motesHeight == height) return
+        motesWidth = width
+        motesHeight = height
+        lifetimes = DoubleArray(count)
+        phases = DoubleArray(count)
+        cycles = LongArray(count) { Long.MIN_VALUE }
+        startX = FloatArray(count)
+        startY = FloatArray(count)
+        travelX = FloatArray(count)
+        travelY = FloatArray(count)
+        brightness = FloatArray(count)
+        diameters = FloatArray(count)
+        corners = FloatArray(count * 8)
+        shades = IntArray(count * 4)
+        triangles = ShortArray(count * 6) { (it / 6 * 4 + QUAD[it % 6]).toShort() }
         for (index in 0 until count) {
             randomState = index * GOLDEN
-            val lifetime = 0.3 + 0.35 * random()
-            val age = time / lifetime + random()
-            val cycle = floor(age)
-            val progress = age - cycle
-
-            // Al apagarse vuelve a nacer en otro sitio y con otro rumbo.
-            randomState = randomState xor (cycle.toLong() * CYCLE_SALT)
-            val x = random() * width
-            val y = random() * height
-            val angle = random() * 2 * PI
-            val distance = (12 + 5 * random()) * lifetime * (progress - 0.5)
-            // La mayoría son diminutas; unas pocas, algo mayores y más vivas.
-            val weight = random()
-            val sizeLevel = (weight * weight * SIZE_LEVELS).toInt()
-            val opacity = (0.4 + 0.6 * random()) * min(1.0, (1 - progress) / 0.25)
-            val opacityLevel = (opacity * OPACITY_LEVELS).toInt().coerceAtMost(OPACITY_LEVELS - 1)
-
-            val bucket = opacityLevel * SIZE_LEVELS + sizeLevel
-            val at = used[bucket]
-            if (at == points[bucket].size) points[bucket] = points[bucket].copyOf(at * 2)
-            points[bucket][at] = area.left + ((x + cos(angle) * distance) * unit).toFloat()
-            points[bucket][at + 1] = area.top + ((y + sin(angle) * distance) * unit).toFloat()
-            used[bucket] = at + 2
+            lifetimes[index] = 0.3 + 0.35 * random()
+            phases[index] = random()
         }
-        drawIntoCanvas { canvas ->
-            for (bucket in points.indices) {
-                if (used[bucket] == 0) continue
-                val opacity = (bucket / SIZE_LEVELS + 0.6f) / OPACITY_LEVELS
-                val diameter = 0.45f + 0.75f * (bucket % SIZE_LEVELS + 0.5f) / SIZE_LEVELS
-                paint.color = color.copy(alpha = color.alpha * opacity).toArgb()
-                paint.strokeWidth = diameter * unit
-                canvas.nativeCanvas.drawPoints(points[bucket], 0, used[bucket], paint)
-            }
-        }
+    }
+
+    /** Sitio, rumbo y brillo de una mota al nacer; después solo se mueve en línea recta. */
+    private fun spawn(index: Int, cycle: Long, width: Float, height: Float) {
+        cycles[index] = cycle
+        randomState = (index * GOLDEN + 2 * GOLDEN) xor (cycle * CYCLE_SALT)
+        val x = random() * width
+        val y = random() * height
+        val angle = random() * 2 * PI
+        val distance = (12 + 5 * random()) * lifetimes[index]
+        // La mayoría son diminutas; unas pocas, algo mayores y más vivas.
+        val weight = random()
+        travelX[index] = (cos(angle) * distance).toFloat()
+        travelY[index] = (sin(angle) * distance).toFloat()
+        startX[index] = x.toFloat() - travelX[index] / 2
+        startY[index] = y.toFloat() - travelY[index] / 2
+        diameters[index] = (0.45 + 0.75 * weight * weight).toFloat()
+        brightness[index] = (0.4 + 0.6 * random()).toFloat()
     }
 
     private fun random(): Double {
@@ -411,8 +480,7 @@ private class HiddenTextInk {
 
     private companion object {
         const val MAX_DOTS = 4_000
-        const val OPACITY_LEVELS = 4
-        const val SIZE_LEVELS = 3
+        val QUAD = intArrayOf(0, 1, 2, 0, 2, 3)
         const val GOLDEN = -0x61c8864680b583ebL
         const val CYCLE_SALT = -0x2e4ab5cd2e6d12fdL
         const val MASK_SCALE = 4f

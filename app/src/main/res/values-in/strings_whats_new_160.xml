@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.6.0. -->
+<resources>
+    <string name="whats_new_title_160">Yang baru di Moments!</string>
+    <string name="whats_new_subtitle_160">Tulis moment teks, terlihat atau tersembunyi.</string>
+    <string name="whats_new_button_160">Jelajahi Moments 1.6.0</string>
+    <string name="whats_new_note_closing_160">Terima kasih telah membagikan momen Anda! Selamat tahun 2027 ✨</string>
+    <string name="whats_new_section_text_160">Moment teks</string>
+    <string name="whats_new_section_share_160">Bagikan</string>
+    <string name="whats_new_section_more_160">Dan lainnya</string>
+    <string name="whats_new_text_160_title">Posting teks saja</string>
+    <string name="whats_new_text_160_description">Tulis apa pun, lalu pilih font dan warnanya.</string>
+    <string name="whats_new_hidden_text_160_title">Teks tersembunyi</string>
+    <string name="whats_new_hidden_text_160_description">Tutupi teksnya, dan teks hanya bisa dibaca dengan menggeser jari di atasnya.</string>
+    <string name="whats_new_share_160_title">Bagikan ke Moments</string>
+    <string name="whats_new_share_160_description">Di galeri atau aplikasi lain, ketuk Bagikan lalu pilih Moments: jadikan moment, story, atau pesan.</string>
+    <string name="whats_new_stable_160_title">Lebih cepat dan stabil</string>
+    <string name="whats_new_stable_160_description">Lebih sedikit menunggu dan lebih jarang tertutup tiba-tiba.</string>
+</resources>

@@ -1,0 +1,144 @@
+<es-ES>
+• Publica solo texto — Escribe lo que quieras y elige la fuente y el color.
+
+• Texto oculto — Tápalo y solo se podrá leer pasando el dedo por encima.
+
+• Compartir en Moments — En tu galería o en otra app, toca Compartir y elige Moments: conviértelo en un momento, una historia o un mensaje.
+
+• Más rápido y estable — Menos esperas y menos cierres inesperados.
+</es-ES>
+<ca>
+• Publica només text — Escriu el que vulguis i tria la font i el color.
+
+• Text ocult — Tapa'l i només es podrà llegir passant el dit per sobre.
+
+• Compartir a Moments — A la galeria o en una altra app, toca Compartir i tria Moments: converteix-ho en un moment, una història o un missatge.
+
+• Més ràpid i estable — Menys esperes i menys tancaments inesperats.
+</ca>
+<en-US>
+• Post just text — Write whatever you like and pick the font and color.
+
+• Hidden text — Cover it up so it can only be read by sliding a finger over it.
+
+• Share to Moments — In your gallery or another app, tap Share and choose Moments: turn it into a moment, a story or a message.
+
+• Faster and more stable — Less waiting and fewer unexpected crashes.
+</en-US>
+<de-DE>
+• Nur Text posten — Schreib, was du willst, und wähle Schrift und Farbe.
+
+• Verborgener Text — Verdeckt lässt er sich nur lesen, wenn man mit dem Finger darüberfährt.
+
+• In Moments teilen — Tippe in deiner Galerie oder einer anderen App auf „Teilen“ und wähle Moments: Mach daraus einen Moment, eine Story oder eine Nachricht.
+
+• Schneller und stabiler — Weniger Warten und weniger unerwartete Abstürze.
+</de-DE>
+<fr-FR>
+• Publiez juste du texte — Écrivez ce que vous voulez et choisissez la police et la couleur.
+
+• Texte masqué — Cachez-le, et on ne pourra le lire qu'en passant le doigt dessus.
+
+• Partager sur Moments — Dans votre galerie ou une autre app, touchez Partager et choisissez Moments : faites-en un moment, une story ou un message.
+
+• Plus rapide et plus stable — Moins d'attente et moins de fermetures inattendues.
+</fr-FR>
+<it-IT>
+• Pubblica solo testo — Scrivi quello che vuoi e scegli il carattere e il colore.
+
+• Testo nascosto — Coprilo: si potrà leggere solo passandoci sopra il dito.
+
+• Condividi su Moments — Nella galleria o in un'altra app, tocca Condividi e scegli Moments: trasformalo in un momento, una storia o un messaggio.
+
+• Più veloce e stabile — Meno attese e meno chiusure impreviste.
+</it-IT>
+<nl-NL>
+• Plaats alleen tekst — Schrijf wat je wilt en kies het lettertype en de kleur.
+
+• Verborgen tekst — Dek hem af en je kunt hem alleen lezen door er met je vinger overheen te gaan.
+
+• Delen in Moments — Tik in je galerij of een andere app op Delen en kies Moments: maak er een moment, een verhaal of een bericht van.
+
+• Sneller en stabieler — Minder wachten en minder onverwachte crashes.
+</nl-NL>
+<pl-PL>
+• Opublikuj sam tekst — Napisz, co chcesz, i wybierz czcionkę oraz kolor.
+
+• Ukryty tekst — Zakryj go, a będzie można go przeczytać tylko, przesuwając po nim palcem.
+
+• Udostępnij w Moments — W galerii lub innej aplikacji stuknij Udostępnij i wybierz Moments: zrób z tego moment, relację lub wiadomość.
+
+• Szybciej i stabilniej — Mniej czekania i mniej nieoczekiwanych zamknięć.
+</pl-PL>
+<pt-BR>
+• Publique só texto — Escreva o que quiser e escolha a fonte e a cor.
+
+• Texto oculto — Cubra o texto e só dará para ler passando o dedo por cima.
+
+• Compartilhar no Moments — Na galeria ou em outro app, toque em Compartilhar e escolha Moments: transforme em um momento, um story ou uma mensagem.
+
+• Mais rápido e estável — Menos espera e menos fechamentos inesperados.
+</pt-BR>
+<pt-PT>
+• Publica só texto — Escreve o que quiseres e escolhe o tipo de letra e a cor.
+
+• Texto oculto — Tapa-o e só se poderá ler passando o dedo por cima.
+
+• Partilhar no Moments — Na galeria ou noutra app, toca em Partilhar e escolhe Moments: transforma-o num momento, numa história ou numa mensagem.
+
+• Mais rápido e estável — Menos espera e menos encerramentos inesperados.
+</pt-PT>
+<tr-TR>
+• Sadece metin paylaş — İstediğini yaz, yazı tipini ve rengini seç.
+
+• Gizli metin — Üstünü kapat; yalnızca parmağını üzerinde gezdirerek okunabilsin.
+
+• Moments'ta paylaş — Galerinde veya başka bir uygulamada Paylaş'a dokunup Moments'ı seç: bir moment, hikâye veya mesaja dönüştür.
+
+• Daha hızlı ve kararlı — Daha az bekleme, daha az beklenmedik kapanma.
+</tr-TR>
+<hi-IN>
+• सिर्फ़ टेक्स्ट पोस्ट करें — जो चाहें लिखें, फ़ॉन्ट और रंग चुनें।
+
+• छिपा हुआ टेक्स्ट — इसे ढक दें, फिर इसे सिर्फ़ उंगली फिराकर ही पढ़ा जा सकेगा।
+
+• Moments पर शेयर करें — गैलरी या किसी दूसरे ऐप में शेयर पर टैप करें और Moments चुनें: उसे मोमेंट, स्टोरी या मैसेज बनाएं।
+
+• ज़्यादा तेज़ और स्थिर — कम इंतज़ार और ऐप का अचानक बंद होना कम।
+</hi-IN>
+<id>
+• Posting teks saja — Tulis apa pun, lalu pilih font dan warnanya.
+
+• Teks tersembunyi — Tutupi teksnya, dan teks hanya bisa dibaca dengan menggeser jari di atasnya.
+
+• Bagikan ke Moments — Di galeri atau aplikasi lain, ketuk Bagikan lalu pilih Moments: jadikan moment, story, atau pesan.
+
+• Lebih cepat dan stabil — Lebih sedikit menunggu dan lebih jarang tertutup tiba-tiba.
+</id>
+<ja-JP>
+• テキストだけで投稿 — 好きなことを書いて、フォントと色を選べます。
+
+• 隠しテキスト — テキストを隠すと、指でなぞったところだけ読めます。
+
+• Momentsでシェア — ギャラリーや他のアプリで「共有」をタップしてMomentsを選ぶだけ。Moment、ストーリーズ、メッセージにできます。
+
+• さらに速く、安定 — 待ち時間と予期しない終了を減らしました。
+</ja-JP>
+<ko-KR>
+• 텍스트만 올리기 — 쓰고 싶은 말을 쓰고 글꼴과 색을 골라 보세요.
+
+• 숨긴 텍스트 — 텍스트를 가리면 손가락으로 문질러야만 읽을 수 있어요.
+
+• Moments에 공유 — 갤러리나 다른 앱에서 공유를 누르고 Moments를 선택하세요. 모먼트, 스토리, 메시지로 만들 수 있어요.
+
+• 더 빠르고 안정적으로 — 기다림과 예기치 않은 종료를 줄였어요.
+</ko-KR>
+<zh-TW>
+• 只發文字 — 想寫什麼就寫什麼，還能選擇字型和顏色。
+
+• 隱藏文字 — 把文字遮起來，只有用手指滑過才能閱讀。
+
+• 分享到 Moments — 在相簿或其他 App 中點一下「分享」並選擇 Moments，就能變成 Moment、限時動態或訊息。
+
+• 更快、更穩定 — 減少等待，也減少意外關閉。
+</zh-TW>

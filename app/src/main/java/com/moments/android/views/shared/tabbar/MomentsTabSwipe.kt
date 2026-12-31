@@ -40,6 +40,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -98,9 +99,17 @@ class MomentsTabSwipeState {
 @Composable
 fun rememberMomentsTabSwipeState(): MomentsTabSwipeState = remember { MomentsTabSwipeState() }
 
-/** El dock se desvanece al asomar el creador y desaparece con él abierto. */
+/**
+ * El dock se desvanece al asomar el creador. Con él abierto conserva su hueco pero no se coloca:
+ * transparente, seguiría recibiendo los toques de los controles que el creador tiene debajo.
+ */
 fun Modifier.momentsTabBarSwipeFade(state: MomentsTabSwipeState): Modifier =
-    graphicsLayer { alpha = 1f - (state.creatorReveal * 1.6f).coerceAtMost(1f) }
+    layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        layout(placeable.width, placeable.height) {
+            if (!state.isCreatorOpen || state.kind != MomentsTabSwipeKind.None) placeable.place(0, 0)
+        }
+    }.graphicsLayer { alpha = 1f - (state.creatorReveal * 1.6f).coerceAtMost(1f) }
 
 private const val PARALLAX = 1f / 3f
 private const val DIMMING = 0.22f
@@ -415,10 +424,12 @@ private fun TouchBlocker() {
 private fun Modifier.movingLayer(offsetX: Float, isMoving: Boolean, corners: Shape, shadowWidth: Float): Modifier =
     graphicsLayer { translationX = offsetX }
         .drawBehind {
-            if (!isMoving) return@drawBehind
+            // Fuera de la pantalla no deja su sombra asomando en el borde.
+            val visible = ((size.width - offsetX) / shadowWidth).coerceIn(0f, 1f)
+            if (!isMoving || visible == 0f) return@drawBehind
             drawRect(
                 brush = Brush.horizontalGradient(
-                    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.18f)),
+                    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.18f * visible)),
                     startX = -shadowWidth,
                     endX = 0f,
                 ),

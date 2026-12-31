@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.6.0. -->
+<resources>
+    <string name="whats_new_title_160">Moments 新功能！</string>
+    <string name="whats_new_subtitle_160">發佈文字 Moment，可公開顯示或隱藏。</string>
+    <string name="whats_new_button_160">探索 Moments 1.6.0</string>
+    <string name="whats_new_note_closing_160">謝謝你分享每個時刻！2027 年快樂 ✨</string>
+    <string name="whats_new_section_text_160">文字 Moment</string>
+    <string name="whats_new_section_share_160">分享</string>
+    <string name="whats_new_section_more_160">其他更新</string>
+    <string name="whats_new_text_160_title">只發文字</string>
+    <string name="whats_new_text_160_description">想寫什麼就寫什麼，還能選擇字型和顏色。</string>
+    <string name="whats_new_hidden_text_160_title">隱藏文字</string>
+    <string name="whats_new_hidden_text_160_description">把文字遮起來，只有用手指滑過才能閱讀。</string>
+    <string name="whats_new_share_160_title">分享到 Moments</string>
+    <string name="whats_new_share_160_description">在相簿或其他 App 中點一下「分享」並選擇 Moments，就能變成 Moment、限時動態或訊息。</string>
+    <string name="whats_new_stable_160_title">更快、更穩定</string>
+    <string name="whats_new_stable_160_description">減少等待，也減少意外關閉。</string>
+</resources>

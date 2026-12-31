@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.6.0. -->
+<resources>
+    <string name="whats_new_title_160">Novidades no Moments!</string>
+    <string name="whats_new_subtitle_160">Escreva momentos de texto, à vista ou ocultos.</string>
+    <string name="whats_new_button_160">Explorar o Moments 1.6.0</string>
+    <string name="whats_new_note_closing_160">Obrigado por compartilhar seus momentos! Feliz 2027 ✨</string>
+    <string name="whats_new_section_text_160">Momentos de texto</string>
+    <string name="whats_new_section_share_160">Compartilhe</string>
+    <string name="whats_new_section_more_160">E mais</string>
+    <string name="whats_new_text_160_title">Publique só texto</string>
+    <string name="whats_new_text_160_description">Escreva o que quiser e escolha a fonte e a cor.</string>
+    <string name="whats_new_hidden_text_160_title">Texto oculto</string>
+    <string name="whats_new_hidden_text_160_description">Cubra o texto e só dará para ler passando o dedo por cima.</string>
+    <string name="whats_new_share_160_title">Compartilhar no Moments</string>
+    <string name="whats_new_share_160_description">Na galeria ou em outro app, toque em Compartilhar e escolha Moments: transforme em um momento, um story ou uma mensagem.</string>
+    <string name="whats_new_stable_160_title">Mais rápido e estável</string>
+    <string name="whats_new_stable_160_description">Menos espera e menos fechamentos inesperados.</string>
+</resources>

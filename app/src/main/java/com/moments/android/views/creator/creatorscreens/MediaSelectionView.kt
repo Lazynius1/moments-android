@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FilterNone
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -344,9 +345,12 @@ fun MediaSelectionView(
             Text(
                 stringResource(R.string.creator_new_moment),
                 color = contentColor,
-                fontSize = 17.sp,
+                autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 17.sp),
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.align(Alignment.Center),
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                // Sitio para «Siguiente», que si no se le echa encima.
+                modifier = Modifier.align(Alignment.Center).padding(horizontal = 118.dp),
             )
             if (selectedAssetIds.isNotEmpty()) {
                 Text(

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Novedades de Moments 1.6.0. -->
+<resources>
+    <string name="whats_new_title_160">Moments의 새로운 기능!</string>
+    <string name="whats_new_subtitle_160">보이게 또는 숨겨서 텍스트 모먼트를 써 보세요.</string>
+    <string name="whats_new_button_160">Moments 1.6.0 둘러보기</string>
+    <string name="whats_new_note_closing_160">소중한 순간을 공유해 줘서 고마워요! 행복한 2027년 보내세요 ✨</string>
+    <string name="whats_new_section_text_160">텍스트 모먼트</string>
+    <string name="whats_new_section_share_160">공유</string>
+    <string name="whats_new_section_more_160">그 밖에</string>
+    <string name="whats_new_text_160_title">텍스트만 올리기</string>
+    <string name="whats_new_text_160_description">쓰고 싶은 말을 쓰고 글꼴과 색을 골라 보세요.</string>
+    <string name="whats_new_hidden_text_160_title">숨긴 텍스트</string>
+    <string name="whats_new_hidden_text_160_description">텍스트를 가리면 손가락으로 문질러야만 읽을 수 있어요.</string>
+    <string name="whats_new_share_160_title">Moments에 공유</string>
+    <string name="whats_new_share_160_description">갤러리나 다른 앱에서 공유를 누르고 Moments를 선택하세요. 모먼트, 스토리, 메시지로 만들 수 있어요.</string>
+    <string name="whats_new_stable_160_title">더 빠르고 안정적으로</string>
+    <string name="whats_new_stable_160_description">기다림과 예기치 않은 종료를 줄였어요.</string>
+</resources>

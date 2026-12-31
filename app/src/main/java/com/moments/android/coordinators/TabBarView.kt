@@ -425,7 +425,7 @@ fun TabBarScreen(
                 ),
                 bottomBar = {
                     if (navigationVisible) {
-                        // Con el creador deslizado el dock se desvanece y no responde.
+                        // Mientras asoma el creador el dock se desvanece y no responde; abierto, ya no está.
                         Box(Modifier.momentsTabBarSwipeFade(tabSwipe)) {
                             MomentsCustomTabBar(
                                 selectedTab = selectedTab,
