@@ -82,7 +82,7 @@ fun HiddenTextView(
         LaunchedEffect(Unit) {
             while (true) {
                 withFrameMillis { inkTime = it }
-                delay(20)
+                delay(8)
             }
         }
     }
@@ -264,8 +264,8 @@ private class HiddenTextLens {
 // MARK: - Tinta
 
 /**
- * Polvo que ocupa el sitio del texto sin dejar leerlo: motas muy finas que cruzan despacio,
- * cada una en su dirección, y que aparecen y se apagan poco a poco.
+ * Polvo que ocupa el sitio del texto sin dejar leerlo: motas muy finas que saltan un instante,
+ * cada una en su dirección, y enseguida renacen en otro sitio.
  */
 private class HiddenTextInk {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -288,7 +288,7 @@ private class HiddenTextInk {
         used.fill(0)
         for (index in 0 until count) {
             randomState = index * GOLDEN
-            val lifetime = 1.4 + 1.6 * random()
+            val lifetime = 0.3 + 0.35 * random()
             val age = time / lifetime + random()
             val cycle = floor(age)
             val progress = age - cycle
@@ -298,11 +298,11 @@ private class HiddenTextInk {
             val x = random() * width
             val y = random() * height
             val angle = random() * 2 * PI
-            val distance = (6 + 10 * random()) * lifetime * (progress - 0.5)
+            val distance = (12 + 5 * random()) * lifetime * (progress - 0.5)
             // La mayoría son diminutas; unas pocas, algo mayores y más vivas.
             val weight = random()
             val sizeLevel = (weight * weight * SIZE_LEVELS).toInt()
-            val opacity = (0.4 + 0.6 * random()) * min(1.0, min(progress, 1 - progress) / 0.2)
+            val opacity = (0.4 + 0.6 * random()) * min(1.0, (1 - progress) / 0.25)
             val opacityLevel = (opacity * OPACITY_LEVELS).toInt().coerceAtMost(OPACITY_LEVELS - 1)
 
             val bucket = opacityLevel * SIZE_LEVELS + sizeLevel
