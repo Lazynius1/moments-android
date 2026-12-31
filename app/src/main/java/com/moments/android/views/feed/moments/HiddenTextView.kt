@@ -45,9 +45,11 @@ import com.moments.android.services.performance.MotionPolicy
 import com.moments.android.views.creator.components.TextMomentColor
 import com.moments.android.views.creator.components.TextMomentFont
 import kotlinx.coroutines.delay
+import kotlin.math.PI
 import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.floor
+import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
@@ -80,7 +82,7 @@ fun HiddenTextView(
         LaunchedEffect(Unit) {
             while (true) {
                 withFrameMillis { inkTime = it }
-                delay(45)
+                delay(20)
             }
         }
     }
@@ -261,44 +263,73 @@ private class HiddenTextLens {
 
 // MARK: - Tinta
 
-/** Partículas que ocupan el sitio del texto sin dejar leerlo. */
+/**
+ * Polvo que ocupa el sitio del texto sin dejar leerlo: motas muy finas que cruzan despacio,
+ * cada una en su dirección, y que aparecen y se apagan poco a poco.
+ */
 private class HiddenTextInk {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeCap = Paint.Cap.ROUND
+        strokeCap = Paint.Cap.SQUARE
     }
-    private val points = Array(RADIUS_STEPS) { FloatArray(MAX_DOTS * 2) }
-    private val used = IntArray(RADIUS_STEPS)
+    private val points = Array(OPACITY_LEVELS * SIZE_LEVELS) { FloatArray(256) }
+    private val used = IntArray(OPACITY_LEVELS * SIZE_LEVELS)
+    private var randomState = 0L
     private var maskSource: TextLayoutResult? = null
     private var mask: ImageBitmap? = null
 
     fun draw(scope: DrawScope, area: Rect, color: Color, millis: Long) = with(scope) {
-        drawRect(color.copy(alpha = color.alpha * 0.28f), area.topLeft, area.size)
+        drawRect(color.copy(alpha = color.alpha * 0.14f), area.topLeft, area.size)
         val unit = density
         val width = area.width / unit
         val height = area.height / unit
         val time = millis / 1000.0
-        val count = (width * height / 38).toInt().coerceIn(0, MAX_DOTS)
+        val count = (width * height / 16).toInt().coerceIn(0, MAX_DOTS)
         used.fill(0)
         for (index in 0 until count) {
-            val seed = index.toDouble()
-            val x = fraction(sin(seed * 12.9898) * 43_758.5453)
-            val y = fraction(sin(seed * 78.233) * 12_543.1234)
-            val phase = time * (0.7 + x) + seed
-            val step = ((0.5 + 0.5 * sin(phase * 2)) * RADIUS_STEPS).toInt().coerceAtMost(RADIUS_STEPS - 1)
-            val at = used[step]
-            points[step][at] = area.left + ((x * width + sin(phase) * 3) * unit).toFloat()
-            points[step][at + 1] = area.top + ((y * height + cos(phase * 0.8) * 3) * unit).toFloat()
-            used[step] = at + 2
+            randomState = index * GOLDEN
+            val lifetime = 1.4 + 1.6 * random()
+            val age = time / lifetime + random()
+            val cycle = floor(age)
+            val progress = age - cycle
+
+            // Al apagarse vuelve a nacer en otro sitio y con otro rumbo.
+            randomState = randomState xor (cycle.toLong() * CYCLE_SALT)
+            val x = random() * width
+            val y = random() * height
+            val angle = random() * 2 * PI
+            val distance = (6 + 10 * random()) * lifetime * (progress - 0.5)
+            // La mayoría son diminutas; unas pocas, algo mayores y más vivas.
+            val weight = random()
+            val sizeLevel = (weight * weight * SIZE_LEVELS).toInt()
+            val opacity = (0.4 + 0.6 * random()) * min(1.0, min(progress, 1 - progress) / 0.2)
+            val opacityLevel = (opacity * OPACITY_LEVELS).toInt().coerceAtMost(OPACITY_LEVELS - 1)
+
+            val bucket = opacityLevel * SIZE_LEVELS + sizeLevel
+            val at = used[bucket]
+            if (at == points[bucket].size) points[bucket] = points[bucket].copyOf(at * 2)
+            points[bucket][at] = area.left + ((x + cos(angle) * distance) * unit).toFloat()
+            points[bucket][at + 1] = area.top + ((y + sin(angle) * distance) * unit).toFloat()
+            used[bucket] = at + 2
         }
-        paint.color = color.copy(alpha = color.alpha * 0.75f).toArgb()
         drawIntoCanvas { canvas ->
-            for (step in 0 until RADIUS_STEPS) {
-                val radius = 0.6f + 0.6f * (step + 0.5f) / RADIUS_STEPS
-                paint.strokeWidth = radius * 2 * unit
-                canvas.nativeCanvas.drawPoints(points[step], 0, used[step], paint)
+            for (bucket in points.indices) {
+                if (used[bucket] == 0) continue
+                val opacity = (bucket / SIZE_LEVELS + 0.6f) / OPACITY_LEVELS
+                val diameter = 0.45f + 0.75f * (bucket % SIZE_LEVELS + 0.5f) / SIZE_LEVELS
+                paint.color = color.copy(alpha = color.alpha * opacity).toArgb()
+                paint.strokeWidth = diameter * unit
+                canvas.nativeCanvas.drawPoints(points[bucket], 0, used[bucket], paint)
             }
         }
+    }
+
+    private fun random(): Double {
+        randomState += GOLDEN
+        var z = randomState
+        z = (z xor (z ushr 30)) * -0x40a7b892e31b1a47L
+        z = (z xor (z ushr 27)) * -0x6b2fb644ecceee15L
+        return ((z xor (z ushr 31)) ushr 11) / 9_007_199_254_740_992.0
     }
 
     /**
@@ -322,7 +353,10 @@ private class HiddenTextInk {
         val offset = IntArray(2)
         val alpha = sharp.extractAlpha(blur, offset)
         val blurred = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        android.graphics.Canvas(blurred).drawBitmap(alpha, offset[0].toFloat(), offset[1].toFloat(), Paint().apply { this.color = android.graphics.Color.BLACK })
+        val blurredCanvas = android.graphics.Canvas(blurred)
+        val black = Paint().apply { this.color = android.graphics.Color.BLACK }
+        // Se superpone para que el polvo brille y no se noten los huecos entre palabras.
+        repeat(3) { blurredCanvas.drawBitmap(alpha, offset[0].toFloat(), offset[1].toFloat(), black) }
         alpha.recycle()
         sharp.recycle()
         return blurred.asImageBitmap().also {
@@ -331,11 +365,12 @@ private class HiddenTextInk {
         }
     }
 
-    private fun fraction(value: Double) = value - floor(value)
-
     private companion object {
-        const val MAX_DOTS = 1_400
-        const val RADIUS_STEPS = 4
+        const val MAX_DOTS = 4_000
+        const val OPACITY_LEVELS = 4
+        const val SIZE_LEVELS = 3
+        const val GOLDEN = -0x61c8864680b583ebL
+        const val CYCLE_SALT = -0x2e4ab5cd2e6d12fdL
         const val MASK_SCALE = 4f
     }
 }
