@@ -223,7 +223,7 @@ fun UserModernPublicProfileView(
                         } else {
                             ProfileMomentsBentoGrid(moments = viewModel.moments) { moment, unitWidth, index, descriptor ->
                                 ScreenshotProtectedView(
-                                    isProtected = (moment.audience?.lowercase() ?: "") != "everyone",
+                                    isProtected = moment.needsGridScreenshotProtection,
                                 ) {
                                     UserModernMomentThumbnail(
                                         moment = moment,
@@ -270,7 +270,7 @@ fun UserModernPublicProfileView(
                                     descriptors = ProfileBentoTileAssigner.simple(viewModel.taggedMoments),
                                 ) { moment, unitWidth, index, descriptor ->
                                     ScreenshotProtectedView(
-                                        isProtected = (moment.audience?.lowercase() ?: "") != "everyone",
+                                        isProtected = moment.needsGridScreenshotProtection,
                                     ) {
                                         UserModernMomentThumbnail(
                                             moment = moment,

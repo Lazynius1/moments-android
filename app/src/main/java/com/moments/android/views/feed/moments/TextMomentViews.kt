@@ -49,6 +49,10 @@ private fun textMomentFontSize(length: Int): Dp = when {
 fun TextMomentTile(content: TextMomentContent, modifier: Modifier = Modifier) {
     val background = if (isSystemInDarkTheme()) Color(0xFF182126) else Color(0xFFEFEDE7)
     BoxWithConstraints(modifier.fillMaxSize().background(background).clipToBounds()) {
+        if (content.isHidden) {
+            HiddenTextDust(content.text, TextMomentColor.from(content.color), Modifier.fillMaxSize())
+            return@BoxWithConstraints
+        }
         val inset = (maxWidth * 0.08f).coerceAtLeast(10.dp.coerceAtMost(maxWidth * 0.14f))
         val fontSize = (maxWidth * if (content.text.length <= 60) 0.115f else 0.09f).coerceIn(9.dp, 24.dp)
         Layout(

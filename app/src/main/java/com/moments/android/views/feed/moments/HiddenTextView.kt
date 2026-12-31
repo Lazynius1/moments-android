@@ -5,6 +5,7 @@ import android.graphics.BlurMaskFilter
 import android.graphics.Paint
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -15,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -35,6 +37,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -263,6 +267,46 @@ private class HiddenTextLens {
 
 // MARK: - Tinta
 
+/** Miniatura de un texto oculto: el polvo llena el cuadro y no deja ver ni cuánto texto hay. */
+@Composable
+fun HiddenTextDust(text: String, color: TextMomentColor, modifier: Modifier = Modifier) {
+    val ink = remember { HiddenTextInk() }
+    val isAnimated = !MotionPolicy.reduceMotion
+    var inkTime by remember { mutableLongStateOf(0L) }
+    if (isAnimated) {
+        LaunchedEffect(Unit) {
+            while (true) {
+                withFrameMillis { inkTime = it }
+                delay(24)
+            }
+        }
+    }
+    Spacer(
+        modifier
+            .semantics { contentDescription = text }
+            .drawWithCache {
+                // Fondo difuminado con el color del texto.
+                val reach = size.maxDimension
+                val light = Brush.radialGradient(
+                    listOf(Color.White.copy(alpha = 0.26f), Color.Transparent),
+                    center = Offset(size.width * 0.25f, size.height * 0.3f),
+                    radius = reach * 0.7f,
+                )
+                val shade = Brush.radialGradient(
+                    listOf(Color.Black.copy(alpha = 0.38f), Color.Transparent),
+                    center = Offset(size.width * 0.85f, size.height),
+                    radius = reach * 0.9f,
+                )
+                onDrawBehind {
+                    drawRect(color.backdrop)
+                    drawRect(light)
+                    drawRect(shade)
+                    ink.draw(this, Rect(Offset.Zero, size), Color.White, inkTime, backing = 0f)
+                }
+            },
+    )
+}
+
 /**
  * Polvo que ocupa el sitio del texto sin dejar leerlo: motas muy finas que saltan un instante,
  * cada una en su dirección, y enseguida renacen en otro sitio.
@@ -278,8 +322,8 @@ private class HiddenTextInk {
     private var maskSource: TextLayoutResult? = null
     private var mask: ImageBitmap? = null
 
-    fun draw(scope: DrawScope, area: Rect, color: Color, millis: Long) = with(scope) {
-        drawRect(color.copy(alpha = color.alpha * 0.14f), area.topLeft, area.size)
+    fun draw(scope: DrawScope, area: Rect, color: Color, millis: Long, backing: Float = 0.14f) = with(scope) {
+        if (backing > 0f) drawRect(color.copy(alpha = color.alpha * backing), area.topLeft, area.size)
         val unit = density
         val width = area.width / unit
         val height = area.height / unit

@@ -72,6 +72,9 @@ enum class TextMomentColor(
     @Composable
     fun color(): Color = if (isSystemInDarkTheme()) dark else light
 
+    /** Fondo de las miniaturas ocultas: oscuro siempre, para que el polvo claro resalte. */
+    val backdrop: Color get() = if (this == AUTOMATIC) Color(0xFF4B5257) else light
+
     companion object {
         fun from(raw: String): TextMomentColor = entries.firstOrNull { it.raw == raw } ?: AUTOMATIC
     }

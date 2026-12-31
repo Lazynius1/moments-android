@@ -425,7 +425,7 @@ private fun ProfileOwnMomentsTab(
             descriptors = ProfileBentoTileAssigner.assign(moments),
         ) { moment, unitWidth, index, descriptor ->
             ScreenshotProtectedView(
-                isProtected = (moment.audience?.lowercase() ?: "") != "everyone",
+                isProtected = moment.needsGridScreenshotProtection,
             ) {
                 ModernMomentThumbnail(
                     moment = moment,
@@ -474,7 +474,7 @@ private fun ProfileOwnTaggedTab(
             descriptors = ProfileBentoTileAssigner.simple(moments),
         ) { moment, unitWidth, index, descriptor ->
             ScreenshotProtectedView(
-                isProtected = (moment.audience?.lowercase() ?: "") != "everyone",
+                isProtected = moment.needsGridScreenshotProtection,
             ) {
                 ModernMomentThumbnail(
                     moment = moment,

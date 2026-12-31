@@ -488,6 +488,10 @@ data class Moment(
         return ratio in 0.50f..0.62f
     }
 
+    /** En la cuadrícula del perfil un texto oculto es solo polvo: no hay nada que tapar en una captura. */
+    val needsGridScreenshotProtection: Boolean
+        get() = (audience?.lowercase() ?: "") != "everyone" && textMoment?.isHidden != true
+
     /**
      * Vídeo con ExoPlayer/SurfaceView. No envolver en `ScreenshotProtectionMode.ContentSurface`
      * (el blit a SurfaceView seguro provoca parpadeos).
