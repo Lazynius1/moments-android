@@ -74,5 +74,6 @@ fun Moment.toExploreFeedMoment(): FeedMoment {
         videoDuration = videoDuration,
         taggedUsers = taggedUsers.orEmpty(),
         isModerationHidden = isModerationHidden == true,
+        textMoment = textMoment,
     )
 }

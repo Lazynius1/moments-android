@@ -348,14 +348,17 @@ fun ShareMainActionsView(
                 },
                 onClick = onSendMessage,
             )
-            ShareActionButton(
-                title = stringResource(R.string.share_add_to_story),
-                subtitle = stringResource(R.string.creator_story_subtitle),
-                usesStoryRingIcon = true,
-                usesShareAttachmentIcon = false,
-                leading = { StoryAddGlyph(size = 24.dp) },
-                onClick = onAddToStory,
-            )
+            // Las historias parten de una imagen: un momento de texto no tiene ninguna.
+            if (moment.textMoment == null) {
+                ShareActionButton(
+                    title = stringResource(R.string.share_add_to_story),
+                    subtitle = stringResource(R.string.creator_story_subtitle),
+                    usesStoryRingIcon = true,
+                    usesShareAttachmentIcon = false,
+                    leading = { StoryAddGlyph(size = 24.dp) },
+                    onClick = onAddToStory,
+                )
+            }
             ShareActionButton(
                 title = stringResource(R.string.context_menu_copy_link),
                 subtitle = stringResource(R.string.context_menu_copy_link_subtitle),
@@ -969,6 +972,7 @@ private fun FeedMoment.toShareMoment(): Moment = Moment(
     allowSharing = allowSharing,
     aiGenerated = aiGenerated,
     aiLabelSource = aiLabelSource,
+    textMoment = textMoment,
 )
 
 // MARK: - Filter Chip
@@ -1994,6 +1998,8 @@ fun SharedMomentMessageBubble(
     var canViewMoment by remember(message.id) { mutableStateOf<Boolean?>(null) }
     var isLoading by remember(message.id) { mutableStateOf(true) }
     var displayData by remember(message.id) { mutableStateOf(message.sharedMomentData) }
+    // Sale siempre del momento, nunca del mensaje: el texto no viaja en el chat.
+    var textMoment by remember(message.id) { mutableStateOf<com.moments.android.models.TextMomentContent?>(null) }
     val firestore = remember { FirestoreService() }
 
     LaunchedEffect(message.id, message.sharedMomentData) {
@@ -2010,6 +2016,7 @@ fun SharedMomentMessageBubble(
         if (authorId == currentUserId) {
             val ownMoment = runCatching { firestore.fetchMoment(momentId, authorId) }.getOrNull()
             if (ownMoment != null) {
+                textMoment = ownMoment.textMoment
                 val author = UserCacheService.getCachedUser(ownMoment.authorId)?.username ?: ownMoment.username
                 val crop = ownMoment.primaryVisibleMediaItem?.feedCrop
                 displayData = data + buildMap {
@@ -2042,6 +2049,7 @@ fun SharedMomentMessageBubble(
         }
         canViewMoment = PrivacyService.canUserViewMomentEnhanced(moment, currentUserId)
         if (canViewMoment == true) {
+            textMoment = moment.textMoment
             val author = UserCacheService.getCachedUser(moment.authorId)?.username ?: moment.username
             val crop = moment.primaryVisibleMediaItem?.feedCrop
             displayData = data + buildMap {
@@ -2084,6 +2092,7 @@ fun SharedMomentMessageBubble(
                         content = null,
                         sharedMomentData = displayData!!,
                         isCurrentUser = isCurrentUser,
+                        textMoment = textMoment,
                     )
                 }
             }
@@ -2121,6 +2130,7 @@ fun MomentBubbleContent(
     sharedMomentData: Map<String, String>,
     isCurrentUser: Boolean,
     modifier: Modifier = Modifier,
+    textMoment: com.moments.android.models.TextMomentContent? = null,
 ) {
     Column(
         modifier.padding(vertical = 4.dp),
@@ -2130,7 +2140,7 @@ fun MomentBubbleContent(
         if (!content.isNullOrBlank()) {
             Text(content, fontSize = 14.sp, modifier = Modifier.padding(bottom = 4.dp))
         }
-        MomentPreviewCard(sharedMomentData = sharedMomentData)
+        MomentPreviewCard(sharedMomentData = sharedMomentData, textMoment = textMoment)
     }
 }
 
@@ -2140,6 +2150,7 @@ fun MomentBubbleContent(
 fun MomentPreviewCard(
     sharedMomentData: Map<String, String>,
     modifier: Modifier = Modifier,
+    textMoment: com.moments.android.models.TextMomentContent? = null,
 ) {
     val isVideo = !sharedMomentData["momentVideoUrl"].isNullOrBlank()
     val aspectRatio = parseSharedAspectRatio(sharedMomentData["momentAspectRatio"])
@@ -2157,7 +2168,11 @@ fun MomentPreviewCard(
             caption = sharedMomentData["momentContent"],
             modifier = modifier,
         ) {
-            MomentVisualContent(sharedMomentData = sharedMomentData)
+            if (textMoment != null) {
+                com.moments.android.views.feed.moments.TextMomentTile(textMoment)
+            } else {
+                MomentVisualContent(sharedMomentData = sharedMomentData)
+            }
         }
     }
 }

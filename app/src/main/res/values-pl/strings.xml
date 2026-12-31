@@ -3053,4 +3053,20 @@ Możesz zmienić te uprawnienia w ustawieniach urządzenia. Jeśli je wyłączys
     <string name="story_audio_restricted_creator">Twórca nie zezwolił na zapisywanie tego dźwięku.</string>
     <string name="story_audio_saved_confirmation">Dźwięk zapisany w ulubionych</string>
     <string name="story_audio_unsaved_confirmation">Dźwięk usunięty z ulubionych</string>
+    <string name="creator_text_title">Tekst</string>
+    <string name="creator_publish">Opublikuj</string>
+    <string name="text_moment_placeholder">Napisz coś…</string>
+    <string name="text_moment_hide">Ukryj tekst</string>
+    <string name="text_moment_try_hint">Przytrzymaj i przesuń palcem, aby przeczytać</string>
+    <string name="text_moment_font_normal">Zwykła</string>
+    <string name="text_moment_font_elegant">Elegancka</string>
+    <string name="text_moment_font_handwritten">Odręczna</string>
+    <string name="text_moment_font_bold">Mocna</string>
+    <string name="text_moment_font_pixel">Piksel</string>
+    <string name="text_moment_color_automatic">Automatyczny</string>
+    <string name="text_moment_color_pink">Różowy</string>
+    <string name="text_moment_color_orange">Pomarańczowy</string>
+    <string name="text_moment_color_green">Zielony</string>
+    <string name="text_moment_color_blue">Niebieski</string>
+    <string name="text_moment_color_purple">Fioletowy</string>
 </resources>

@@ -58,6 +58,7 @@ import com.moments.android.services.content.FeedMoment
 import com.moments.android.services.firestore.FirestoreService
 import com.moments.android.services.firestore.fetchCustomListDetails
 import com.moments.android.services.firestore.getCustomAudience
+import com.moments.android.models.TextMomentContent
 import com.moments.android.services.privacy.ContentAudience
 import com.moments.android.utilities.MomentMentionResolver
 import com.moments.android.views.components.AudienceIconMetrics
@@ -69,6 +70,7 @@ import com.moments.android.views.creator.audienceselector.AudienceSelectionView
 import com.moments.android.views.creator.audienceselector.contentAudienceDescription
 import com.moments.android.views.creator.creatorscreens.LocationPickerView
 import com.moments.android.views.feed.core.EditMomentPayload
+import com.moments.android.views.feed.moments.TextMomentBody
 import com.moments.android.views.feed.rememberAdaptiveColors
 import com.moments.android.views.shared.MomentsModalSheet
 import com.moments.android.views.shared.MomentsSheetHeader
@@ -116,7 +118,11 @@ fun EditMomentView(
     val scope = rememberCoroutineScope()
     val firestore = remember { FirestoreService() }
 
-    var editedContent by remember(moment.id) { mutableStateOf(moment.content) }
+    val textMoment = moment.textMoment
+    val originalText = textMoment?.text ?: moment.content
+    // En un momento de texto se edita su texto; `content` sigue vacío.
+    var editedContent by remember(moment.id) { mutableStateOf(originalText) }
+    val remaining = textMoment?.let { TextMomentContent.characterLimit(it.isHidden) - editedContent.trim().length }
     var selectedAudience by remember(moment.id) {
         mutableStateOf(ContentAudience.from(moment.audience))
     }
@@ -153,7 +159,7 @@ fun EditMomentView(
         initialCustomSelectedUsers, taggedUsers, initialTaggedUsers, normalizedLocation,
         selectedLocation, normalizedPhotoTags, normalizedMomentPhotoTags,
     ) {
-        editedContent != moment.content ||
+        editedContent != originalText ||
             selectedAudience.raw != (moment.audience ?: ContentAudience.EVERYONE.raw) ||
             selectedListId != moment.customListId ||
             (selectedAudience == ContentAudience.CUSTOM &&
@@ -164,6 +170,7 @@ fun EditMomentView(
             selectedLocation?.latitude != moment.locationCoordinate?.latitude ||
             selectedLocation?.longitude != moment.locationCoordinate?.longitude
     }
+    val canSave = hasChanges && !isSaving && (remaining == null || (remaining >= 0 && editedContent.isNotBlank()))
 
     LaunchedEffect(selectedAudience, selectedListId) {
         if (selectedAudience == ContentAudience.CUSTOM) {
@@ -227,16 +234,21 @@ fun EditMomentView(
                 trailing = {
                     Text(
                         stringResource(R.string.common_save),
-                        color = if (hasChanges && !isSaving) primary else primary.copy(alpha = 0.4f),
+                        color = if (canSave) primary else primary.copy(alpha = 0.4f),
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 16.sp,
-                        modifier = Modifier.clickable(enabled = hasChanges && !isSaving) {
-                            if (!hasChanges || isSaving) return@clickable
+                        modifier = Modifier.clickable(enabled = canSave) {
+                            if (!canSave) return@clickable
                             isSaving = true
                             scope.launch {
-                                val mentions = MomentMentionResolver.resolveUserIds(editedContent)
+                                val mentions = if (textMoment == null) {
+                                    MomentMentionResolver.resolveUserIds(editedContent)
+                                } else {
+                                    emptyList()
+                                }
                                 val payload = EditMomentPayload(
-                                    content = editedContent,
+                                    content = if (textMoment == null) editedContent else "",
+                                    textMoment = textMoment?.copy(text = editedContent.trim()),
                                     audience = selectedAudience.raw,
                                     customListId = if (selectedAudience == ContentAudience.CUSTOM_LIST) {
                                         selectedListId
@@ -271,7 +283,17 @@ fun EditMomentView(
                     .padding(bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
-                EditMomentPreviewCard(moment)
+                if (textMoment == null) {
+                    EditMomentPreviewCard(moment)
+                } else {
+                    TextMomentBody(
+                        content = textMoment.copy(text = editedContent.trim()),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(22.dp))
+                            .background(if (isDark) Color.White.copy(0.06f) else Color.White.copy(0.7f))
+                            .padding(20.dp),
+                    )
+                }
 
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     SectionHeader(
@@ -302,14 +324,25 @@ fun EditMomentView(
                             unfocusedTextColor = primary,
                         ),
                     )
+                    if (remaining != null && remaining < 60) {
+                        Text(
+                            "$remaining",
+                            color = if (remaining < 0) Color(0xFFFF3B30) else primary.copy(0.6f),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.align(Alignment.End),
+                        )
+                    }
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    SectionHeader(
-                        title = stringResource(R.string.edit_moment_section_details),
-                        subtitle = stringResource(R.string.edit_moment_section_details_subtitle),
-                        color = primary,
-                    )
+                    if (textMoment == null) {
+                        SectionHeader(
+                            title = stringResource(R.string.edit_moment_section_details),
+                            subtitle = stringResource(R.string.edit_moment_section_details_subtitle),
+                            color = primary,
+                        )
+                    }
                     DetailRow(
                         title = stringResource(R.string.audience_title),
                         value = audienceLabel,
@@ -325,7 +358,7 @@ fun EditMomentView(
                         onClick = { if (!isAudienceLocked) showingAudiencePicker = true },
                         primary = primary,
                     )
-                    DetailRow(
+                    if (textMoment == null) DetailRow(
                         title = stringResource(R.string.edit_moment_location_title),
                         value = if (normalizedLocation.isEmpty()) {
                             stringResource(R.string.edit_moment_location_add)
@@ -343,7 +376,7 @@ fun EditMomentView(
                         onClick = { showingLocationPicker = true },
                         primary = primary,
                     )
-                    DetailRow(
+                    if (textMoment == null) DetailRow(
                         title = stringResource(R.string.edit_moment_tags_title),
                         value = if (taggedUsers.isEmpty()) {
                             stringResource(R.string.edit_moment_tags_add)

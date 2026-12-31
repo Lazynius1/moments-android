@@ -992,7 +992,7 @@ private fun pickScheduleDateTime(context: Context, currentMillis: Long, onPicked
 }
 
 /** ≡ `loadDefaultPostAudience`. */
-private suspend fun loadDefaultPostAudience(
+internal suspend fun loadDefaultPostAudience(
     onAudience: (ContentAudience) -> Unit,
     onListId: (String?) -> Unit,
     onListName: (String?) -> Unit,

@@ -760,7 +760,28 @@ fun ModernPostCardView(
                 .padding(horizontal = ActionRowHorizontalPadding),
             contentAlignment = Alignment.BottomEnd,
         ) {
-            if (mediaItems.isNotEmpty()) {
+            val textMoment = moment.textMoment
+            if (textMoment != null) {
+                Box(Modifier.fillMaxWidth()) {
+                    com.moments.android.views.feed.moments.TextMomentBody(
+                        content = textMoment,
+                        // Hueco abajo para los botones, que van sobre el contenido.
+                        modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 72.dp),
+                    )
+                    Box(Modifier.align(Alignment.BottomEnd)) {
+                        ModernActionButtons(
+                            moment = moment,
+                            isSaved = isSaved,
+                            isSaveLoading = isSaveLoading,
+                            commentCount = moment.commentCount,
+                            onComment = onOpenComments,
+                            onSave = { toggleSave() },
+                            onContextMenu = { onContextMenu(moment) },
+                            isImmersive = false,
+                        )
+                    }
+                }
+            } else if (mediaItems.isNotEmpty()) {
                 Box(Modifier.fillMaxWidth()) {
                     MomentMediaCarousel(
                         moment = moment,

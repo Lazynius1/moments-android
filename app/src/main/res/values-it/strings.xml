@@ -2443,4 +2443,20 @@ Per domande o richieste sulla privacy, contattaci a soporte@momentsapp.app o vis
     <string name="story_audio_restricted_creator">L\'autore non consente di salvare questo audio.</string>
     <string name="story_audio_saved_confirmation">Audio salvato nei preferiti</string>
     <string name="story_audio_unsaved_confirmation">Audio rimosso dai preferiti</string>
+    <string name="creator_text_title">Testo</string>
+    <string name="creator_publish">Pubblica</string>
+    <string name="text_moment_placeholder">Scrivi qualcosa…</string>
+    <string name="text_moment_hide">Nascondi il testo</string>
+    <string name="text_moment_try_hint">Tieni premuto e passa il dito per leggerlo</string>
+    <string name="text_moment_font_normal">Normale</string>
+    <string name="text_moment_font_elegant">Elegante</string>
+    <string name="text_moment_font_handwritten">A mano</string>
+    <string name="text_moment_font_bold">Forte</string>
+    <string name="text_moment_font_pixel">Pixel</string>
+    <string name="text_moment_color_automatic">Automatico</string>
+    <string name="text_moment_color_pink">Rosa</string>
+    <string name="text_moment_color_orange">Arancione</string>
+    <string name="text_moment_color_green">Verde</string>
+    <string name="text_moment_color_blue">Blu</string>
+    <string name="text_moment_color_purple">Viola</string>
 </resources>

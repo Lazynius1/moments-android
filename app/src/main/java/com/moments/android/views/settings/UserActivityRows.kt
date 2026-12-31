@@ -767,6 +767,11 @@ private fun MomentPreviewContent(moment: Moment?, size: Dp?) {
         return
     }
 
+    moment.textMoment?.let {
+        com.moments.android.views.feed.moments.TextMomentTile(it, fillModifier)
+        return
+    }
+
     val media = moment.primaryVisibleMediaItem
     val imageUrl: String?
     val videoUrl: String?

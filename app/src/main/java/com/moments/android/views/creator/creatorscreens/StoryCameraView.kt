@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -95,6 +96,7 @@ import com.moments.android.views.creator.CreatorMedia
 import com.moments.android.services.camera.SnapCameraKitConfiguration
 import com.moments.android.views.creator.camerakit.CameraKitController
 import com.moments.android.views.creator.camerakit.LensReel
+import com.moments.android.views.creator.components.CreatorModeDialMetrics
 import com.moments.android.views.creator.components.StoryEditorChromeColor
 import com.moments.android.views.creator.creatoruikit.StoryGalleryPicker
 import com.moments.android.views.creator.creatoruikit.CREATOR_MOMENTS_CAPTURE_ASPECT_RATIO
@@ -202,6 +204,8 @@ fun StoryCameraView(
     onStoryStartsInTextModeChange: (Boolean) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    onModeBarHiddenChange: (Boolean) -> Unit = {},
+    onModeBarOverCameraChange: (Boolean) -> Unit = {},
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -510,11 +514,20 @@ fun StoryCameraView(
     @Suppress("UNUSED_PARAMETER")
     val unusedSelected = selectedMediaItems
 
+    // La pantalla de permisos tiene sus propios botones abajo.
+    var showsCamera by remember { mutableStateOf(hasCameraPermission && hasAudioPermission) }
+    LaunchedEffect(showsCamera, isRecording) { onModeBarHiddenChange(!showsCamera || isRecording) }
+    DisposableEffect(Unit) { onDispose { onModeBarHiddenChange(false) } }
+
     // ≡ iOS CameraAccessBoundary + GeometryReader + creatorMomentsCaptureRect
     CameraAccessBoundary(
         requiresMicrophone = true,
-        onCancel = { onCurrentFlowChange(CreatorFlow.TYPE_SELECTION) },
+        onCancel = onDismiss,
     ) {
+        DisposableEffect(Unit) {
+            showsCamera = true
+            onDispose { showsCamera = false }
+        }
         SideEffect {
             hasCameraPermission = true
             hasAudioPermission =
@@ -522,18 +535,17 @@ fun StoryCameraView(
                     PackageManager.PERMISSION_GRANTED
         }
 
-        BoxWithConstraints(modifier.fillMaxSize().background(canvas)) {
+        BoxWithConstraints(
+            modifier
+                .fillMaxSize()
+                .background(canvas)
+                .windowInsetsPadding(WindowInsets.navigationBars),
+        ) {
             val density = LocalDensity.current
             val adaptiveWindow = LocalAdaptiveWindowState.current
             val bottomInsetPx = WindowInsets.navigationBars.getBottom(density).toFloat()
-            // ≡ iOS points → dp (antes px crudos → galería/flip pegados al shutter)
-            val controlGapBelowCanvasPx = with(density) { 104.dp.toPx() }
-            val controlFloorPx = with(density) { 20.dp.toPx() }
-            val shutterCenterInsetPx = with(density) { 10.dp.toPx() }
-            val recordingCenterInsetPx = with(density) { 108.dp.toPx() }
+            val recordingAboveShutterPx = with(density) { 98.dp.toPx() }
             val aaCenterFromRightPx = with(density) { 26.dp.toPx() }
-            val sideControlsExtraWidthPx = with(density) { 54.dp.toPx() }
-            val sideControlsScreenMarginPx = with(density) { 72.dp.toPx() }
             val lensReelHalfHeightPx = with(density) { 50.dp.toPx() } // LensReel height 100.dp
             val sideButtonHalfHeightPx = with(density) { 24.dp.toPx() } // 48.dp / 2
             val aaHalfSizePx = with(density) { 24.dp.toPx() }
@@ -560,16 +572,16 @@ fun StoryCameraView(
                 density = density,
             )
             val corner = storyViewerCanvasCornerRadius
-            // Shutter en borde del canvas; galería/flip ~104.dp debajo (no en la misma línea)
-            val controlYPx = min(
-                constraints.maxHeight - bottomInsetPx - controlFloorPx,
-                captureRect.bottom + controlGapBelowCanvasPx,
+            // Galería y giro a los extremos, en la línea de la barra de modos.
+            val controlYPx = constraints.maxHeight - with(density) { CreatorModeDialMetrics.centerFromBottom.toPx() }
+            val modeBarTopPx = controlYPx - with(density) { CreatorModeDialMetrics.barHeight.toPx() } / 2
+            // El disparador cabe entero en el visor y nunca pisa la barra de modos.
+            val captureButtonYPx = min(
+                captureRect.bottom - with(density) { 56.dp.toPx() },
+                modeBarTopPx - with(density) { 52.dp.toPx() },
             )
-            val captureButtonYPx = captureRect.bottom - shutterCenterInsetPx
-            val bottomControlsWidthPx = min(
-                captureRect.width + sideControlsExtraWidthPx,
-                constraints.maxWidth - sideControlsScreenMarginPx,
-            ).coerceAtLeast(0f)
+            val modeBarOverlapsCanvas = captureRect.bottom > modeBarTopPx
+            LaunchedEffect(modeBarOverlapsCanvas) { onModeBarOverCameraChange(modeBarOverlapsCanvas) }
 
             // Preview + top chrome (dentro del clip ≡ topControlsOverlay)
             Box(
@@ -700,7 +712,7 @@ fun StoryCameraView(
                         .offset {
                             IntOffset(
                                 (captureRect.center.x - recW / 2f).roundToInt(),
-                                (captureRect.bottom - recordingCenterInsetPx - recH / 2f).roundToInt(),
+                                (captureButtonYPx - recordingAboveShutterPx - recH / 2f).roundToInt(),
                             )
                         }
                         .onSizeChanged {
@@ -728,11 +740,11 @@ fun StoryCameraView(
                 Modifier
                     .offset {
                         IntOffset(
-                            ((constraints.maxWidth - bottomControlsWidthPx) / 2f).roundToInt(),
+                            0,
                             (controlYPx - sideButtonHalfHeightPx).roundToInt(),
                         )
                     }
-                    .width(with(density) { bottomControlsWidthPx.toDp() })
+                    .fillMaxWidth()
                     .padding(horizontal = 18.dp)
                     .zIndex(1f),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -777,7 +789,7 @@ fun StoryCameraView(
                 }
             }
 
-            // LensReel + shutter — ≡ captureButtonY (centro en borde inferior del canvas)
+            // LensReel + shutter — ≡ captureButtonY
             Box(
                 Modifier
                     .offset {

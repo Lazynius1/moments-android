@@ -565,6 +565,7 @@ fun ModernMomentDetailView(
                                             location = payload.locationName.ifEmpty { null },
                                             locationCoordinate = coord,
                                             mediaItems = payload.mediaItems,
+                                            textMoment = payload.textMoment,
                                         )
                                         val updated = firestore.fetchMoment(editTarget.id, editTarget.authorId)
                                         val idx = feedMoments.indexOfFirst { it.id == editTarget.id }

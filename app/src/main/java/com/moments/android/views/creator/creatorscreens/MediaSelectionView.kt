@@ -9,6 +9,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +32,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.FilterNone
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
@@ -329,12 +331,12 @@ fun MediaSelectionView(
                     .size(40.dp)
                     .align(Alignment.CenterStart)
                     .momentsChromeGlass(CircleShape, interactive = true)
-                    .clickable { onCurrentFlowChange(CreatorFlow.TYPE_SELECTION) },
+                    .clickable(onClick = onDismiss),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                    contentDescription = null,
+                    Icons.Filled.Close,
+                    contentDescription = stringResource(R.string.common_close),
                     tint = contentColor,
                     modifier = Modifier.size(18.dp),
                 )
@@ -547,7 +549,8 @@ fun MediaSelectionView(
                     Modifier
                         .fillMaxSize()
                         .weight(1f)
-                        .padding(horizontal = 40.dp),
+                        .verticalScroll(rememberScrollState())
+                        .padding(start = 40.dp, end = 40.dp, bottom = 70.dp),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -607,7 +610,8 @@ fun MediaSelectionView(
                         .weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(1.dp),
                     verticalArrangement = Arrangement.spacedBy(1.dp),
-                    contentPadding = PaddingValues(bottom = 20.dp),
+                    // La última fila sube por encima de la barra de modos.
+                    contentPadding = PaddingValues(bottom = 90.dp),
                 ) {
                     items(mediaAssets, key = { it.id }) { asset ->
                         val selectedIndex = selectedAssetIds.indexOf(asset.id)

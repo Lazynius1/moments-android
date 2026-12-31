@@ -409,9 +409,11 @@ fun SingleMomentDetailView(
                                         location = payload.locationName.ifEmpty { null },
                                         locationCoordinate = coord,
                                         mediaItems = payload.mediaItems,
+                                        textMoment = payload.textMoment,
                                     )
                                     currentMoment = currentMoment.copy(
                                         content = payload.content,
+                                        textMoment = payload.textMoment ?: currentMoment.textMoment,
                                         audience = payload.audience,
                                         customListId = payload.customListId,
                                         location = payload.locationName.ifEmpty { null },

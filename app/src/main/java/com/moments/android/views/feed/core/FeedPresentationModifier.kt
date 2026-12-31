@@ -336,6 +336,7 @@ data class EditMomentPayload(
     val locationLatitude: Double? = null,
     val locationLongitude: Double? = null,
     val mediaItems: List<MediaItem>? = null,
+    val textMoment: com.moments.android.models.TextMomentContent? = null,
 )
 
 @Composable

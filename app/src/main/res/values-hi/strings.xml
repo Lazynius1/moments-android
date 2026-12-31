@@ -3053,4 +3053,20 @@
     <string name="story_audio_restricted_creator">क्रिएटर ने इस ऑडियो को सेव करने की अनुमति नहीं दी है।</string>
     <string name="story_audio_saved_confirmation">ऑडियो पसंदीदा में सेव किया गया</string>
     <string name="story_audio_unsaved_confirmation">ऑडियो पसंदीदा से हटा दिया गया</string>
+    <string name="creator_text_title">टेक्स्ट</string>
+    <string name="creator_publish">पब्लिश करें</string>
+    <string name="text_moment_placeholder">कुछ लिखें…</string>
+    <string name="text_moment_hide">टेक्स्ट छिपाएं</string>
+    <string name="text_moment_try_hint">पढ़ने के लिए दबाकर रखें और उंगली फिराएं</string>
+    <string name="text_moment_font_normal">सामान्य</string>
+    <string name="text_moment_font_elegant">सुरुचिपूर्ण</string>
+    <string name="text_moment_font_handwritten">हस्तलिखित</string>
+    <string name="text_moment_font_bold">दमदार</string>
+    <string name="text_moment_font_pixel">पिक्सेल</string>
+    <string name="text_moment_color_automatic">ऑटोमैटिक</string>
+    <string name="text_moment_color_pink">गुलाबी</string>
+    <string name="text_moment_color_orange">नारंगी</string>
+    <string name="text_moment_color_green">हरा</string>
+    <string name="text_moment_color_blue">नीला</string>
+    <string name="text_moment_color_purple">बैंगनी</string>
 </resources>

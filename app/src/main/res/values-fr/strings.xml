@@ -2501,4 +2501,20 @@ Pour toute question ou demande relative à la confidentialité, contactez-nous �
     <string name="story_audio_restricted_creator">Le créateur n\'a pas autorisé l\'enregistrement de cet audio.</string>
     <string name="story_audio_saved_confirmation">Audio ajouté aux favoris</string>
     <string name="story_audio_unsaved_confirmation">Audio retiré des favoris</string>
+    <string name="creator_text_title">Texte</string>
+    <string name="creator_publish">Publier</string>
+    <string name="text_moment_placeholder">Écrivez quelque chose…</string>
+    <string name="text_moment_hide">Masquer le texte</string>
+    <string name="text_moment_try_hint">Maintenez puis faites glisser le doigt pour le lire</string>
+    <string name="text_moment_font_normal">Normal</string>
+    <string name="text_moment_font_elegant">Élégant</string>
+    <string name="text_moment_font_handwritten">Manuscrit</string>
+    <string name="text_moment_font_bold">Fort</string>
+    <string name="text_moment_font_pixel">Pixel</string>
+    <string name="text_moment_color_automatic">Automatique</string>
+    <string name="text_moment_color_pink">Rose</string>
+    <string name="text_moment_color_orange">Orange</string>
+    <string name="text_moment_color_green">Vert</string>
+    <string name="text_moment_color_blue">Bleu</string>
+    <string name="text_moment_color_purple">Violet</string>
 </resources>

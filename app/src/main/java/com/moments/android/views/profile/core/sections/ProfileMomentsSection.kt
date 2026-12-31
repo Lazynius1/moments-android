@@ -264,6 +264,10 @@ private fun resolvedContentAudience(moment: Moment): ContentAudience {
 
 @Composable
 private fun ProfileThumbnailMedia(moment: Moment, size: Dp, cellWidth: Dp, cellHeight: Dp, descriptor: ProfileGridTileDescriptor) {
+    moment.textMoment?.let {
+        com.moments.android.views.feed.moments.TextMomentTile(it, Modifier.size(cellWidth, cellHeight))
+        return
+    }
     val primary = moment.primaryVisibleMediaItem
     val feedCrop = primary?.feedCrop
     val image = when {

@@ -404,7 +404,13 @@ data class Moment(
     // Etiqueta de contenido generado con IA
     val aiGenerated: Boolean = false,
     val aiLabelSource: String? = null,
+    /** Momento de texto: sin medios y con `content` vacío. */
+    val textMoment: TextMomentContent? = null,
 ) {
+    /** Texto por el que se puede buscar o filtrar; el oculto no se delata. */
+    val searchableText: String
+        get() = textMoment?.let { if (it.isHidden) "" else it.text } ?: content
+
     /** Ratio ancho/alto resuelto desde aspectRatio ("w:h") o la resolución de vídeo ("WxH"). */
     val resolvedAspectRatioValue: Float?
         get() = resolveAspectRatioValue(aspectRatio, videoResolution)
@@ -574,6 +580,7 @@ data class Moment(
             allowSharing = data["allowSharing"] as? Boolean ?: true,
             aiGenerated = data["aiGenerated"] as? Boolean ?: false,
             aiLabelSource = data["aiLabelSource"] as? String,
+            textMoment = TextMomentContent.from(data["textMoment"]),
         )
     }
 }
@@ -1690,6 +1697,7 @@ fun Moment.toMap(): Map<String, Any> = buildMap {
         aiLabelSource?.let { put("aiLabelSource", it) }
     }
     put("hasHiddenLayers", hasHiddenLayers); put("hiddenLayerCount", hiddenLayerCount)
+    textMoment?.let { put("textMoment", it.toMap()) }
     isModerationHidden?.let { put("isModerationHidden", it) }
     originalAudience?.let { put("originalAudience", it) }
     reviewRequired?.let { put("reviewRequired", it) }

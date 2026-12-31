@@ -2,6 +2,7 @@ package com.moments.android.models.cache
 
 import com.moments.android.models.MediaItem
 import com.moments.android.models.Moment
+import com.moments.android.models.TextMomentContent
 import com.moments.android.models.toMap
 import org.json.JSONArray
 import org.json.JSONObject
@@ -53,6 +54,7 @@ data class CachedMoment(
     val mediaItemsData: ByteArray? = null,
     val taggedUsersData: ByteArray? = null,
     val mentionedUsersData: ByteArray? = null,
+    val textMoment: TextMomentContent? = null,
     val lastSyncedAt: Date = Date(),
     /** `"feed"` | `"explore"` | `"profile"` (+ variantes profile_*) */
     val feedSection: String = "feed",
@@ -107,6 +109,7 @@ data class CachedMoment(
             gridPreviewBackground = gridPreviewBackground,
             hasHiddenLayers = hasHiddenLayers ?: false,
             hiddenLayerCount = hiddenLayerCount ?: 0,
+            textMoment = textMoment,
         )
     }
 
@@ -151,6 +154,7 @@ data class CachedMoment(
             Arrays.equals(mediaItemsData, other.mediaItemsData) &&
             Arrays.equals(taggedUsersData, other.taggedUsersData) &&
             Arrays.equals(mentionedUsersData, other.mentionedUsersData) &&
+            textMoment == other.textMoment &&
             lastSyncedAt == other.lastSyncedAt &&
             feedSection == other.feedSection
     }
@@ -194,6 +198,7 @@ data class CachedMoment(
         result = 31 * result + (mediaItemsData?.let { Arrays.hashCode(it) } ?: 0)
         result = 31 * result + (taggedUsersData?.let { Arrays.hashCode(it) } ?: 0)
         result = 31 * result + (mentionedUsersData?.let { Arrays.hashCode(it) } ?: 0)
+        result = 31 * result + (textMoment?.hashCode() ?: 0)
         result = 31 * result + lastSyncedAt.hashCode()
         result = 31 * result + feedSection.hashCode()
         return result
@@ -240,6 +245,7 @@ data class CachedMoment(
             mediaItemsData = encodeMediaItems(moment.mediaItems),
             taggedUsersData = encodeStringList(moment.taggedUsers),
             mentionedUsersData = encodeStringList(moment.mentionedUsers),
+            textMoment = moment.textMoment,
             lastSyncedAt = Date(),
             feedSection = section,
         )

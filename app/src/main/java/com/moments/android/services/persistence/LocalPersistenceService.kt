@@ -1264,6 +1264,7 @@ private fun encodeCachedMoment(cached: CachedMoment): JSONObject = JSONObject().
     cached.mediaItemsData?.let { put("mediaItemsData", Base64.getEncoder().encodeToString(it)) }
     cached.taggedUsersData?.let { put("taggedUsersData", Base64.getEncoder().encodeToString(it)) }
     cached.mentionedUsersData?.let { put("mentionedUsersData", Base64.getEncoder().encodeToString(it)) }
+    cached.textMoment?.let { put("textMoment", it.toJson()) }
     put("lastSyncedAt", cached.lastSyncedAt.time)
     put("feedSection", cached.feedSection)
 }
@@ -1308,6 +1309,7 @@ private fun decodeCachedMoment(obj: JSONObject): CachedMoment? = runCatching {
         mediaItemsData = obj.stringOrNull("mediaItemsData")?.let { Base64.getDecoder().decode(it) },
         taggedUsersData = obj.stringOrNull("taggedUsersData")?.let { Base64.getDecoder().decode(it) },
         mentionedUsersData = obj.stringOrNull("mentionedUsersData")?.let { Base64.getDecoder().decode(it) },
+        textMoment = com.moments.android.models.TextMomentContent.fromJson(obj.optJSONObject("textMoment")),
         lastSyncedAt = Date(obj.optLong("lastSyncedAt", System.currentTimeMillis())),
         feedSection = obj.optString("feedSection", "feed"),
     )

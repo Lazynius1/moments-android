@@ -14,6 +14,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.moments.android.models.MediaItem
 import com.moments.android.models.Moment
+import com.moments.android.models.TextMomentContent
 import com.moments.android.models.Story
 import com.moments.android.services.cache.VideoPreloader
 import com.moments.android.services.content.BackendFeedService
@@ -997,6 +998,7 @@ class FeedViewModel : ViewModel() {
         aspectRatio = aspectRatio,
         timestamp = Date(timestamp),
         isArchived = isArchived,
+        textMoment = textMoment,
     )
 
     /**
@@ -1006,6 +1008,7 @@ class FeedViewModel : ViewModel() {
     private fun Moment.toFeedMoment(): FeedMoment {
         val visible = visibleMediaItems
         val resolved: List<com.moments.android.models.MediaItem> = when {
+            textMoment != null -> emptyList()
             visible.isNotEmpty() -> visible
             !shouldUseLegacyMediaFallback -> listOf(
                 com.moments.android.models.MediaItem(
@@ -1082,6 +1085,7 @@ class FeedViewModel : ViewModel() {
             thumbnailUrl = thumbnailUrl,
             imagePath = imagePath,
             videoDuration = videoDuration,
+            textMoment = textMoment,
         )
     }
 
@@ -1143,6 +1147,7 @@ class FeedViewModel : ViewModel() {
         }
         hash = 31 * hash + ((data["commentCount"] as? Number)?.toInt() ?: 0)
         hash = 31 * hash + (data["content"] as? String).orEmpty().hashCode()
+        hash = 31 * hash + (data["textMoment"]?.hashCode() ?: 0)
         hash = 31 * hash + ((data["timestamp"] as? Number)?.toLong() ?: 0L).hashCode()
         hash = 31 * hash + (data["imageUrl"] as? String).orEmpty().hashCode()
         hash = 31 * hash + (data["videoUrl"] as? String).orEmpty().hashCode()
@@ -1176,6 +1181,7 @@ class FeedViewModel : ViewModel() {
         fun patch(list: List<FeedMoment>): List<FeedMoment> = list.map { m ->
             if (m.id != momentId) m else m.copy(
                 content = data["content"] as? String ?: m.content,
+                textMoment = TextMomentContent.from(data["textMoment"]) ?: m.textMoment,
                 commentCount = (data["commentCount"] as? Number)?.toInt() ?: m.commentCount,
                 reactionCount = if (reactionCount >= 0) reactionCount else m.reactionCount,
                 hasHiddenLayers = data["hasHiddenLayers"] as? Boolean ?: m.hasHiddenLayers,
@@ -1270,6 +1276,7 @@ class FeedViewModel : ViewModel() {
                         .put("customListId", m.customListId)
                         .also { obj ->
                             m.isArchived?.let { obj.put("isArchived", it) }
+                            m.textMoment?.let { obj.put("textMoment", it.toJson()) }
                             if (m.aiGenerated) {
                                 obj.put("aiGenerated", true)
                                 m.aiLabelSource?.let { obj.put("aiLabelSource", it) }
@@ -1394,6 +1401,7 @@ class FeedViewModel : ViewModel() {
                                 customListId = o.optString("customListId").ifBlank { null },
                                 isArchived = if (o.has("isArchived")) o.optBoolean("isArchived") else null,
                                 locationCoordinate = locationCoordinate,
+                                textMoment = TextMomentContent.fromJson(o.optJSONObject("textMoment")),
                             ),
                         )
                     }

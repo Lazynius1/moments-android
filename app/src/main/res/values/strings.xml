@@ -3087,4 +3087,20 @@ For privacy questions or requests, contact us at soporte@momentsapp.app or visit
     <string name="whats_new_section_more_120">And more</string>
     <string name="whats_new_button_120">Explore Moments 1.2.0</string>
     <string name="whats_new_note_closing_120">Thanks for coming along on this journey! ⚡🤖</string>
+    <string name="creator_text_title">Text</string>
+    <string name="creator_publish">Publish</string>
+    <string name="text_moment_placeholder">Write something…</string>
+    <string name="text_moment_hide">Hide text</string>
+    <string name="text_moment_try_hint">Press and hold, then slide your finger to read it</string>
+    <string name="text_moment_font_normal">Normal</string>
+    <string name="text_moment_font_elegant">Elegant</string>
+    <string name="text_moment_font_handwritten">Handwritten</string>
+    <string name="text_moment_font_bold">Bold</string>
+    <string name="text_moment_font_pixel">Pixel</string>
+    <string name="text_moment_color_automatic">Automatic</string>
+    <string name="text_moment_color_pink">Pink</string>
+    <string name="text_moment_color_orange">Orange</string>
+    <string name="text_moment_color_green">Green</string>
+    <string name="text_moment_color_blue">Blue</string>
+    <string name="text_moment_color_purple">Purple</string>
 </resources>

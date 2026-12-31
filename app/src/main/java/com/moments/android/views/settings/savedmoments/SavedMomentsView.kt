@@ -192,7 +192,7 @@ fun SavedMomentsView(
             val q = query.lowercase()
             list = list.filter {
                 it.username.lowercase().contains(q) ||
-                    it.content.lowercase().contains(q) ||
+                    it.searchableText.lowercase().contains(q) ||
                     (it.location?.lowercase()?.contains(q) == true)
             }
         }
@@ -204,7 +204,7 @@ fun SavedMomentsView(
         list = when (collectionFilter) {
             SavedCollectionFilter.ALL -> list
             SavedCollectionFilter.LOCATION -> list.filter { !it.location.isNullOrEmpty() }
-            SavedCollectionFilter.TEXT -> list.filter { it.content.trim().isNotEmpty() }
+            SavedCollectionFilter.TEXT -> list.filter { it.content.isNotBlank() || it.textMoment != null }
             SavedCollectionFilter.MULTIPLE -> list.filter { (it.mediaItems?.size ?: 0) > 1 }
         }
         when (sortMode) {
@@ -1237,6 +1237,10 @@ private fun SavedMomentGridCard(
 
 @Composable
 private fun SavedMomentPreview(moment: Moment, isRestricted: Boolean, isDark: Boolean) {
+    moment.textMoment?.let {
+        com.moments.android.views.feed.moments.TextMomentTile(it)
+        return
+    }
     val media = moment.primaryVisibleMediaItem
     when {
         media != null && media.type == MediaItem.MediaType.VIDEO -> {

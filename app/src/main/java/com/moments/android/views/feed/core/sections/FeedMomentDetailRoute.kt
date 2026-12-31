@@ -219,5 +219,6 @@ private fun Moment.toFeedMoment(): FeedMoment {
         customListId = customListId,
         isArchived = isArchived,
         locationCoordinate = locationCoordinate,
+        textMoment = textMoment,
     )
 }

@@ -2459,4 +2459,20 @@ Per a preguntes o sol·licituds de privacitat, contacta amb nosaltres a soporte@
     <string name="whats_new_section_more_120">I a més</string>
     <string name="whats_new_button_120">Explora Moments 1.2.0</string>
     <string name="whats_new_note_closing_120">Gràcies per fer aquest viatge amb nosaltres! ⚡🤖</string>
+    <string name="creator_text_title">Text</string>
+    <string name="creator_publish">Publicar</string>
+    <string name="text_moment_placeholder">Escriu alguna cosa…</string>
+    <string name="text_moment_hide">Amagar el text</string>
+    <string name="text_moment_try_hint">Mantén premut i passa el dit per llegir-lo</string>
+    <string name="text_moment_font_normal">Normal</string>
+    <string name="text_moment_font_elegant">Elegant</string>
+    <string name="text_moment_font_handwritten">A mà</string>
+    <string name="text_moment_font_bold">Forta</string>
+    <string name="text_moment_font_pixel">Píxel</string>
+    <string name="text_moment_color_automatic">Automàtic</string>
+    <string name="text_moment_color_pink">Rosa</string>
+    <string name="text_moment_color_orange">Taronja</string>
+    <string name="text_moment_color_green">Verd</string>
+    <string name="text_moment_color_blue">Blau</string>
+    <string name="text_moment_color_purple">Lila</string>
 </resources>

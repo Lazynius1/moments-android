@@ -3053,4 +3053,20 @@
     <string name="story_audio_restricted_creator">크리에이터가 이 오디오의 저장을 허용하지 않았어요.</string>
     <string name="story_audio_saved_confirmation">오디오를 즐겨찾기에 저장했어요</string>
     <string name="story_audio_unsaved_confirmation">오디오를 즐겨찾기에서 삭제했어요</string>
+    <string name="creator_text_title">텍스트</string>
+    <string name="creator_publish">게시</string>
+    <string name="text_moment_placeholder">무엇이든 써 보세요…</string>
+    <string name="text_moment_hide">텍스트 숨기기</string>
+    <string name="text_moment_try_hint">길게 누른 채 손가락으로 문질러 읽어 보세요</string>
+    <string name="text_moment_font_normal">기본</string>
+    <string name="text_moment_font_elegant">우아하게</string>
+    <string name="text_moment_font_handwritten">손글씨</string>
+    <string name="text_moment_font_bold">강하게</string>
+    <string name="text_moment_font_pixel">픽셀</string>
+    <string name="text_moment_color_automatic">자동</string>
+    <string name="text_moment_color_pink">분홍</string>
+    <string name="text_moment_color_orange">주황</string>
+    <string name="text_moment_color_green">초록</string>
+    <string name="text_moment_color_blue">파랑</string>
+    <string name="text_moment_color_purple">보라</string>
 </resources>

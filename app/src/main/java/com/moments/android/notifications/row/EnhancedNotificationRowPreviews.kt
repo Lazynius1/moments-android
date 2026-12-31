@@ -2,6 +2,10 @@ package com.moments.android.notifications.row
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Notes
+import androidx.compose.material.icons.outlined.Photo
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -11,9 +15,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.moments.android.models.Moment
 import com.moments.android.models.MomentsNotification
 import com.moments.android.models.NotificationType
 import com.moments.android.models.Story
+import com.moments.android.models.TextMomentContent
 import com.moments.android.notifications.components.NotificationMomentThumbnail
 import com.moments.android.notifications.components.NotificationStoryThumbnailView
 import com.moments.android.notifications.core.NotificationGroup
@@ -134,13 +140,13 @@ object EnhancedNotificationRowPreviews {
     /**
      * ≡ fetchMomentPreview (en +Follow.swift iOS) — owner = momentAuthorId ?? currentUser.
      */
-    suspend fun fetchMomentPreview(momentId: String, authorId: String?): String? {
+    suspend fun fetchMomentPreview(momentId: String, authorId: String?): Moment? {
         val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: return null
         val owner = authorId?.trim().orEmpty().ifEmpty { currentUid }
         return withContext(Dispatchers.IO) {
             runCatching {
-                FirestoreService().fetchMoment(momentId, owner).previewImageURLString
-            }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+                FirestoreService().fetchMoment(momentId, owner)
+            }.getOrNull()
         }
     }
 
@@ -156,11 +162,14 @@ object EnhancedNotificationRowPreviews {
     ) {
         val first = group.notifications.first()
         var imagePath by remember(first.id) { mutableStateOf<String?>(null) }
+        var textMoment by remember(first.id) { mutableStateOf<TextMomentContent?>(null) }
         var loadFailed by remember(first.id) { mutableStateOf(false) }
 
         LaunchedEffect(first.momentId, first.targetAuthorId) {
             val momentId = first.momentId ?: return@LaunchedEffect
-            val path = fetchMomentPreview(momentId, momentAuthorId(first))
+            val moment = fetchMomentPreview(momentId, momentAuthorId(first))
+            textMoment = moment?.textMoment
+            val path = moment?.previewImageURLString?.trim()?.takeIf { it.isNotEmpty() }
             if (path != null) {
                 imagePath = path
                 loadFailed = false
@@ -174,6 +183,11 @@ object EnhancedNotificationRowPreviews {
             NotificationMomentThumbnail(
                 imageUrl = if (loadFailed) null else imagePath,
                 isDark = isDark,
+                placeholderIcon = when (textMoment?.isHidden) {
+                    true -> Icons.Outlined.VisibilityOff
+                    false -> Icons.AutoMirrored.Outlined.Notes
+                    null -> Icons.Outlined.Photo
+                },
             )
         }
     }

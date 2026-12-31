@@ -2460,4 +2460,20 @@ Bei Fragen oder Anfragen zum Datenschutz kontaktiere uns unter soporte@momentsap
     <string name="story_audio_restricted_creator">Der Ersteller hat das Speichern dieses Audios nicht erlaubt.</string>
     <string name="story_audio_saved_confirmation">Audio zu Favoriten hinzugefügt</string>
     <string name="story_audio_unsaved_confirmation">Audio aus Favoriten entfernt</string>
+    <string name="creator_text_title">Text</string>
+    <string name="creator_publish">Veröffentlichen</string>
+    <string name="text_moment_placeholder">Schreib etwas …</string>
+    <string name="text_moment_hide">Text verbergen</string>
+    <string name="text_moment_try_hint">Gedrückt halten und mit dem Finger darüberfahren</string>
+    <string name="text_moment_font_normal">Normal</string>
+    <string name="text_moment_font_elegant">Elegant</string>
+    <string name="text_moment_font_handwritten">Handschrift</string>
+    <string name="text_moment_font_bold">Kräftig</string>
+    <string name="text_moment_font_pixel">Pixel</string>
+    <string name="text_moment_color_automatic">Automatisch</string>
+    <string name="text_moment_color_pink">Rosa</string>
+    <string name="text_moment_color_orange">Orange</string>
+    <string name="text_moment_color_green">Grün</string>
+    <string name="text_moment_color_blue">Blau</string>
+    <string name="text_moment_color_purple">Lila</string>
 </resources>

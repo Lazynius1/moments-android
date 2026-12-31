@@ -3053,4 +3053,20 @@ Bu izinleri cihazının ayarlarından değiştirebilirsin. İzinleri kapatırsan
     <string name="story_audio_restricted_creator">İçerik üreticisi bu sesin kaydedilmesine izin vermedi.</string>
     <string name="story_audio_saved_confirmation">Ses favorilere kaydedildi</string>
     <string name="story_audio_unsaved_confirmation">Ses favorilerden kaldırıldı</string>
+    <string name="creator_text_title">Metin</string>
+    <string name="creator_publish">Yayınla</string>
+    <string name="text_moment_placeholder">Bir şeyler yaz…</string>
+    <string name="text_moment_hide">Metni gizle</string>
+    <string name="text_moment_try_hint">Okumak için basılı tut ve parmağını kaydır</string>
+    <string name="text_moment_font_normal">Normal</string>
+    <string name="text_moment_font_elegant">Zarif</string>
+    <string name="text_moment_font_handwritten">El yazısı</string>
+    <string name="text_moment_font_bold">Güçlü</string>
+    <string name="text_moment_font_pixel">Piksel</string>
+    <string name="text_moment_color_automatic">Otomatik</string>
+    <string name="text_moment_color_pink">Pembe</string>
+    <string name="text_moment_color_orange">Turuncu</string>
+    <string name="text_moment_color_green">Yeşil</string>
+    <string name="text_moment_color_blue">Mavi</string>
+    <string name="text_moment_color_purple">Mor</string>
 </resources>

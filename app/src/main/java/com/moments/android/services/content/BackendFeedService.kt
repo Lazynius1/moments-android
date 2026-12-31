@@ -7,6 +7,7 @@ import com.moments.android.extensions.optStringOrNull
 import com.moments.android.models.HighlightedStory
 import com.moments.android.models.MediaItem
 import com.moments.android.models.Moment
+import com.moments.android.models.TextMomentContent
 import com.moments.android.models.StickerData
 import com.moments.android.models.Story
 import com.moments.android.models.StoryTextOverlayMetadata
@@ -111,6 +112,7 @@ data class FeedMoment(
     val taggedUsers: List<String> = emptyList(),
     /** Paridad iOS `Moment.isModerationHidden` — lock audiencia. */
     val isModerationHidden: Boolean = false,
+    val textMoment: TextMomentContent? = null,
 ) {
     /** Paridad iOS `Moment.visibleMediaItems`. */
     val visibleMediaItems: List<FeedMediaItem>
@@ -291,6 +293,7 @@ object BackendFeedService {
         val body = buildMap {
             put("feedType", feedType)
             put("limit", limit)
+            put("supportsTextMoments", true)
             if (feedType == "forYou") {
                 put("rankingVersion", 2)
                 put("affinityScores", AffinityTracker.recommendationScores())
@@ -351,6 +354,7 @@ object BackendFeedService {
             cursor?.let { put("cursor", it.toProfileCursorJson()) }
             targetUserId?.trim()?.takeIf { it.isNotEmpty() }?.let { put("targetUserId", it) }
             if (includeTotalCount) put("includeTotalCount", true)
+            put("supportsTextMoments", true)
         }
         return postFunction("getProfileMomentsPage", body)?.let { json ->
             recordSuccess()
@@ -697,6 +701,7 @@ private fun JSONObject.toFeedMoment(): FeedMoment {
         thumbnailUrl = stringOrNull("thumbnailUrl"),
         imagePath = stringOrNull("imageUrl") ?: stringOrNull("imagePath"),
         videoDuration = optDoubleOrNull("videoDuration"),
+        textMoment = TextMomentContent.fromJson(optJSONObject("textMoment")),
     )
 }
 
@@ -793,6 +798,7 @@ private fun JSONObject.toMoment(): Moment {
         gridPreviewBackground = stringOrNull("gridPreviewBackground"),
         hasHiddenLayers = optBoolean("hasHiddenLayers"),
         hiddenLayerCount = optInt("hiddenLayerCount"),
+        textMoment = TextMomentContent.fromJson(optJSONObject("textMoment")),
     )
 }
 

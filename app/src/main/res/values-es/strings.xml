@@ -2887,4 +2887,20 @@ Para preguntas o solicitudes de privacidad, contacta con nosotros en soporte@mom
     <string name="whats_new_section_more_120">Y además</string>
     <string name="whats_new_button_120">Explorar Moments 1.2.0</string>
     <string name="whats_new_note_closing_120">¡Gracias por acompañarnos en este viaje! ⚡🤖</string>
+    <string name="creator_text_title">Texto</string>
+    <string name="creator_publish">Publicar</string>
+    <string name="text_moment_placeholder">Escribe algo…</string>
+    <string name="text_moment_hide">Ocultar texto</string>
+    <string name="text_moment_try_hint">Mantén pulsado y pasa el dedo para leerlo</string>
+    <string name="text_moment_font_normal">Normal</string>
+    <string name="text_moment_font_elegant">Elegante</string>
+    <string name="text_moment_font_handwritten">A mano</string>
+    <string name="text_moment_font_bold">Fuerte</string>
+    <string name="text_moment_font_pixel">Píxel</string>
+    <string name="text_moment_color_automatic">Automático</string>
+    <string name="text_moment_color_pink">Rosa</string>
+    <string name="text_moment_color_orange">Naranja</string>
+    <string name="text_moment_color_green">Verde</string>
+    <string name="text_moment_color_blue">Azul</string>
+    <string name="text_moment_color_purple">Morado</string>
 </resources>

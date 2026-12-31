@@ -388,6 +388,7 @@ class ProfileViewModel(
                 } else {
                     it.copy(
                         content = payload.content,
+                        textMoment = payload.textMoment ?: it.textMoment,
                         audience = payload.audience,
                         customListId = payload.customListId,
                         taggedUsers = payload.taggedUsers.ifEmpty { null },

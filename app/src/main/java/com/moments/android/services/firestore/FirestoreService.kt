@@ -796,6 +796,7 @@ class FirestoreService(
         location: String?,
         locationCoordinate: Moment.LocationCoordinate?,
         mediaItems: List<MediaItem>? = null,
+        textMoment: com.moments.android.models.TextMomentContent? = null,
     ) {
         val momentRef = db.collection("users").document(userId).collection("moments").document(momentId)
         val updateData = buildMap<String, Any> {
@@ -817,6 +818,7 @@ class FirestoreService(
                 ))
             } else put("locationCoordinate", FieldValue.delete())
             mediaItems?.let { put("mediaItems", serializedMediaItems(it)) }
+            textMoment?.let { put("textMoment", it.toMap()) }
         }
         momentRef.update(updateData).await()
         if (audience == ContentAudience.CUSTOM.raw && !customViewers.isNullOrEmpty()) {

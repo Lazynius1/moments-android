@@ -75,7 +75,7 @@ class MomentsTabSwipeState {
     var isCreatorOpen by mutableStateOf(false)
         internal set
 
-    /** El creador está en su pantalla inicial (o la cámara de historias): se puede volver con el gesto. */
+    /** El creador está en la cámara de historias: se puede volver con el gesto. */
     var creatorAtRoot by mutableStateOf(true)
 
     /** Durante el gesto la pestaña cambia sin la animación de la navegación. */

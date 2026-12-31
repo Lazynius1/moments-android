@@ -1068,4 +1068,5 @@ private fun FeedMoment.toDomainMoment(): Moment = Moment(
     isArchived = isArchived,
     aiGenerated = aiGenerated,
     aiLabelSource = aiLabelSource,
+    textMoment = textMoment,
 )

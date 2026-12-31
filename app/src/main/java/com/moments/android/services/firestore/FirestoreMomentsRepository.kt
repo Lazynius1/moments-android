@@ -8,6 +8,7 @@ import com.google.firebase.firestore.Query
 import com.moments.android.views.feed.maps.MapVisibilityPolicy
 import com.moments.android.models.MediaItem
 import com.moments.android.models.Moment
+import com.moments.android.models.TextMomentContent
 import com.moments.android.models.MomentGridPreviewSettings
 import com.moments.android.models.SavePayload
 import com.moments.android.models.cache.CachedAction
@@ -350,6 +351,7 @@ suspend fun FirestoreService.createMomentWithVisibility(
     momentId: String? = null,
     aiGenerated: Boolean = false,
     aiLabelSource: String? = null,
+    textMoment: TextMomentContent? = null,
 ): String {
     val resolvedMomentId = momentId ?: UUID.randomUUID().toString()
     if (audience == ContentAudience.CUSTOM && !customViewers.isNullOrEmpty()) {
@@ -362,6 +364,7 @@ suspend fun FirestoreService.createMomentWithVisibility(
         includeMapVisibility = true,
         aiGenerated = aiGenerated,
         aiLabelSource = aiLabelSource,
+        textMoment = textMoment,
     )
 }
 
@@ -411,6 +414,7 @@ private suspend fun FirestoreService.createMomentDocument(
     includeMapVisibility: Boolean,
     aiGenerated: Boolean = false,
     aiLabelSource: String? = null,
+    textMoment: TextMomentContent? = null,
 ): String {
     val user = fetchUser(userId)
     val imagePath = mediaItems.firstOrNull { it.type == MediaItem.MediaType.IMAGE }?.url
@@ -441,6 +445,7 @@ private suspend fun FirestoreService.createMomentDocument(
         scheduledDate = scheduledDate,
         aiGenerated = aiGenerated,
         aiLabelSource = if (aiGenerated) aiLabelSource else null,
+        textMoment = textMoment,
     )
     val momentData = moment.toMap().toMutableMap()
     momentData["mediaItems"] = serializedMediaItems(mediaItems)

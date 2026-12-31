@@ -3053,4 +3053,20 @@
     <string name="story_audio_restricted_creator">創作者不允許儲存這段音訊。</string>
     <string name="story_audio_saved_confirmation">音訊已儲存至最愛</string>
     <string name="story_audio_unsaved_confirmation">音訊已從最愛中移除</string>
+    <string name="creator_text_title">文字</string>
+    <string name="creator_publish">發布</string>
+    <string name="text_moment_placeholder">寫點什麼…</string>
+    <string name="text_moment_hide">隱藏文字</string>
+    <string name="text_moment_try_hint">按住並滑動手指即可閱讀</string>
+    <string name="text_moment_font_normal">一般</string>
+    <string name="text_moment_font_elegant">優雅</string>
+    <string name="text_moment_font_handwritten">手寫</string>
+    <string name="text_moment_font_bold">粗獷</string>
+    <string name="text_moment_font_pixel">像素</string>
+    <string name="text_moment_color_automatic">自動</string>
+    <string name="text_moment_color_pink">粉紅</string>
+    <string name="text_moment_color_orange">橘色</string>
+    <string name="text_moment_color_green">綠色</string>
+    <string name="text_moment_color_blue">藍色</string>
+    <string name="text_moment_color_purple">紫色</string>
 </resources>

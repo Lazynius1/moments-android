@@ -544,6 +544,7 @@ fun LocationMomentDetailView(
                                         location = payload.locationName.ifEmpty { null },
                                         locationCoordinate = coord,
                                         mediaItems = payload.mediaItems,
+                                        textMoment = payload.textMoment,
                                     )
                                     val refreshed = runCatching {
                                         firestore.fetchMoment(editing.id, editing.authorId)
@@ -652,5 +653,6 @@ internal fun Moment.toFeedMomentForMap(): FeedMoment {
         customListId = customListId,
         isArchived = isArchived,
         locationCoordinate = locationCoordinate,
+        textMoment = textMoment,
     )
 }

@@ -109,6 +109,7 @@ fun FeedMoment.toIndexMoment(): Moment = Moment(
     aspectRatio = aspectRatio,
     timestamp = Date(timestamp),
     isArchived = isArchived,
+    textMoment = textMoment,
     mediaItems = mediaItems.map { item ->
         MediaItem(
             id = item.id,

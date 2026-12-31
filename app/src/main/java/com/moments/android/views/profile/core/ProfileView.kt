@@ -733,6 +733,7 @@ private suspend fun updateOwnMoment(
                 null
             },
             mediaItems = payload.mediaItems,
+            textMoment = payload.textMoment,
         )
         // Reaplicar por si refresh anterior dejó algo stale; luego sync remoto.
         viewModel.applyMomentEdit(momentId, payload)

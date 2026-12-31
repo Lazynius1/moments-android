@@ -416,6 +416,10 @@ fun ProfileSavedMomentThumbnail(
 
 @Composable
 private fun ProfileSavedThumbnailMedia(moment: Moment, size: Dp) {
+    moment.textMoment?.let {
+        com.moments.android.views.feed.moments.TextMomentTile(it)
+        return
+    }
     val primary = moment.primaryVisibleMediaItem
     val feedCrop = primary?.feedCrop
     when {

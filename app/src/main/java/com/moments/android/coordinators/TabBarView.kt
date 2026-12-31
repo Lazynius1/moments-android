@@ -388,6 +388,7 @@ fun TabBarScreen(
                             },
                             isCreatingStory = isCreatingStory,
                             onIsCreatingStoryChange = { isCreatingStory = it },
+                            openInStoryMode = true,
                             onAtRootChange = { tabSwipe.creatorAtRoot = it },
                         )
                     }

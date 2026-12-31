@@ -354,6 +354,7 @@ fun FeedView(
                     location = payload.locationName.ifEmpty { null },
                     locationCoordinate = coord,
                     mediaItems = payload.mediaItems,
+                    textMoment = payload.textMoment,
                 )
             }
             showEditSheet = false

@@ -3,6 +3,7 @@ package com.moments.android.views.settings
 import android.content.Context
 import com.moments.android.MomentsApplication
 import com.moments.android.models.Moment
+import com.moments.android.models.TextMomentContent
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Date
@@ -28,6 +29,7 @@ data class CachedReactionPayload(
     val momentUsername: String? = null,
     val momentAuthorId: String? = null,
     val momentAudience: String? = null,
+    val textMoment: TextMomentContent? = null,
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
@@ -43,6 +45,7 @@ data class CachedReactionPayload(
         putOpt("momentUsername", momentUsername)
         putOpt("momentAuthorId", momentAuthorId)
         putOpt("momentAudience", momentAudience)
+        putOpt("textMoment", textMoment?.toJson())
     }
 
     companion object {
@@ -60,6 +63,7 @@ data class CachedReactionPayload(
             momentUsername = json.optStringOrNull("momentUsername"),
             momentAuthorId = json.optStringOrNull("momentAuthorId"),
             momentAudience = json.optStringOrNull("momentAudience"),
+            textMoment = TextMomentContent.fromJson(json.optJSONObject("textMoment")),
         )
     }
 }
@@ -79,6 +83,7 @@ data class CachedCommentPayload(
     val momentUsername: String? = null,
     val momentAuthorId: String? = null,
     val momentAudience: String? = null,
+    val textMoment: TextMomentContent? = null,
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)
@@ -95,6 +100,7 @@ data class CachedCommentPayload(
         putOpt("momentUsername", momentUsername)
         putOpt("momentAuthorId", momentAuthorId)
         putOpt("momentAudience", momentAudience)
+        putOpt("textMoment", textMoment?.toJson())
     }
 
     companion object {
@@ -113,6 +119,7 @@ data class CachedCommentPayload(
             momentUsername = json.optStringOrNull("momentUsername"),
             momentAuthorId = json.optStringOrNull("momentAuthorId"),
             momentAudience = json.optStringOrNull("momentAudience"),
+            textMoment = TextMomentContent.fromJson(json.optJSONObject("textMoment")),
         )
     }
 }
@@ -138,6 +145,7 @@ object ActivityCache {
         authorId: String?,
         id: String,
         audience: String?,
+        textMoment: TextMomentContent?,
     ): Moment = Moment(
         id = id,
         authorId = authorId.orEmpty(),
@@ -162,6 +170,7 @@ object ActivityCache {
         disableComments = false,
         hideLikeCounts = false,
         allowSharing = true,
+        textMoment = textMoment,
     )
 
     private fun writeArray(key: String, items: List<JSONObject>) {
@@ -195,6 +204,7 @@ object ActivityCache {
                     momentUsername = item.moment?.username,
                     momentAuthorId = item.moment?.authorId,
                     momentAudience = item.moment?.audience,
+                    textMoment = item.moment?.textMoment,
                 ).toJson()
             },
         )
@@ -224,6 +234,7 @@ object ActivityCache {
                     momentUsername = item.moment?.username,
                     momentAuthorId = item.moment?.authorId,
                     momentAudience = item.moment?.audience,
+                    textMoment = item.moment?.textMoment,
                 ).toJson()
             },
         )
@@ -249,6 +260,7 @@ object ActivityCache {
                         payload.momentAuthorId,
                         payload.momentId,
                         payload.momentAudience,
+                        payload.textMoment,
                     ),
                     canView = payload.canView,
                 )
@@ -281,6 +293,7 @@ object ActivityCache {
                     momentUsername = item.moment?.username,
                     momentAuthorId = item.moment?.authorId,
                     momentAudience = item.moment?.audience,
+                    textMoment = item.moment?.textMoment,
                 ).toJson()
             },
         )
@@ -315,6 +328,7 @@ object ActivityCache {
             momentAuthorId,
             momentId,
             momentAudience,
+            textMoment,
         ),
         canView = canView,
     )

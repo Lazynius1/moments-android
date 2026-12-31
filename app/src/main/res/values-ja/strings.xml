@@ -3053,4 +3053,20 @@
     <string name="story_audio_restricted_creator">クリエイターがこのオーディオの保存を許可していません。</string>
     <string name="story_audio_saved_confirmation">オーディオをお気に入りに保存しました</string>
     <string name="story_audio_unsaved_confirmation">オーディオをお気に入りから削除しました</string>
+    <string name="creator_text_title">テキスト</string>
+    <string name="creator_publish">投稿する</string>
+    <string name="text_moment_placeholder">何か書いてみよう…</string>
+    <string name="text_moment_hide">テキストを隠す</string>
+    <string name="text_moment_try_hint">長押しして指でなぞると読めます</string>
+    <string name="text_moment_font_normal">標準</string>
+    <string name="text_moment_font_elegant">エレガント</string>
+    <string name="text_moment_font_handwritten">手書き</string>
+    <string name="text_moment_font_bold">太字</string>
+    <string name="text_moment_font_pixel">ピクセル</string>
+    <string name="text_moment_color_automatic">自動</string>
+    <string name="text_moment_color_pink">ピンク</string>
+    <string name="text_moment_color_orange">オレンジ</string>
+    <string name="text_moment_color_green">グリーン</string>
+    <string name="text_moment_color_blue">ブルー</string>
+    <string name="text_moment_color_purple">パープル</string>
 </resources>

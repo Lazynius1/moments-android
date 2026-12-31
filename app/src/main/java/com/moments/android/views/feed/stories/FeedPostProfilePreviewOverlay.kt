@@ -718,7 +718,10 @@ private fun FeedPostProfilePreviewMomentThumb(moment: Moment, size: Dp) {
     Box(contentAlignment = Alignment.BottomStart) {
         GridPreviewThumbnailFrame(size = size, settings = moment.gridPreviewSettings) { transform ->
             val url = moment.previewImageURLString
-            if (!url.isNullOrBlank()) {
+            val textMoment = moment.textMoment
+            if (textMoment != null) {
+                com.moments.android.views.feed.moments.TextMomentTile(textMoment)
+            } else if (!url.isNullOrBlank()) {
                 AsyncImage(
                     model = url,
                     contentDescription = null,

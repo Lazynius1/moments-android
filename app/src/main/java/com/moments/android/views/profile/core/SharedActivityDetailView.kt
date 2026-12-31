@@ -1146,7 +1146,10 @@ private fun SharedReactionTile(
         val url = media?.thumbnailUrl?.takeIf { it.isNotBlank() }
             ?: media?.url?.takeIf { it.isNotBlank() }
             ?: item.moment?.previewImageURLString
-        if (url != null) {
+        val textMoment = item.moment?.textMoment
+        if (textMoment != null) {
+            com.moments.android.views.feed.moments.TextMomentTile(textMoment)
+        } else if (url != null) {
             AsyncImage(
                 model = coil.request.ImageRequest.Builder(androidx.compose.ui.platform.LocalContext.current)
                     .data(url)
@@ -1308,6 +1311,7 @@ private fun SharedCommentPreview(item: ActivityCommentItem) {
             .clip(RoundedCornerShape(8.dp))
             .background(Color.Black.copy(0.10f)),
     ) {
+        item.moment?.textMoment?.let { com.moments.android.views.feed.moments.TextMomentTile(it) }
         val media = item.moment?.primaryVisibleMediaItem
         val url = media?.thumbnailUrl?.takeIf { it.isNotBlank() }
             ?: media?.url?.takeIf { it.isNotBlank() }

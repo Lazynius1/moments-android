@@ -24,6 +24,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -259,6 +260,8 @@ fun NotificationMomentThumbnail(
     imageUrl: String?,
     isDark: Boolean,
     modifier: Modifier = Modifier,
+    /** Icono cuando no hay imagen; los momentos de texto no enseñan aquí su contenido. */
+    placeholderIcon: ImageVector = Icons.Outlined.Photo,
 ) {
     val corner = RoundedCornerShape(8.dp)
     val stroke = if (isDark) Color.White.copy(alpha = 0.2f) else Color.Black.copy(alpha = 0.1f)
@@ -279,7 +282,7 @@ fun NotificationMomentThumbnail(
             )
         } else {
             Icon(
-                imageVector = Icons.Outlined.Photo,
+                imageVector = placeholderIcon,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
                 tint = if (isDark) Color.White.copy(alpha = 0.6f) else Color.Black.copy(alpha = 0.5f),

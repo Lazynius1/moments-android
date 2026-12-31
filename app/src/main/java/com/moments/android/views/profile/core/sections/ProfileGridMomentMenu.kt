@@ -221,6 +221,10 @@ private fun ProfileGridHeroMedia(
     aspectRatio: Float,
     secondaryText: Color,
 ) {
+    moment.textMoment?.let {
+        com.moments.android.views.feed.moments.TextMomentTile(it)
+        return
+    }
     val feedCrop = media?.feedCrop
     val videoAspect = media?.resolvedAspectRatioValue ?: aspectRatio
     when {
