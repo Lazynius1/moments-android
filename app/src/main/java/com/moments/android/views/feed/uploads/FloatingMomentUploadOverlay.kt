@@ -48,6 +48,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -78,6 +79,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moments.android.R
 import com.moments.android.extensions.momentsChromeGlass
+import com.moments.android.services.network.NetworkMonitor
 import com.moments.android.utilities.HapticManager
 import com.moments.android.views.creator.BackgroundMomentUploadService
 import com.moments.android.views.creator.UploadingMoment
@@ -579,7 +581,7 @@ private fun ExpandedPanel(
 ) {
     val title = content.ifBlank { stringResource(R.string.feed_uploading_new_moment) }
     val detail = detailText(status, mediaCount, currentIndex, errorMessage, isText)
-    val label = statusLabel(status)
+    val label = statusLabel(if (isText && status == UploadStatus.Uploading) UploadStatus.Processing else status)
 
     Row(
         Modifier
@@ -749,12 +751,18 @@ private fun detailText(
     return when (status) {
         UploadStatus.Initializing -> stringResource(R.string.feed_uploading_initializing)
         UploadStatus.Compressing -> stringResource(R.string.feed_uploading_compressing)
-        UploadStatus.Uploading -> {
+        // Un texto no sube archivos: aquí solo puede estar esperando la conexión.
+        UploadStatus.Uploading -> if (isText) {
+            val isConnected by NetworkMonitor.isConnectedFlow.collectAsState()
+            stringResource(
+                if (isConnected) R.string.feed_uploading_creating else R.string.user_profile_offline_title,
+            )
+        } else {
             val statusTxt = stringResource(R.string.feed_uploading_uploading)
             if (mediaCount > 1) {
                 "$statusTxt · ${currentIndex + 1}/$mediaCount · $fileDetail"
             } else {
-                if (isText) statusTxt else "$statusTxt · $fileDetail"
+                "$statusTxt · $fileDetail"
             }
         }
         UploadStatus.Processing -> stringResource(R.string.feed_uploading_creating)
